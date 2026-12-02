@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">गट-क सराव</string>
+    <string name="launchUrl">https://sarakdinesh.github.io/mpsc/?app=android#today</string>
+    <string name="assetStatements">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://sarakdinesh.github.io\"}}]</string>
+</resources>

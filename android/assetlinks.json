@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.sarakdinesh.gatk",
+    "sha256_cert_fingerprints": ["BB:D5:0C:86:0F:88:2E:04:B7:1F:77:2A:84:0B:C7:FE:3F:79:55:B1:C6:B9:A7:35:7B:1A:81:FB:0F:C1:1D:85"]
+  }
+}]
