@@ -20,3 +20,10 @@ MPSC गट-क सेवा संयुक्त पूर्व परीक�
 - एकदा उघडल्यावर इंटरनेटशिवायही चालते (Home screen वर install करा)
 
 प्रगती फोनच्या ब्राउझरमध्ये जतन होते. "प्रगती" पानावरून बॅकअप फाइल घ्या व दुसऱ्या फोनवर तीच फाइल उघडून प्रगती परत मिळवा.
+
+## 📱 Android app व Gmail लॉगिन
+
+- **Android app:** https://github.com/sarakdinesh/mpsc/releases/download/app/gat-k-sarav.apk (फोनवर डाउनलोड करून install करा). हे Trusted Web Activity आहे: app फोनमधील Chrome मध्ये हीच साइट उघडते, त्यामुळे Chrome मधली प्रगती app मध्येही तशीच दिसते आणि साइट अपडेट झाली की app आपोआप अपडेट होते. `android/` बदलले की GitHub Actions (`.github/workflows/android.yml`) नवीन APK बनवते.
+  - सही करण्याची key: repository secret `ANDROID_KEYSTORE_B64`. ती नसेल तर तात्पुरत्या key ने APK बनते.
+  - वरची address bar काढण्यासाठी `android/assetlinks.json` ही फाइल `https://sarakdinesh.github.io/.well-known/assetlinks.json` येथे असावी लागते (`sarakdinesh.github.io` नावाचे public repo).
+- **Gmail लॉगिन:** `index.html` मधील `GOOGLE_CLIENT_ID` (Google Cloud "Web application" OAuth Client ID, origin `https://sarakdinesh.github.io`) आणि `GMAIL` यादी. यादीत फक्त Gmail पत्त्याचा hash असतो: `node tools/gmail-hash.js पत्ता@gmail.com`. जुने वापरकर्ता नाव/पासवर्ड लॉगिनही चालू राहते. हे client-side लॉक आहे, खरी सुरक्षा नाही.

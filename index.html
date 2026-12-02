@@ -135,6 +135,7 @@ html.locked header,html.locked #main,html.locked nav{display:none}
 #login input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
 #login input:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
 #login .btn{width:100%;margin-top:18px}
+#gwrap{margin-top:16px}#gbtn{min-height:44px;display:flex;justify-content:center}#gor{display:flex;align-items:center;gap:10px;color:var(--mut,#667);font-size:14px;margin:16px 0 0}#gor:before,#gor:after{content:"";flex:1;border-top:1px solid var(--line)}
 #lgout{appearance:none;font:inherit;font-size:14px;font-weight:600;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.6);border-radius:8px;padding:4px 10px;margin-left:10px;min-height:34px;cursor:pointer}
 #lgout:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 header .hr{display:flex;align-items:center}
@@ -196,15 +197,24 @@ const AUTH_HASH="c47d3b0bede0dc16675e06beb790b41e59869da93e0dad92a50540a6c28fdeb
 const USERS={
   "c47d3b0bede0dc16675e06beb790b41e59869da93e0dad92a50540a6c28fdebb":{id:"d",pfx:"gc2_",name:"दिनेश",full:0},
   "0bc2d428c12283e80dbe16d41b02aee8175c463e8332bd8dc5686f04bcef554d":{id:"u2",pfx:"gc2u2_",name:"मित्र",full:1}};
+/* Gmail लॉगिन (Google Identity Services). GOOGLE_CLIENT_ID = Google Cloud मधील "Web application" OAuth Client ID;
+   रिकामे असेल तर Google बटण दिसत नाही आणि जुने लॉगिनच चालते.
+   GMAIL: SHA-256("gc2-gmail|" + lowercase Gmail पत्ता) → वरील USERS मधील key. ईमेल पत्ते कोडमध्ये नाहीत.
+   नवीन Gmail जोडण्यासाठी: node tools/gmail-hash.js पत्ता@gmail.com  */
+const GOOGLE_CLIENT_ID="";
+const GMAIL={};
 function curUser(){try{return USERS[localStorage.getItem("gc2auth")]||null}catch(e){return null}}
 function authOk(){return !!curUser()}
 const ME=curUser();
+/* Android app (Trusted Web Activity) मधून उघडले असेल तर launch URL मध्ये ?app=android असते */
+const IN_APP=/[?&]app=android\b/.test(location.search)||String(document.referrer).startsWith("android-app://");
 if(!ME)document.documentElement.classList.add("locked");
 </script>
 </head>
 <body>
 <div id="login"><form id="lgf" autocomplete="on">
  <h1>गट-क सराव</h1><p class="small">सुरू करण्यासाठी लॉगिन करा.</p>
+ <div id="gwrap" hidden><div id="gbtn"></div><div id="gmsg" role="alert"></div><div id="gor">किंवा वापरकर्ता नाव व पासवर्ड</div></div>
  <label for="lgu">वापरकर्ता नाव</label><input id="lgu" name="username" autocomplete="username" inputmode="numeric" required>
  <label for="lgp">पासवर्ड</label><input id="lgp" name="password" type="password" autocomplete="current-password" required>
  <div id="lgm" role="alert"></div>
@@ -229,13 +239,40 @@ if(!ME)document.documentElement.classList.add("locked");
     const u=document.getElementById("lgu").value.trim(),p=document.getElementById("lgp").value;let h="";
     try{h=await sha("gc2-login|"+u+"|"+p)}catch(err){m.innerHTML='<div class="exp r">हा ब्राउझर लॉगिन तपासू शकत नाही. Chrome मध्ये उघडा.</div>';return}
     if(!USERS[h]){m.innerHTML='<div class="exp r">वापरकर्ता नाव किंवा पासवर्ड चुकीचा आहे.</div>';document.getElementById("lgp").value="";return}
-    try{localStorage.setItem("gc2auth",h)}catch(err){}
+    loginAs(h)};
+  function loginAs(h){try{localStorage.setItem("gc2auth",h)}catch(err){}
     /* पान ज्या खात्यासाठी सुरू झाले त्यापेक्षा वेगळे खाते असेल तर पान पुन्हा लोड करा, म्हणजे फक्त त्याच खात्याची प्रगती दिसेल */
     if(!ME||ME!==USERS[h]){location.reload();return}
-    document.getElementById("lgp").value="";document.documentElement.classList.remove("locked");window.scrollTo(0,0)};
+    document.getElementById("lgp").value="";document.documentElement.classList.remove("locked");window.scrollTo(0,0)}
+
+  /* Gmail लॉगिन: Google ने दिलेल्या token मधील पडताळलेला Gmail पत्ता GMAIL यादीत असेल तरच त्या खात्यात प्रवेश */
+  const gm=document.getElementById("gmsg");let gLoading=false;
+  function gSay(t){gm.innerHTML="";if(t){const d=document.createElement("div");d.className="exp r";d.textContent=t;gm.appendChild(d)}}
+  function gStart(){if(!GOOGLE_CLIENT_ID)return;document.getElementById("gwrap").hidden=false;
+    if(window.google&&google.accounts&&google.accounts.id){gRender();return}
+    if(gLoading)return;gLoading=true;
+    const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
+    s.onload=()=>{gLoading=false;gRender()};
+    s.onerror=()=>{gLoading=false;s.remove();gSay("Gmail लॉगिनसाठी इंटरनेट लागते. इंटरनेट सुरू करून पान पुन्हा उघडा, किंवा खाली वापरकर्ता नाव व पासवर्ड वापरा.")};
+    document.head.appendChild(s)}
+  function gRender(){try{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gDone,auto_select:false,cancel_on_tap_outside:true,itp_support:true});
+    const b=document.getElementById("gbtn");b.innerHTML="";
+    google.accounts.id.renderButton(b,{type:"standard",theme:"filled_blue",size:"large",text:"signin_with",shape:"pill",logo_alignment:"left",width:Math.max(200,Math.min(340,b.clientWidth||300))})}
+    catch(err){gSay("Gmail लॉगिन सुरू होऊ शकले नाही. खाली वापरकर्ता नाव व पासवर्ड वापरा.")}}
+  function claims(t){let s=String(t||"").split(".")[1]||"";s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))))}
+  async function gDone(r){gSay("");let c=null;try{c=claims(r&&r.credential)}catch(err){}
+    if(!c||c.aud!==GOOGLE_CLIENT_ID||!/^(https:\/\/)?accounts\.google\.com$/.test(c.iss||"")||!c.email||c.email_verified===false||!(c.exp*1000>Date.now())){gSay("Gmail लॉगिन पूर्ण झाले नाही. पुन्हा प्रयत्न करा.");return}
+    let h="";try{h=await sha("gc2-gmail|"+String(c.email).trim().toLowerCase())}catch(err){gSay("हा ब्राउझर लॉगिन तपासू शकत नाही. Chrome मध्ये उघडा.");return}
+    const k=GMAIL[h];
+    if(!k||!USERS[k]){gSay(c.email+" या Gmail ला अजून परवानगी नाही. परवानगी यादीत असलेल्या Gmail ने लॉगिन करा.");try{google.accounts.id.disableAutoSelect()}catch(err){}return}
+    loginAs(k)}
+
   document.getElementById("lgout").onclick=()=>{try{localStorage.removeItem("gc2auth")}catch(err){}
-    document.documentElement.classList.add("locked");document.getElementById("lgu").focus()};
-  if(!authOk())setTimeout(()=>document.getElementById("lgu").focus(),0)})();
+    try{if(window.google&&google.accounts)google.accounts.id.disableAutoSelect()}catch(err){}
+    document.documentElement.classList.add("locked");gSay("");gStart();if(!GOOGLE_CLIENT_ID)document.getElementById("lgu").focus()};
+  /* Gmail बटण असताना फोनवर कीबोर्ड आपोआप उघडू नये म्हणून फक्त जुन्या लॉगिनमध्येच focus */
+  if(!authOk()){gStart();if(!GOOGLE_CLIENT_ID)setTimeout(()=>document.getElementById("lgu").focus(),0)}})();
 </script>
 <script src="questions.js?v=20"></script>
 <script src="current-affairs.js?v=5"></script>
@@ -3432,6 +3469,7 @@ function vProgress(){const st=store.get("stats",{}),h=store.get("mocks",[]),ls=s
   <h2>बॅकअप</h2><p class="small">सर्व प्रगती (वाचलेले धडे, चुकलेले प्रश्न, मॉक गुण, नोंदवही) एका फाइलमध्ये जतन करा. फोन बदलला, ब्राउझर साफ केला तरी ही फाइल उघडून सर्व परत मिळेल.</p>
   <p class="small" id="bkinfo">${bkAge()}</p>
   <div class="btns"><button class="btn pri" id="bkx">बॅकअप फाइल घ्या</button><label class="btn" for="bkf">बॅकअप उघडा</label><input type="file" id="bkf" accept=".json,application/json,text/plain" hidden></div><div id="bkm"></div>
+  ${IN_APP?"":`<h2>📱 Android app</h2><p class="small">हेच app फोनवर Android app म्हणून install करा. ते फोनमधील Chrome वापरते, त्यामुळे Chrome मधली प्रगती app मध्येही तशीच दिसते. APK डाउनलोड झाल्यावर उघडा आणि "Install" दाबा (पहिल्यांदा Chrome ला "अज्ञात apps install करण्याची" परवानगी द्यावी लागते).</p><div class="btns noprint"><a class="btn" href="https://github.com/sarakdinesh/mpsc/releases/download/app/gat-k-sarav.apk" rel="noopener">APK डाउनलोड करा</a></div>`}
   <details class="box"><summary>सर्व प्रगती पुसा</summary><button class="btn" id="rst">हो, सर्व पुसा</button></details>`;
   nnBind(vProgress);const pd=$("#pdrl");if(pd)pd.onclick=()=>startDrill();
   $("#ca").oninput=e=>{store.set("ca",e.target.value);$("#sv").textContent="जतन झाले ✓"};
