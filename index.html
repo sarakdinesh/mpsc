@@ -239,6 +239,7 @@ if(!ME)document.documentElement.classList.add("locked");
 </script>
 <script src="questions.js?v=20"></script>
 <script src="current-affairs.js?v=5"></script>
+<script src="guess.js?v=1"></script>
 <script src="ref.js?v=1"></script>
 <script src="sheets.js?v=1"></script>
 <script src="notes.js?v=1"></script>
@@ -3209,10 +3210,39 @@ const pkey=q=>q.y+(q.p?"-"+q.p:"");
 /* फक्त मूळ क्रमांक (n) असलेले प्रश्न: त्याच वर्षाचे चालू घडामोडींचे स्वतंत्र प्रश्न पत्रिकेत येत नाहीत */
 function yearPaper(y){const qs=pyqAll(1).filter(q=>pkey(q)===y&&!q.c&&q.n);return qs.sort((a,b)=>(a.n||999)-(b.n||999))}
 const ptitle=(y,qs)=>{const src=(qs[0]&&qs[0].src)||"",mains=/मुख्य/.test(src);if(y==="2026"&&!mains)return "गट-क 2025 पूर्वपरीक्षा (11 जानेवारी 2026)";const pc=y.slice(5),pl={gb:" · गट-ब पूर्वपरीक्षा",bc:" · गट-ब व गट-क संयुक्त पूर्वपरीक्षा",es:" · दुय्यम निरीक्षक (उत्पादन शुल्क) पूर्वपरीक्षा",ct:" · लिपिक-टंकलेखक पूर्वपरीक्षा",ta:" · कर सहायक पूर्वपरीक्षा"}[pc];if(pl&&!mains)return y.slice(0,4)+pl;return y.slice(0,4)+(mains?" · मुख्य परीक्षा"+(/कर सहायक/.test(src)?" (कर सहायक)":/लिपिक/.test(src)?" (लिपिक-टंकलेखक)":/दुय्यम निरीक्षक/.test(src)?" (दुय्यम निरीक्षक)":/सामान्य अध्ययन/.test(src)?" (सामान्य अध्ययन)":""):" · गट-क पूर्वपरीक्षा")};
+/* ---------- जानेवारी 2027 साठी 5 अंदाज प्रश्नपत्रिका (guess.js, tools/guess.js ने बनवलेल्या) ----------
+   आयोगाच्या नव्हेत. मागील सर्व पूर्वपरीक्षा पेपरमध्ये कोणत्या घटकावर किती प्रश्न आले याच्या प्रमाणात, गट-क 2023 पासूनच्या
+   पेपरच्या विभाग-क्रमाने, ॲपमधील तपासलेल्या प्रश्नांतून ठरलेले 100 प्रश्न. पाच पेपरमध्ये एकही प्रश्न पुन्हा नाही. */
+const GPOK=typeof GP==="object"&&Array.isArray(GP.P);
+const NGP=GPOK?GP.P.length:0;
+function guessPaper(k){if(!GPOK||!GP.P[k])return[];return GP.P[k].map(i=>QIX[i]).filter(Boolean).map(([l,q])=>toQ(l,q)).filter(q=>!q.c)}
+const gtitle=k=>"अंदाज प्रश्नपत्रिका "+(k+1)+" (जानेवारी 2027)";
+const GPRNG=[["his","1–10"],["geo","11–20"],["eco","21–35"],["ca","36–50"],["pol","51–65"],["sci","66–80"],["mat","81–90"],["rea","91–100"]];
+const gpTiles=()=>{const ss=store.get("sets",{});return `<div class="grid">${Array.from({length:NGP},(_,k)=>{const r=ss["gp"+(k+1)];return `<button class="tile" data-set="gp${k+1}" style="--c:#6a1b9a"><b>🔮 अंदाज पेपर ${k+1}</b><small>100 प्रश्न · 60 मिनिटे${r?" · मागील: "+fmt(r.sc)+"/"+r.n:""}</small></button>`}).join("")}</div>`};
+function vGuess(){
+  if(!GPOK){main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>अंदाज प्रश्नपत्रिका</h1><p class="lead">guess.js लोड झाले नाही. इंटरनेट चालू करून पान पुन्हा उघडा.</p>`;return}
+  const tr=GP.trend||{},rows=s=>(tr[s]||[]).map(([l,n,pp])=>{const t=LX[l]?LX[l].t:l,mx=(tr[s][0]||[0,1])[1];return `<tr><td><a href="#l-${l}">${esc(t)}</a><div style="height:6px;background:var(--line);border-radius:3px;margin-top:3px"><div style="height:6px;width:${Math.round(100*n/mx)}%;background:${SN[s==="geo"&&LX[l]&&LX[l].s==="gk"?"gk":s].c};border-radius:3px"></div></div></td><td class="n">${n}</td><td class="n">${pp}/${GP.np}</td></tr>`}).join("");
+  main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>🔮 जानेवारी 2027: 5 अंदाज प्रश्नपत्रिका</h1>
+  <div class="exp r">⚠ या आयोगाच्या प्रश्नपत्रिका नाहीत आणि परीक्षेत हेच प्रश्न येतील असा दावा नाही. मागील पेपरमध्ये कोणते घटक किती वेळा विचारले गेले यावरून बनवलेले हे सराव पेपर आहेत.</div>
+  <p class="lead">ॲपमधील <b>${GP.np} मूळ पूर्वपरीक्षा प्रश्नपत्रिकांचे</b> (गट-क 2018–2025, गट-ब व क संयुक्त 2023, गट-ब 2017–2024, उत्पादन शुल्क व लिपिक-टंकलेखक 2017, लिपिक-टंकलेखक/कर सहायक 2011–2016) घटकनिहाय विश्लेषण करून प्रत्येक पेपर खऱ्या पेपरसारखा बनवला आहे:</p>
+  <ul class="small">
+  <li><b>क्रम व संख्या खऱ्या पेपरप्रमाणे:</b> गट-क 2023, 2024 व 2025 (11 जाने. 2026) च्या पेपरमध्ये विभाग याच क्रमाने होते.</li>
+  <li><b>घटकांचे वाटप:</b> ज्या घटकावर मागील पेपरमध्ये जास्त प्रश्न आले (उदा. राष्ट्रीय सभा, वने-वन्यजीव, सार्वजनिक वित्त, पेशी व वर्गीकरण) त्यावर जास्त प्रश्न. गट-क पेपरला 3 पट, गट-ब ला 2 पट वजन.</li>
+  <li><b>प्रश्न तपासलेले:</b> सर्व प्रश्न ॲपच्या प्रश्नसंचातील. साधारण 25% प्रश्न इतर MPSC परीक्षांतील मूळ प्रश्न (PYQ खूण, आयोगाच्या उत्तरतालिकेसह); गट-क पेपरमध्ये आधीच जसेच्या तसे आलेले, रद्द, कालबाह्य व "पुन्हा तपासा" खुणेचे प्रश्न वगळले.</li>
+  <li><b>चालू घडामोडी फक्त 2026 च्या.</b> पाच पेपरमध्ये एकही प्रश्न पुन्हा नाही; प्रत्येक पेपरमध्ये उत्तरे 1–4 मध्ये समान वाटलेली.</li></ul>
+  <div class="scroll"><table class="t"><thead><tr><th>प्रश्न क्र.</th><th>विभाग</th><th>प्रश्न</th></tr></thead><tbody>${GPRNG.map(([s,r])=>`<tr><td>${r}</td><td>${SN[s].name}${s==="geo"?" (+ महाराष्ट्र विशेष)":""}</td><td class="n">${(GP.order.find(x=>x[0]===s)||[0,0])[1]}</td></tr>`).join("")}</tbody></table></div>
+  <div class="pbar noprint"><label class="gs" style="margin:0"><input type="checkbox" id="pmode" ${PMODE?"checked":""}>🖨 प्रिंट / PDF साठी पेपर निवडा</label><small>(खूण केल्यावर पेपरवर टॅप केल्यास प्रश्नपत्रिका, OMR व उत्तरतालिका छापण्याचे पान उघडेल)</small></div>
+  ${gpTiles()}
+  <p class="small">सुचवलेला वापर: परीक्षेपूर्वीच्या शेवटच्या 3 आठवड्यांत दर 3–4 दिवसांनी एक पेपर, एका बैठकीत 60 मिनिटांत, OMR सह. निकालानंतरचा कमजोर-घटक सराव नक्की करा.</p>
+  <h2>मागील पेपरमधील घटकनिहाय कल</h2><p class="small">प्रत्येक विषयात घटक, त्यावर मागील पेपरमध्ये आलेले एकूण मूळ प्रश्न (ॲपमध्ये असलेले) आणि ${GP.np} पैकी किती पेपरमध्ये तो घटक आला. वरचे घटक आधी पक्के करा.</p>
+  ${GPRNG.map(([s])=>tr[s]&&tr[s].length?`<details class="box"><summary>${SN[s].name}</summary><div class="scroll"><table class="t"><thead><tr><th>घटक</th><th>प्रश्न</th><th>पेपर</th></tr></thead><tbody>${rows(s)}</tbody></table></div></details>`:"").join("")}`;
+  main.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>PMODE?location.hash="pq-"+b.dataset.set:runSet(b.dataset.set));
+  $("#pmode").onchange=e=>{PMODE=e.target.checked}}
 const setBtns=(pre,N)=>{const ss=store.get("sets",{});return `<div class="og">${Array.from({length:N},(_,k)=>{const r=ss[pre+(k+1)];return `<button class="ob ${r?"f":""}" data-set="${pre+(k+1)}" title="${r?fmt(r.sc)+"/"+r.n+" · "+r.d:"अजून दिली नाही"}">${k+1}</button>`}).join("")}</div>`};
 function runSet(key){const ss=store.get("sets",{});let m;
   if(m=key.match(/^fm(\d+)$/)){const k=+m[1]-1;return runMock(100,60,fixedMock(k),{t:"मॉक "+(k+1),k:key})}
   if(m=key.match(/^st-([a-z]+)-(\d+)$/)){const k=+m[2]-1;return runMock(25,20,subTest(m[1],k),{t:SN[m[1]].name+" चाचणी "+(k+1),k:key})}
+  if(m=key.match(/^gp(\d+)$/)){const k=+m[1]-1;const qs=guessPaper(k);if(!qs.length)return;return runMock(qs.length,60,qs,{t:gtitle(k),k:key})}
   if(m=key.match(/^yp(\d{4}(?:-[a-z]+)?)$/)){const qs=yearPaper(m[1]);return runMock(qs.length,Math.max(5,Math.round(qs.length*.6)),qs,{t:"प्रश्नपत्रिका "+ptitle(m[1],qs)+" (मूळ "+qs.length+" प्रश्न)",k:key})}}
 let timer=null;
 function vMock(){clearInterval(timer);const h=store.get("mocks",[]),mrv=store.get("mockrev",[]);
@@ -3222,7 +3252,10 @@ function vMock(){clearInterval(timer);const h=store.get("mocks",[]),mrv=store.ge
   <p class="small">विषय वाटप (गट-क 2025 पेपरप्रमाणे, 100 प्रश्न): चालू घडामोडी 15, राज्यघटना 15, अर्थव्यवस्था 15, सामान्य विज्ञान 15, इतिहास 10, भूगोल व पर्यावरण 10, गणित 10 + बुद्धिमत्ता 10 (=20). मिनी मॉकमध्ये हेच प्रमाण (25 प्रश्न). <small>${WTSRC}.</small> GS चे प्रश्न मर्यादित असल्याने ते मॉकमध्ये पुन्हा येऊ शकतात; गणित व बुद्धिमत्तेचे अर्धे प्रश्न दरवेळी नवीन असतात. म्हणून मूळ जुन्या प्रश्नपत्रिकाही सोडवा.</p>
   ${h.length?`<h2>मागील मॉक</h2><ul class="hist">${h.slice(-10).reverse().map(m=>{const has=m.id&&mrv.some(x=>x.id===m.id);return `<li><span>${m.t?esc(m.t)+" · ":""}${m.d} · ${m.n} प्रश्न${has?` · <a href="#mr-${m.id}">उत्तरे पाहा ›</a>`:""}</span><b>${fmt(m.sc)}/${m.n}</b></li>`}).join("")}</ul><p class="small">शेवटच्या 5 मॉकची सर्व उत्तरे जतन राहतात.</p>`:""}`;
   const ss=store.get("sets",{}),done=p=>Object.keys(ss).filter(k=>k.startsWith(p)).length,yrs=[...new Set(pyqAll(1).filter(q=>q.n).map(pkey))].sort().reverse();
-  main.insertAdjacentHTML("beforeend",`<h2>क्रमांकित पूर्ण मॉक (${done("fm")}/${NFM} दिले)</h2>
+  main.insertAdjacentHTML("beforeend",`${NGP?`<h2>🔮 जानेवारी 2027 अंदाज प्रश्नपत्रिका (${done("gp")}/${NGP} दिल्या)</h2>
+  <p class="small">मागील ${GP.np} पूर्वपरीक्षा पेपरच्या घटकनिहाय विश्लेषणावरून, खऱ्या पेपरच्या क्रमाने बनवलेले 5 पेपर (आयोगाचे नव्हे). <a href="#guess">कसे बनवले व घटकनिहाय कल पाहा ›</a></p>
+  ${gpTiles()}`:""}
+  <h2>क्रमांकित पूर्ण मॉक (${done("fm")}/${NFM} दिले)</h2>
   <p class="small">प्रत्येक मॉक 100 प्रश्न · 60 मिनिटे, परीक्षेच्या क्रमाने (चालू घडामोडी → राज्यघटना → इतिहास → भूगोल → महाराष्ट्र → अर्थ → विज्ञान → गणित → बुद्धिमत्ता). प्रत्येक मॉक ठरलेला आहे, त्यामुळे पुन्हा दिल्यास सुधारणा मोजता येते. लागोपाठच्या मॉकमध्ये GS प्रश्न पुन्हा येत नाहीत; सध्याच्या प्रश्नसंचात एक GS प्रश्न 30 मॉकमध्ये साधारण 3–4 वेळा येतो. गणित व बुद्धिमत्तेचे अर्धे प्रश्न प्रत्येक मॉकसाठी वेगळे तयार होतात. निळा क्रमांक = दिलेला मॉक (बोट ठेवल्यास गुण).</p>
   ${setBtns("fm",NFM)}
   <h2>विषयवार चाचण्या (${done("st-")}/100 दिल्या)</h2>
@@ -3291,6 +3324,7 @@ function paperOf(key){let m;
   if(key==="mini")return{t:"मिनी मॉक (नवा यादृच्छिक संच)",qs:buildMock(25),min:15,rnd:1};
   if(m=key.match(/^fm(\d+)$/)){const k=+m[1]-1;if(k<0||k>=NFM)return null;return{t:"मॉक "+(k+1),qs:fixedMock(k),min:60,k:key}}
   if(m=key.match(/^st-([a-z]+)-(\d+)$/)){const k=+m[2]-1;if(!SN[m[1]]||!TESTS[m[1]]||k<0||k>=TESTS[m[1]])return null;return{t:SN[m[1]].name+" चाचणी "+(k+1),qs:subTest(m[1],k),min:20,k:key}}
+  if(m=key.match(/^gp(\d+)$/)){const k=+m[1]-1,qs=guessPaper(k);if(!qs.length)return null;return{t:gtitle(k),qs,min:60,k:key}}
   if(m=key.match(/^yp(\d{4}(?:-[a-z]+)?)$/)){const qs=yearPaper(m[1]);if(!qs.length)return null;return{t:"प्रश्नपत्रिका "+ptitle(m[1],qs)+" (मूळ "+qs.length+" प्रश्न)",qs,min:Math.max(5,Math.round(qs.length*.6)),k:key}}
   if(m=key.match(/^l-(.+)$/)){const l=LX[m[1]];if(!l)return null;let qs=l.q.map(q=>toQ(l,q)).filter(q=>!q.c);
     if(GEN[l.id])qs=qs.concat(withSeed(hsh("pl"+l.id),()=>Array.from({length:Math.max(0,15-qs.length)},()=>genFor(l.id))));
@@ -3463,10 +3497,10 @@ function readBackup(f){const r=new FileReader();r.onload=()=>{let o;try{o=JSON.p
   r.onerror=()=>{$("#bkm").innerHTML=`<div class="exp r">फाइल वाचता आली नाही.</div>`};r.readAsText(f)}
 
 function route(){clearInterval(timer);const h=location.hash.slice(1)||"today";
-  const tab=h.startsWith("l-")||h.startsWith("rv-")||h==="sh"||h.startsWith("sh-")||h==="strategy"||h==="ref"||h.startsWith("rf-")||h.startsWith("pq-l-")?"learn":/^pq-(sub-|py-|mix$|wrong$|due$)/.test(h)?"practice":h.startsWith("mr-")||h.startsWith("pq-")?"mock":h==="plan"||h.startsWith("plan-")?"today":h;
+  const tab=h.startsWith("l-")||h.startsWith("rv-")||h==="sh"||h.startsWith("sh-")||h==="strategy"||h==="ref"||h.startsWith("rf-")||h.startsWith("pq-l-")?"learn":/^pq-(sub-|py-|mix$|wrong$|due$)/.test(h)?"practice":h.startsWith("mr-")||h.startsWith("pq-")||h==="guess"?"mock":h==="plan"||h.startsWith("plan-")?"today":h;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+tab));
   if(h.startsWith("l-"))vLesson(h.slice(2));else if(h.startsWith("rv-"))vRevise(h.slice(3));else if(h.startsWith("mr-"))vMockReview(h.slice(3));else if(h.startsWith("rf-"))vRefSec(h.slice(3));else if(h==="sh"||h.startsWith("sh-"))vSheet(h.slice(3));else if(h.startsWith("pq-"))vPaper(h.slice(3));else if(h==="plan"||h.startsWith("plan-"))vPlan(h.slice(5));
-  else({today:()=>vToday(),learn:vLearn,strategy:vStrategy,ref:vRef,practice:vPractice,mock:vMock,progress:vProgress}[h]||(()=>vToday()))();
+  else({today:()=>vToday(),learn:vLearn,strategy:vStrategy,guess:vGuess,ref:vRef,practice:vPractice,mock:vMock,progress:vProgress}[h]||(()=>vToday()))();
   if(!h.startsWith("sec-"))window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);$("#dl").textContent=daysLeft();route();
 if(typeof CA!=="object")main.insertAdjacentHTML("afterbegin",`<div class="exp r">चालू घडामोडी (current-affairs.js) लोड झाल्या नाहीत. इंटरनेट चालू करून पान पुन्हा उघडा.</div>`);
