@@ -151,7 +151,8 @@ header .hr{display:flex;align-items:center}
 .pq .pa{display:none}.pp.inl .pq .pa{display:inline;color:var(--ok);font-weight:700}
 .plan .pd{break-inside:avoid;border-top:1px solid var(--line);padding:8px 0}.plan .pd h3{margin:0 0 4px;font-size:16px}.plan table{width:100%;border-collapse:collapse;font-size:14px}.plan td{padding:3px 6px;vertical-align:top;border-bottom:1px dotted var(--line)}.plan td.tm{white-space:nowrap;color:var(--blue);font-weight:600;width:8.5em}
 /* A4 छपाई: पानाचा आकार A4 (210×297 मिमी), अक्षरांचा आकार pt मध्ये, म्हणजे फोन व संगणक दोन्हीवर कागदावर सारखाच दिसतो. */
-@page{size:A4 portrait;margin:12mm 12mm 13mm}
+/* प्रत्येक छापील/PDF पानाभोवती किनार (border): @page वरच दिली आहे, त्यामुळे पेपर, OMR, उत्तरसूची, योजना, क्विझ, धडे सगळ्या पानांवर आपोआप येते. */
+@page{size:A4 portrait;margin:7mm;border:2.5pt double #1a2a6e;padding:4.5mm 4.5mm 5.5mm}
 @media print{
  html{width:auto!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
  :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light!important}
