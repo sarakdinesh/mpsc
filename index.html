@@ -139,6 +139,9 @@ html.locked header,html.locked #main,html.locked nav{display:none}
 #lgout:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 header .hr{display:flex;align-items:center}
 /* प्रिंट / PDF: ब्राउझरच्या प्रिंट मेनूतून "Save as PDF". बटणे, टॅब पट्टी, header छपाईत लपतात; रंग नेहमी पांढऱ्या कागदासारखे. */
+.psw{display:flex;gap:8px;margin:12px 0}.psw .btn{flex:1;min-height:46px;font-size:16px}
+body.pm [data-set],body.pm [data-s]:not([data-s=due]):not([data-s=drill]),body.pm #full,body.pm #mini{outline:2px dashed #142a6e;outline-offset:2px}
+body.pm .tile[data-set] b::before,body.pm .tile[data-s] b::before,body.pm #full b::before,body.pm #mini b::before{content:"🖨 "}
 .pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.pbar .btn{min-height:40px;padding:6px 14px;font-size:15px}.pbar small{color:var(--mut);font-size:13px}
 .only-print{display:none}
 .popt{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}.popt label{display:flex;gap:6px;align-items:center;font-size:15px;min-height:40px;cursor:pointer}.popt input{width:20px;height:20px;accent-color:var(--pink)}
@@ -241,6 +244,7 @@ if(!ME)document.documentElement.classList.add("locked");
 <script src="questions.js?v=20"></script>
 <script src="current-affairs.js?v=5"></script>
 <script src="guess.js?v=1"></script>
+<script src="academy.js?v=1"></script>
 <script src="ref.js?v=1"></script>
 <script src="sheets.js?v=1"></script>
 <script src="notes.js?v=1"></script>
@@ -2688,6 +2692,8 @@ const wtTable=()=>`<div class="scroll"><table class="t"><thead><tr><th>विष
 /* प्रश्नसंच questions.js मधून येतो */
 const QOK=typeof QB==="object";
 /* o:1 = जुन्या प्रश्नपत्रिकेतील कालबाह्य चालू घडामोडी: फक्त त्या मूळ प्रश्नपत्रिकेत दिसतात (सराव/मॉकमध्ये नाहीत) */
+/* शिंगारे GS अकॅडमी सराव पेपर (academy.js): प्रश्न धड्यांत मिसळतात; मेटा ac = पेपर क्रमांक */
+const ACOK=typeof AC==="object"&&Array.isArray(AC.P)&&AC.Q;if(ACOK&&QOK)Object.entries(AC.Q).forEach(([k,a])=>{(QB[k]=QB[k]||[]).push(...a)});
 const OLDQ=[];L.forEach(l=>{const a=((QOK&&QB[l.id])||[]).filter(q=>!(q[4]&&q[4].x));l.q=a.filter(q=>!(q[4]&&q[4].o));a.forEach(q=>{if(q[4]&&q[4].o)OLDQ.push([l,q])})});
 /* ID किंवा मजकुरावरून सध्याचा प्रश्न (जुन्या जतन प्रगतीसाठी) */
 const QIX={};[...L.flatMap(l=>l.q.map(q=>[l,q])),...OLDQ].forEach(([l,q])=>{const m=q[4]||{};if(m.i)QIX[m.i]=[l,q];QIX["t:"+q[0]]=[l,q]});
@@ -2772,10 +2778,10 @@ const GEN={
  re8:[()=>{const N=pick([30,35,40,45,50,60]),Lp=3+rnd(N-6);const a=N-Lp+1;const [o,i]=opts(a,[1,2]);return gq("re8",`${N} जणांच्या रांगेत एक मुलगा डावीकडून ${Lp} वा आहे. उजवीकडून तो कितवा?`,o,i,`${N} − ${Lp} + 1 = ${a}`)},
   ()=>{const l=3+rnd(20),r=3+rnd(20);const a=l+r-1;const [o,i]=opts(a,[1,2]);return gq("re8",`रांगेत रवी डावीकडून ${l} वा व उजवीकडून ${r} वा आहे. रांगेत एकूण किती जण?`,o,i,`${l} + ${r} − 1 = ${a}`)}]
 };
-const toQ=(l,q)=>{const m=q[4]||{};return{s:l.s,l:l.id,q:q[0],o:q[1],a:q[2],e:q[3],id:m.i,y:m.y,n:m.n,v:m.v,src:m.src,p:m.p,u:m.u?1:0,c:m.c?1:0,im:m.im}};
+const toQ=(l,q)=>{const m=q[4]||{};return{s:l.s,l:l.id,q:q[0],o:q[1],a:q[2],e:q[3],id:m.i,y:m.y,n:m.n,ac:m.ac,v:m.v,src:m.src,p:m.p,u:m.u?1:0,c:m.c?1:0,im:m.im}};
 /* जतन केलेल्या प्रश्नाची ताजी आवृत्ती (प्रश्नसंचात दुरुस्ती झाली असेल तर) */
 const freshQ=x=>{const h=(x.id&&QIX[x.id])||QIX["t:"+x.q];return h?{...x,...toQ(h[0],h[1])}:x};
-const qtag=q=>q.y?`<span class="qy">${q.y==="pyq"?"पूर्वपरीक्षा-शैली":"PYQ "+(q.y==="2026"&&!q.p?"गट-क 2025 (11 जाने. 2026)":esc(q.y))+(q.n?" · प्र. "+q.n:"")}</span> ${q.v==="k"?'<span class="qy ok">✓ उत्तरतालिका</span> ':""}`:"";
+const qtag=q=>q.ac&&ACOK&&AC.P[q.ac-1]?`<span class="qy">शिंगारे अकॅडमी सराव: ${esc(AC.P[q.ac-1].t.split(" (")[0])}${q.n?" · प्र. "+q.n:""}</span> `:q.y?`<span class="qy">${q.y==="pyq"?"पूर्वपरीक्षा-शैली":"PYQ "+(q.y==="2026"&&!q.p?"गट-क 2025 (11 जाने. 2026)":esc(q.y))+(q.n?" · प्र. "+q.n:"")}</span> ${q.v==="k"?'<span class="qy ok">✓ उत्तरतालिका</span> ':""}`:"";
 const qwarn0=q=>q.u?`<br><span class="qu">⚠ हा तपशील अलीकडचा/अनिश्चित आहे. अधिकृत स्रोतातून (वृत्तपत्र, शासन संकेतस्थळ) एकदा तपासा.</span>`:"";
 const qsrc=q=>q.src?`<br><span class="small">स्रोत: ${/^https?:\/\//.test(q.src)?`<a href="${esc(q.src)}" target="_blank" rel="noopener">${esc(q.src.replace(/^https?:\/\/(www\.)?/,"").split("/")[0])}</a>`:esc(q.src)}</span>`:"";
 const qwarn=q=>qwarn0(q)+(q.c?`<br><span class="qu">आयोगाने अंतिम उत्तरतालिकेत हा प्रश्न रद्द केला.</span>`:/^20/.test(q.y||"")&&q.v!=="k"?`<br><span class="qu">उत्तर अधिकृत अंतिम उत्तरतालिकेशी अजून तपासलेले नाही.</span>`:"")+qsrc(q);
@@ -3130,7 +3136,7 @@ function vPractice(){
   const wr=srList(),t=dkey(today0()),due=wr.filter(x=>x.due<=t),nx=wr.filter(x=>x.due>t).map(x=>x.due).sort()[0];
   const stg=SRI.map((_,b)=>wr.filter(x=>x.box===b).length);
   main.innerHTML=`<h1>सराव</h1><p class="lead">प्रत्येक उत्तरानंतर लगेच स्पष्टीकरण दिसते. चुकलेले प्रश्न आपोआप जतन होतात. गणित व बुद्धिमत्तेचे प्रश्न दरवेळी नवीन तयार होतात.</p>
-  <div class="pbar noprint"><label class="gs" style="margin:0"><input type="checkbox" id="pmode" ${PMODE?"checked":""}>🖨 प्रिंट / PDF साठी प्रश्नसंच निवडा</label><small>(खूण केल्यावर खालील कोणत्याही विषयावर, PYQ संचावर किंवा चुकलेल्या प्रश्नांवर टॅप केल्यास सराव सुरू न होता छापण्याचे पान उघडेल: प्रश्न, OMR व उत्तरतालिका. विषयावर टॅप केल्यास त्या विषयाचे सर्व प्रश्न येतात.)</small></div>
+  ${PSW("प्रश्नसंच")}
   <div class="grid">${SUB.map(s=>`<button class="tile" data-s="${s.id}" style="--c:${s.c}"><b>${s.name}</b><small>${bySub(s.id).reduce((a,l)=>a+l.q.length,0)} प्रश्न${bySub(s.id).some(l=>GEN[l.id])?" + अमर्याद":""}</small></button>`).join("")}
   <button class="tile" data-s="mix" style="--c:#142a6e"><b>मिश्र 25</b><small>सर्व विषय</small></button>
   <button class="tile" data-s="due" style="--c:#e2336b" ${due.length?"":"disabled"}><b>🔁 आजची उजळणी</b><small>${due.length?due.length+" प्रश्न आज देय":"आज काही देय नाही"}</small></button>
@@ -3138,11 +3144,14 @@ function vPractice(){
   <button class="tile" data-s="drill" style="--c:#b8560f" ${allWeak().length?"":"disabled"}><b>🎯 कमजोर धडे ड्रिल</b><small>${allWeak().length?"सर्वात कमजोर "+Math.min(5,allWeak().length)+" धड्यांतून 25 प्रश्न":"आधी थोडा सराव करा"}</small></button></div>
   <h2>मागील प्रश्नपत्रिकांतील प्रश्न (विषयवार)</h2><p class="small">MPSC गट-क व गट-ब पूर्वपरीक्षांच्या मूळ प्रश्नपत्रिकांतील प्रश्न. हे ॲप फक्त पूर्वपरीक्षेसाठी आहे, म्हणून मुख्य परीक्षेचे प्रश्न काढले आहेत. पूर्ण प्रश्नपत्रिका वेळेसह सोडवण्यासाठी <a href="#mock">मॉक › मागील वर्षांच्या प्रश्नपत्रिका</a>.</p>
   <div class="grid">${SUB.map(s=>[s,pyqAll().filter(q=>q.s===s.id&&!q.c).length]).filter(x=>x[1]).map(([s,c])=>`<button class="tile" data-s="py-${s.id}" style="--c:${s.c}"><b>PYQ: ${s.name}</b><small>${c} मूळ प्रश्न</small></button>`).join("")}</div>
+  <h2>🖨 संपूर्ण प्रश्नसंच प्रिंट / PDF</h2><p class="small">सरावात एका वेळी 25 प्रश्न येतात. एखाद्या विषयाचे <b>सर्व</b> प्रश्न (उत्तरतालिका व स्पष्टीकरणासह) छापायचे किंवा PDF करायचे असल्यास खालील बटण दाबा. धड्यानुसार छापण्यासाठी धडा उघडून "📝 या धड्याचे प्रश्न छापा" वापरा. वरचे "🖨 प्रिंट / PDF" बटण दाबून कोणत्याही संचावर टॅप केल्यासही तो छापता येतो.</p>
+  <div class="btns">${SUB.map(s=>[s,bySub(s.id).reduce((a,l)=>a+l.q.filter(q=>!(q[4]&&q[4].c)).length,0)]).filter(x=>x[1]).map(([s,c])=>`<a class="btn" href="#pq-sub-${s.id}">🖨 ${s.name}: सर्व ${c}</a>`).join("")}</div>
+  <div class="btns">${SUB.map(s=>[s,pyqAll().filter(q=>q.s===s.id&&!q.c).length]).filter(x=>x[1]).map(([s,c])=>`<a class="btn" href="#pq-py-${s.id}">🖨 PYQ ${s.name}: ${c}</a>`).join("")}</div>
   <h2>चुकलेल्या प्रश्नांची उजळणी</h2>
   <p class="small">चुकलेला प्रश्न 1 दिवसाने, मग 3 दिवसांनी, मग 7 दिवसांनी पुन्हा येतो. मध्ये कधीही चुकला तर पुन्हा पहिल्या टप्प्यापासून. मॉकमध्ये सोडलेले प्रश्नही यात जातात.</p>
   <div class="srbox"><div><b>${stg[0]}</b><small>1 दिवस टप्पा</small></div><div><b>${stg[1]}</b><small>3 दिवस टप्पा</small></div><div><b>${stg[2]}</b><small>7 दिवस टप्पा</small></div><div><b>${store.get("mastered",0)}</b><small>पक्के झाले</small></div></div>
   ${!due.length&&nx?`<p class="small">पुढची उजळणी: ${fmtD(new Date(nx+"T00:00"))}</p>`:""}`;
-  $("#pmode").onchange=e=>{PMODE=e.target.checked};
+  pswBind();
   main.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const s=b.dataset.s;
     if(PMODE){if(s==="drill"){const qs=weakDrill(allWeak());return qs&&qs.length?vPaper(null,{t:"कमजोर धडे ड्रिल ("+qs.length+")",qs,min:Math.round(qs.length*.6),back:`<a class="back" href="#practice">‹ सराव</a>`}):0}
       location.hash="pq-"+(s.startsWith("py-")||["mix","wrong","due"].includes(s)?s:"sub-"+s);return}
@@ -3153,11 +3162,16 @@ function vPractice(){
     if(s.startsWith("py-"))return quiz(shuffle(pyqAll().filter(q=>q.s===s.slice(3)&&!q.c)),"PYQ: "+SN[s.slice(3)].name);
     quiz(bankSub(s,25),SN[s].name)});
 }
+/* क्विझमधील सर्व प्रश्न एकाच धड्याचे/विषयाचे असतील तर त्या धड्याचे/विषयाचे सर्व प्रश्न छापण्याचे बटण */
+function allPr(qs){const ls=[...new Set(qs.map(q=>q.l))],ss=[...new Set(qs.map(q=>q.s))];
+  if(ls.length===1&&LX[ls[0]]&&!GEN[ls[0]])return `<a class="btn" href="#pq-l-${ls[0]}">🖨 या धड्याचे सर्व ${LX[ls[0]].q.length} प्रश्न प्रिंट / PDF</a>`;
+  if(ss.length===1&&SN[ss[0]]){const c=bySub(ss[0]).reduce((a,l)=>a+l.q.length,0);return c>qs.length?`<a class="btn pri" href="#pq-sub-${ss[0]}">🖨 ${SN[ss[0]].name}: सर्व ${c} प्रश्न प्रिंट / PDF</a>`:""}
+  return ""}
 function quiz(qs,title,noSr,onDone){
   let i=0,score=0,skip=0,fin=false;
   const qPrint=inl=>{vPaper(null,{t:title,qs,min:Math.max(5,Math.round(qs.length*.6)),back:`<a class="back" href="#practice">‹ सराव</a>`});if(inl){const c=main.querySelector('[data-pc="inl"]');if(c){c.checked=true;c.onchange()}}window.scrollTo(0,0)};
   const show=()=>{
-    if(i>=qs.length){if(!fin){fin=true;if(qs.length>=20)dSet("t",1);syncRv();if(onDone)onDone()}const left=srDue().length;const wr=qs.length-score-skip,net=score-wr*.25;main.innerHTML=`<h1>${title}: निकाल</h1><div class="big">${score}/${qs.length}</div><p class="small">बरोबर ${score} · चूक ${wr} · माहीत नाही ${skip} · MPSC पद्धतीने गुण (चुकीला −0.25): <b>${fmt(net)}</b></p><p class="lead">${Math.round(score/qs.length*100)}% बरोबर. ${score/qs.length>=.7?"छान! हाच वेग ठेवा.":"चुकलेल्या प्रश्नांचे धडे पुन्हा वाचा."}</p>${title==="आजची उजळणी"?`<p class="small">बरोबर आलेले प्रश्न पुढच्या टप्प्यात गेले; चुकलेले उद्या पुन्हा येतील.${left?` आज अजून ${left} देय आहेत.`:""}</p>`:""}<div class="btns">${title==="आजची उजळणी"&&left?`<button class="btn pri" id="more">पुढचे ${Math.min(30,left)} प्रश्न</button>`:""}<a class="btn pri" href="#practice">सराव मेनू</a><a class="btn" href="#today">आज</a><button class="btn" type="button" id="qpr">🖨 हे ${qs.length} प्रश्न उत्तरांसह प्रिंट / PDF</button></div>`;$("#qpr").onclick=()=>qPrint(1);const m=$("#more");if(m)m.onclick=startReview;window.scrollTo(0,0);return}
+    if(i>=qs.length){if(!fin){fin=true;if(qs.length>=20)dSet("t",1);syncRv();if(onDone)onDone()}const left=srDue().length;const wr=qs.length-score-skip,net=score-wr*.25;main.innerHTML=`<h1>${title}: निकाल</h1><div class="big">${score}/${qs.length}</div><p class="small">बरोबर ${score} · चूक ${wr} · माहीत नाही ${skip} · MPSC पद्धतीने गुण (चुकीला −0.25): <b>${fmt(net)}</b></p><p class="lead">${Math.round(score/qs.length*100)}% बरोबर. ${score/qs.length>=.7?"छान! हाच वेग ठेवा.":"चुकलेल्या प्रश्नांचे धडे पुन्हा वाचा."}</p>${title==="आजची उजळणी"?`<p class="small">बरोबर आलेले प्रश्न पुढच्या टप्प्यात गेले; चुकलेले उद्या पुन्हा येतील.${left?` आज अजून ${left} देय आहेत.`:""}</p>`:""}<div class="btns">${title==="आजची उजळणी"&&left?`<button class="btn pri" id="more">पुढचे ${Math.min(30,left)} प्रश्न</button>`:""}<a class="btn pri" href="#practice">सराव मेनू</a><a class="btn" href="#today">आज</a><button class="btn" type="button" id="qpr">🖨 हे ${qs.length} प्रश्न उत्तरांसह प्रिंट / PDF</button>${allPr(qs)}</div>`;$("#qpr").onclick=()=>qPrint(1);const m=$("#more");if(m)m.onclick=startReview;window.scrollTo(0,0);return}
     const q=qs[i];
     main.innerHTML=`<div class="qhead"><span>${title}</span><span>${i+1}/${qs.length} · बरोबर ${score}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
     <p class="small">${qtag(q)}${SN[q.s].name}</p><p class="qs">${esc(q.q)}</p>${qim(q)}
@@ -3219,6 +3233,11 @@ const NGP=GPOK?GP.P.length:0;
 function guessPaper(k){if(!GPOK||!GP.P[k])return[];return GP.P[k].map(i=>QIX[i]).filter(Boolean).map(([l,q])=>toQ(l,q)).filter(q=>!q.c)}
 const gtitle=k=>"अंदाज प्रश्नपत्रिका "+(k+1)+" (जानेवारी 2027)";
 const GPRNG=[["his","1–10"],["geo","11–20"],["eco","21–35"],["ca","36–50"],["pol","51–65"],["sci","66–80"],["mat","81–90"],["rea","91–100"]];
+/* अकॅडमी पेपर: मूळ क्रमांकाच्या क्रमाने, ठरलेले (key ac1..ac4) */
+const NAC=ACOK?AC.P.length:0;
+function acPaper(k){return L.flatMap(l=>l.q.filter(q=>q[4]&&q[4].ac===k).map(q=>toQ(l,q))).sort((a,b)=>(a.n||0)-(b.n||0))}
+const actitle=k=>"शिंगारे अकॅडमी सराव पेपर "+k+": "+AC.P[k-1].t;
+const acTiles=()=>{const ss=store.get("sets",{});return `<div class="grid">${Array.from({length:NAC},(_,i)=>{const k=i+1,r=ss["ac"+k],n=acPaper(k).length;return `<button class="tile" data-set="ac${k}" style="--c:#00695c"><b>📘 ${esc(AC.P[i].t.split(" (")[0])}</b><small>${n} प्रश्न · 60 मिनिटे${r?" · मागील: "+fmt(r.sc)+"/"+r.n:""}</small></button>`}).join("")}</div>`};
 const gpTiles=()=>{const ss=store.get("sets",{});return `<div class="grid">${Array.from({length:NGP},(_,k)=>{const r=ss["gp"+(k+1)];return `<button class="tile" data-set="gp${k+1}" style="--c:#6a1b9a"><b>🔮 अंदाज पेपर ${k+1}</b><small>100 प्रश्न · 60 मिनिटे${r?" · मागील: "+fmt(r.sc)+"/"+r.n:""}</small></button>`}).join("")}</div>`};
 function vGuess(){
   if(!GPOK){main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>अंदाज प्रश्नपत्रिका</h1><p class="lead">guess.js लोड झाले नाही. इंटरनेट चालू करून पान पुन्हा उघडा.</p>`;return}
@@ -3232,23 +3251,24 @@ function vGuess(){
   <li><b>प्रश्न तपासलेले:</b> सर्व प्रश्न ॲपच्या प्रश्नसंचातील. साधारण 25% प्रश्न इतर MPSC परीक्षांतील मूळ प्रश्न (PYQ खूण, आयोगाच्या उत्तरतालिकेसह); गट-क पेपरमध्ये आधीच जसेच्या तसे आलेले, रद्द, कालबाह्य व "पुन्हा तपासा" खुणेचे प्रश्न वगळले.</li>
   <li><b>चालू घडामोडी फक्त 2026 च्या.</b> पाच पेपरमध्ये एकही प्रश्न पुन्हा नाही; प्रत्येक पेपरमध्ये उत्तरे 1–4 मध्ये समान वाटलेली.</li></ul>
   <div class="scroll"><table class="t"><thead><tr><th>प्रश्न क्र.</th><th>विभाग</th><th>प्रश्न</th></tr></thead><tbody>${GPRNG.map(([s,r])=>`<tr><td>${r}</td><td>${SN[s].name}${s==="geo"?" (+ महाराष्ट्र विशेष)":""}</td><td class="n">${(GP.order.find(x=>x[0]===s)||[0,0])[1]}</td></tr>`).join("")}</tbody></table></div>
-  <div class="pbar noprint"><label class="gs" style="margin:0"><input type="checkbox" id="pmode" ${PMODE?"checked":""}>🖨 प्रिंट / PDF साठी पेपर निवडा</label><small>(खूण केल्यावर पेपरवर टॅप केल्यास प्रश्नपत्रिका, OMR व उत्तरतालिका छापण्याचे पान उघडेल)</small></div>
+  ${PSW("पेपर")}
   ${gpTiles()}
   <p class="small">सुचवलेला वापर: परीक्षेपूर्वीच्या शेवटच्या 3 आठवड्यांत दर 3–4 दिवसांनी एक पेपर, एका बैठकीत 60 मिनिटांत, OMR सह. निकालानंतरचा कमजोर-घटक सराव नक्की करा.</p>
   <h2>मागील पेपरमधील घटकनिहाय कल</h2><p class="small">प्रत्येक विषयात घटक, त्यावर मागील पेपरमध्ये आलेले एकूण मूळ प्रश्न (ॲपमध्ये असलेले) आणि ${GP.np} पैकी किती पेपरमध्ये तो घटक आला. वरचे घटक आधी पक्के करा.</p>
   ${GPRNG.map(([s])=>tr[s]&&tr[s].length?`<details class="box"><summary>${SN[s].name}</summary><div class="scroll"><table class="t"><thead><tr><th>घटक</th><th>प्रश्न</th><th>पेपर</th></tr></thead><tbody>${rows(s)}</tbody></table></div></details>`:"").join("")}`;
   main.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>PMODE?location.hash="pq-"+b.dataset.set:runSet(b.dataset.set));
-  $("#pmode").onchange=e=>{PMODE=e.target.checked}}
+  pswBind()}
 const setBtns=(pre,N)=>{const ss=store.get("sets",{});return `<div class="og">${Array.from({length:N},(_,k)=>{const r=ss[pre+(k+1)];return `<button class="ob ${r?"f":""}" data-set="${pre+(k+1)}" title="${r?fmt(r.sc)+"/"+r.n+" · "+r.d:"अजून दिली नाही"}">${k+1}</button>`}).join("")}</div>`};
 function runSet(key){const ss=store.get("sets",{});let m;
   if(m=key.match(/^fm(\d+)$/)){const k=+m[1]-1;return runMock(100,60,fixedMock(k),{t:"मॉक "+(k+1),k:key})}
   if(m=key.match(/^st-([a-z]+)-(\d+)$/)){const k=+m[2]-1;return runMock(25,20,subTest(m[1],k),{t:SN[m[1]].name+" चाचणी "+(k+1),k:key})}
   if(m=key.match(/^gp(\d+)$/)){const k=+m[1]-1;const qs=guessPaper(k);if(!qs.length)return;return runMock(qs.length,60,qs,{t:gtitle(k),k:key})}
+  if(m=key.match(/^ac(\d+)$/)){const k=+m[1];if(k<1||k>NAC)return;const qs=acPaper(k);if(!qs.length)return;return runMock(qs.length,60,qs,{t:actitle(k),k:key})}
   if(m=key.match(/^yp(\d{4}(?:-[a-z]+)?)$/)){const qs=yearPaper(m[1]);return runMock(qs.length,Math.max(5,Math.round(qs.length*.6)),qs,{t:"प्रश्नपत्रिका "+ptitle(m[1],qs)+" (मूळ "+qs.length+" प्रश्न)",k:key})}}
 let timer=null;
 function vMock(){clearInterval(timer);const h=store.get("mocks",[]),mrv=store.get("mockrev",[]);
   main.innerHTML=`<h1>मॉक टेस्ट</h1><p class="lead">खऱ्या परीक्षेच्या नियमांप्रमाणे: वेळेची मर्यादा, चुकीच्या उत्तराला −0.25, सोडलेल्या प्रश्नाला 0. <b>OMR सारखे: एकदा 'OMR मध्ये भरा' केलेले उत्तर बदलता येत नाही.</b> अडलेला प्रश्न '⚑ सोडा' करून पुढे जा आणि शेवटी परत या. अंदाजाने उत्तर देताना 'अंदाज' खूण करा; निकालात तुमचे अंदाज फायद्याचे ठरतात की तोट्याचे ते दिसेल. <a href="#strategy">परीक्षा रणनीती ›</a></p>
-  <div class="pbar noprint"><label class="gs" style="margin:0"><input type="checkbox" id="pmode" ${PMODE?"checked":""}>🖨 प्रिंट / PDF साठी पेपर निवडा</label><small>(खूण केल्यावर खालील कोणत्याही मॉक, चाचणी किंवा प्रश्नपत्रिकेवर टॅप केल्यास ती सोडवण्याऐवजी छापण्याचे पान उघडेल: प्रश्नपत्रिका, OMR व उत्तरतालिका)</small></div>
+  ${PSW("पेपर")}
   <div class="grid"><button class="tile" id="full" style="--c:#142a6e"><b>पूर्ण मॉक</b><small>100 प्रश्न · 60 मिनिटे</small></button><button class="tile" id="mini" style="--c:#e2336b"><b>मिनी मॉक</b><small>25 प्रश्न · 15 मिनिटे</small></button></div>
   <p class="small">विषय वाटप (गट-क 2025 पेपरप्रमाणे, 100 प्रश्न): चालू घडामोडी 15, राज्यघटना 15, अर्थव्यवस्था 15, सामान्य विज्ञान 15, इतिहास 10, भूगोल व पर्यावरण 10, गणित 10 + बुद्धिमत्ता 10 (=20). मिनी मॉकमध्ये हेच प्रमाण (25 प्रश्न). <small>${WTSRC}.</small> GS चे प्रश्न मर्यादित असल्याने ते मॉकमध्ये पुन्हा येऊ शकतात; गणित व बुद्धिमत्तेचे अर्धे प्रश्न दरवेळी नवीन असतात. म्हणून मूळ जुन्या प्रश्नपत्रिकाही सोडवा.</p>
   ${h.length?`<h2>मागील मॉक</h2><ul class="hist">${h.slice(-10).reverse().map(m=>{const has=m.id&&mrv.some(x=>x.id===m.id);return `<li><span>${m.t?esc(m.t)+" · ":""}${m.d} · ${m.n} प्रश्न${has?` · <a href="#mr-${m.id}">उत्तरे पाहा ›</a>`:""}</span><b>${fmt(m.sc)}/${m.n}</b></li>`}).join("")}</ul><p class="small">शेवटच्या 5 मॉकची सर्व उत्तरे जतन राहतात.</p>`:""}`;
@@ -3256,6 +3276,9 @@ function vMock(){clearInterval(timer);const h=store.get("mocks",[]),mrv=store.ge
   main.insertAdjacentHTML("beforeend",`${NGP?`<h2>🔮 जानेवारी 2027 अंदाज प्रश्नपत्रिका (${done("gp")}/${NGP} दिल्या)</h2>
   <p class="small">मागील ${GP.np} पूर्वपरीक्षा पेपरच्या घटकनिहाय विश्लेषणावरून, खऱ्या पेपरच्या क्रमाने बनवलेले 5 पेपर (आयोगाचे नव्हे). <a href="#guess">कसे बनवले व घटकनिहाय कल पाहा ›</a></p>
   ${gpTiles()}`:""}
+  ${NAC?`<h2>📘 शिंगारे GS अकॅडमी सराव प्रश्नपत्रिका (${done("ac")}/${NAC} दिल्या)</h2>
+  <p class="small">अकॅडमीचे मूळ 4 सराव पेपर (संच A, 22-05-2026), मूळ क्रमाने, प्रत्येकी 100 प्रश्न. उत्तरे अकॅडमीच्या उत्तरतालिकेप्रमाणे; जिथे ती चुकीची आढळली तिथे बरोबर उत्तर व कारण स्पष्टीकरणात. हे आयोगाचे पेपर नाहीत. छापण्यासाठी वरचे "🖨 प्रिंट / PDF" बटण दाबून पेपरवर टॅप करा.</p>
+  ${acTiles()}`:""}
   <h2>क्रमांकित पूर्ण मॉक (${done("fm")}/${NFM} दिले)</h2>
   <p class="small">प्रत्येक मॉक 100 प्रश्न · 60 मिनिटे, परीक्षेच्या क्रमाने (चालू घडामोडी → राज्यघटना → इतिहास → भूगोल → महाराष्ट्र → अर्थ → विज्ञान → गणित → बुद्धिमत्ता). प्रत्येक मॉक ठरलेला आहे, त्यामुळे पुन्हा दिल्यास सुधारणा मोजता येते. लागोपाठच्या मॉकमध्ये GS प्रश्न पुन्हा येत नाहीत; सध्याच्या प्रश्नसंचात एक GS प्रश्न 30 मॉकमध्ये साधारण 3–4 वेळा येतो. गणित व बुद्धिमत्तेचे अर्धे प्रश्न प्रत्येक मॉकसाठी वेगळे तयार होतात. निळा क्रमांक = दिलेला मॉक (बोट ठेवल्यास गुण).</p>
   ${setBtns("fm",NFM)}
@@ -3265,7 +3288,7 @@ function vMock(){clearInterval(timer);const h=store.get("mocks",[]),mrv=store.ge
   ${yrs.length?`<h2>मागील वर्षांच्या प्रश्नपत्रिका</h2><p class="small">मूळ प्रश्नपत्रिकेतील जे प्रश्न ॲपमध्ये आहेत ते मूळ क्रमांकाच्या क्रमाने, वेळेसह (प्रति प्रश्न 36 सेकंद). आयोगाने रद्द केलेले प्रश्न वगळले. ✓ उत्तरतालिका असलेली उत्तरे आयोगाच्या अंतिम उत्तरतालिकेशी जुळवलेली आहेत.</p>
   <div class="grid">${yrs.map(y=>{const qs=yearPaper(y),k=qs.filter(q=>q.v==="k").length,r=ss["yp"+y];return `<button class="tile" data-set="yp${y}" style="--c:#142a6e"><b>${ptitle(y,qs)}</b><small>${qs.length} मूळ प्रश्न${k?" · "+k+" ✓ उत्तरतालिका":" · उत्तरतालिका नाही"}${r?" · मागील: "+fmt(r.sc)+"/"+r.n:""}</small></button>`}).join("")}</div>`:""}`);
   main.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>PMODE?location.hash="pq-"+b.dataset.set:runSet(b.dataset.set));
-  $("#pmode").onchange=e=>{PMODE=e.target.checked};
+  pswBind();
   $("#full").onclick=()=>PMODE?location.hash="pq-full":runMock(100,60);$("#mini").onclick=()=>PMODE?location.hash="pq-mini":runMock(25,15)}
 function runMock(n,min,pre,meta){const qs=pre||buildMock(n);n=qs.length;const ans=Array(n).fill(-1),sel=Array(n).fill(-1),flag=Array(n).fill(0),gs=Array(n).fill(0),tm=Array(n).fill(0);
   let cur=0,t0=Date.now(),omrOpen=false;const end=Date.now()+min*6e4;
@@ -3307,6 +3330,10 @@ function runMock(n,min,pre,meta){const qs=pre||buildMock(n);n=qs.length;const an
    छापण्याने कोणतीही प्रगती नोंदली जात नाही. */
 let PMODE=false;
 function PB(t,extra){return `<div class="pbar"><button class="btn" type="button" data-print>🖨 ${t||"प्रिंट / PDF"}</button>${extra||""}<small>PDF हवी असल्यास प्रिंट मेनूमध्ये "Save as PDF" निवडा.</small></div>`}
+/* सोडवा / प्रिंट निवड: प्रिंट मोडमध्ये संच/पेपरवर टॅप केल्यास छापण्याचे पान (#pq-…) उघडते */
+function PSW(w){return `<div class="psw noprint"><button type="button" class="btn ${PMODE?"":"pri"}" data-pm="0">▶ सोडवा</button><button type="button" class="btn ${PMODE?"pri":""}" data-pm="1">🖨 प्रिंट / PDF</button></div><p class="exp g pmh noprint" ${PMODE?"":"hidden"}>🖨 <b>प्रिंट मोड चालू.</b> आता खालील कोणत्याही ${w}वर टॅप करा: सोडवण्याऐवजी त्याचे <b>सर्व प्रश्न</b> छापण्याचे पान उघडेल (प्रश्नपत्रिका, OMR व उत्तरतालिका). तिथे "Save as PDF" निवडून PDF मिळेल.</p>`}
+function pswBind(){const set=v=>{PMODE=v;document.body.classList.toggle("pm",v);main.querySelectorAll("[data-pm]").forEach(x=>x.classList.toggle("pri",(x.dataset.pm==="1")===v));const h=main.querySelector(".pmh");if(h)h.hidden=!v};
+  main.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>set(b.dataset.pm==="1"));set(PMODE)}
 function doPrint(){try{window.print()}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-print]");if(b){e.preventDefault();doPrint()}});
 let pOpened=[];
@@ -3326,6 +3353,7 @@ function paperOf(key){let m;
   if(m=key.match(/^fm(\d+)$/)){const k=+m[1]-1;if(k<0||k>=NFM)return null;return{t:"मॉक "+(k+1),qs:fixedMock(k),min:60,k:key}}
   if(m=key.match(/^st-([a-z]+)-(\d+)$/)){const k=+m[2]-1;if(!SN[m[1]]||!TESTS[m[1]]||k<0||k>=TESTS[m[1]])return null;return{t:SN[m[1]].name+" चाचणी "+(k+1),qs:subTest(m[1],k),min:20,k:key}}
   if(m=key.match(/^gp(\d+)$/)){const k=+m[1]-1,qs=guessPaper(k);if(!qs.length)return null;return{t:gtitle(k),qs,min:60,k:key}}
+  if(m=key.match(/^ac(\d+)$/)){const k=+m[1];if(k<1||k>NAC)return null;const qs=acPaper(k);if(!qs.length)return null;return{t:actitle(k),qs,min:60,k:key}}
   if(m=key.match(/^yp(\d{4}(?:-[a-z]+)?)$/)){const qs=yearPaper(m[1]);if(!qs.length)return null;return{t:"प्रश्नपत्रिका "+ptitle(m[1],qs)+" (मूळ "+qs.length+" प्रश्न)",qs,min:Math.max(5,Math.round(qs.length*.6)),k:key}}
   if(m=key.match(/^l-(.+)$/)){const l=LX[m[1]];if(!l)return null;let qs=l.q.map(q=>toQ(l,q)).filter(q=>!q.c);
     if(GEN[l.id])qs=qs.concat(withSeed(hsh("pl"+l.id),()=>Array.from({length:Math.max(0,15-qs.length)},()=>genFor(l.id))));
@@ -3497,7 +3525,7 @@ function readBackup(f){const r=new FileReader();r.onload=()=>{let o;try{o=JSON.p
     vProgress();$("#bkm").innerHTML=`<div class="exp g">बॅकअप उघडला ✓ सर्व प्रगती परत आली.</div>`}};
   r.onerror=()=>{$("#bkm").innerHTML=`<div class="exp r">फाइल वाचता आली नाही.</div>`};r.readAsText(f)}
 
-function route(){clearInterval(timer);const h=location.hash.slice(1)||"today";
+function route(){clearInterval(timer);document.body.classList.remove("pm");const h=location.hash.slice(1)||"today";
   const tab=h.startsWith("l-")||h.startsWith("rv-")||h==="sh"||h.startsWith("sh-")||h==="strategy"||h==="ref"||h.startsWith("rf-")||h.startsWith("pq-l-")?"learn":/^pq-(sub-|py-|mix$|wrong$|due$)/.test(h)?"practice":h.startsWith("mr-")||h.startsWith("pq-")||h==="guess"?"mock":h==="plan"||h.startsWith("plan-")?"today":h;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+tab));
   if(h.startsWith("l-"))vLesson(h.slice(2));else if(h.startsWith("rv-"))vRevise(h.slice(3));else if(h.startsWith("mr-"))vMockReview(h.slice(3));else if(h.startsWith("rf-"))vRefSec(h.slice(3));else if(h==="sh"||h.startsWith("sh-"))vSheet(h.slice(3));else if(h.startsWith("pq-"))vPaper(h.slice(3));else if(h==="plan"||h.startsWith("plan-"))vPlan(h.slice(5));
