@@ -379,7 +379,361 @@ src:[
 ["KhelNow: आशियाई चॅम्पियन्स ट्रॉफी", "https://khelnow.com/hockey/india-japan-final-report-mens-hockey-asian-champions-trophy-202611"],
 ["The Hitavada: राष्ट्रीय क्रीडा पुरस्कार", "https://www.thehitavada.com/Encyc/2026/11/14/president-murmu-presents-national-sports-awards.html"],
 ["Himalayan Times: सूर्य किरण समारोप", "https://thehimalayantimes.com/nepal/nepal-india-joint-military-exercise-surya-kiran-concludes-in-rupandehi"],
-["PR Newswire: TIME पर्सन ऑफ द इयर 2026", "https://www.prnewswire.com/news-releases/time-names-the-2026-time-person-of-the-year-dario-amodei-302963449.html"]]}
+["PR Newswire: TIME पर्सन ऑफ द इयर 2026", "https://www.prnewswire.com/news-releases/time-names-the-2026-time-person-of-the-year-dario-amodei-302963449.html"]]},
+{id:"ca11",
+s:"ca",
+t:"पुस्तके, लेखक व पुरस्कार 2026",
+imp:3,
+pyq:"हा PYQ मधील सर्वात मोठा गट आहे: गट-क च्या 6 पत्रिकांतील (2018 ते 11 जानेवारी 2026) चालू घडामोडींच्या 95 पैकी सुमारे 20 प्रश्न. पुस्तक–लेखक, चित्रपट पुरस्कार, महाराष्ट्रातील पुरस्कार.",
+d:`## पुस्तके व लेखक
+|पुस्तक|लेखक|लक्षात ठेवा|
+|<b>Triumph of the Indian Republic</b>|माजी राष्ट्रपती <b>रामनाथ कोविंद</b>|आत्मचरित्र; पंतप्रधानांच्या हस्ते प्रकाशन, 12 ऑगस्ट 2026, विज्ञान भवन|
+|<b>Belonging: A Journey of Love</b>|<b>सोनिया गांधी</b>|आठवणी; 10 नोव्हेंबर 2026; HarperCollins India|
+|<b>अपनापन</b>|<b>शिवराज सिंह चौहान</b>|नरेंद्र मोदींसोबतचे अनुभव; 26 मे 2026|
+|<b>A Sixth of Humanity</b>|देवेश कपूर व अरविंद सुब्रमण्यम|स्वतंत्र भारताचा विकास-प्रवास|
+|<b>The End of Everything</b>|एम. जॉन हॅरिसन|बुकर 2026|
+|<b>Taiwan Travelogue</b>|यांग शुआंग-झी|आंतरराष्ट्रीय बुकर 2026|
+## साहित्य अकादमी पुरस्कार 2025 (घोषणा 16 मार्च 2026)
+|भाषा|लेखक|पुस्तक|
+|मराठी|<b>राजू बाविस्कर</b>|काळ्या-निळ्या रेषा (आत्मकथन)|
+|हिंदी|<b>ममता कालिया</b>|जीते जी इलाहाबाद (आठवणी)|
+|इंग्रजी|<b>नवतेज सरना</b>|Crimson Spring (कादंबरी; पार्श्वभूमी जालियनवाला बाग हत्याकांड)|
+## चित्रपट पुरस्कार
+- <b>72 वे राष्ट्रीय चित्रपट पुरस्कार</b> (वर्ष 2024; जाहीर जुलै 2026): सर्वोत्कृष्ट चित्रपट <b>आर्टिकल 370</b>; अभिनेता <b>कार्तिक आर्यन</b> (चंदू चॅम्पियन) व <b>मामूट्टी</b> (ब्रमयुगम) यांना विभागून; अभिनेत्री <b>यामी गौतम</b> (आर्टिकल 370); दिग्दर्शक राजकुमार पेरियासामी (अमरन); मराठी चित्रपट <b>मुक्काम पोस्ट बोंबीलवाडी</b>; दादासाहेब फाळके पुरस्कार <b>अनंत नाग</b>.
+- <b>98 वे ऑस्कर</b> (15 मार्च 2026): चित्रपट <b>One Battle After Another</b>; दिग्दर्शक पॉल थॉमस अँडरसन; अभिनेता मायकेल बी. जॉर्डन (Sinners); अभिनेत्री जेसी बकली (Hamnet); आंतरराष्ट्रीय चित्रपट Sentimental Value (<b>नॉर्वे</b>).
+- <b>57 वा IFFI</b> (गोवा, 20–28 नोव्हेंबर 2026): सुवर्ण मयूर <b>Aquí</b> (दिग्दर्शक तियागो गेदेस; पोर्तुगीज-फ्रेंच); बक्षीस ₹51 लाख; अभिनेता ऋषभ शेट्टी.
+## महाराष्ट्रातील पुरस्कार
+- <b>लोकमान्य टिळक राष्ट्रीय पुरस्कार 2026</b>: राष्ट्रीय सुरक्षा सल्लागार <b>अजित डोवाल</b>; 1 ऑगस्ट 2026, पुणे; अमित शाह यांच्या हस्ते. (2025: नितीन गडकरी.)
+- <b>पद्मपाणी जीवनगौरव 2026</b> (11 वा अजिंठा-वेरूळ आंतरराष्ट्रीय चित्रपट महोत्सव, छत्रपती संभाजीनगर): संगीतकार <b>इलयाराजा</b>. (2025: सई परांजपे.)
+- <b>लता दीनानाथ मंगेशकर पुरस्कार 2026</b> (पाचवा): <b>कैलाश सत्यार्थी</b>; 24 एप्रिल, पुणे.
+- महाराष्ट्र भूषण 2024: राम सुतार (प्रदान नोव्हेंबर 2025). 2025 च्या पुरस्काराची घोषणा 23 डिसेंबर 2026 पर्यंतच्या शोधात आढळली नाही.
+## शौर्य व आंतरराष्ट्रीय
+- <b>अशोक चक्र 2026</b> (प्रजासत्ताक दिन): ग्रुप कॅप्टन <b>शुभांशू शुक्ला</b>. कीर्ती चक्र तिघांना, त्यांत गगनयान अंतराळवीर प्रशांत बालकृष्णन नायर.
+- <b>आबेल पुरस्कार 2026</b> (गणित): <b>गेर्ड फाल्टिंग्ज</b>, हा पुरस्कार मिळवणारे पहिले जर्मन.
+- <b>फील्ड्स पदक 2026</b> (फिलाडेल्फिया): यू डेंग, जॉन पार्डन, जेकब त्सिमरमन, <b>हाँग वांग</b> (हे पदक मिळवणाऱ्या तिसऱ्या महिला).
+- <b>रॅमन मॅगसेसे 2026</b>: टॉमी कोह (सिंगापूर), रुना खान (बांगलादेश), बो की (म्यानमार). <b>एकही भारतीय नाही</b>. (2025: Educate Girls ही भारतीय संस्था.)
+- <b>मिस वर्ल्ड 2026</b> (73 वी; न्हा ट्रांग, व्हिएतनाम): जोहेरी मोला, <b>डॉमिनिकन रिपब्लिक</b>.`,
+sn:["पुस्तके: कोविंद = Triumph of the Indian Republic · सोनिया गांधी = Belonging · शिवराज चौहान = अपनापन", "साहित्य अकादमी 2025: मराठी राजू बाविस्कर, हिंदी ममता कालिया, इंग्रजी नवतेज सरना", "72 वे राष्ट्रीय चित्रपट: आर्टिकल 370; कार्तिक आर्यन + मामूट्टी; यामी गौतम; मराठी मुक्काम पोस्ट बोंबीलवाडी", "ऑस्कर 98: One Battle After Another · IFFI 57: Aquí", "टिळक पुरस्कार: डोवाल · पद्मपाणी: इलयाराजा · लता मंगेशकर: कैलाश सत्यार्थी · अशोक चक्र: शुभांशू शुक्ला", "आबेल: फाल्टिंग्ज · मॅगसेसे 2026: भारतीय नाही · मिस वर्ल्ड: डॉमिनिकन रिपब्लिक"],
+tr:["टिळक पुरस्कार: 2025 गडकरी, 2026 डोवाल. पद्मपाणी: 2025 सई परांजपे, 2026 इलयाराजा. वर्ष नीट वाचा.", "72 वे राष्ट्रीय चित्रपट पुरस्कार 2024 च्या चित्रपटांसाठी आहेत, पण 2026 मध्ये जाहीर झाले.", "आबेल पुरस्कार = गणित (नॉर्वे), नोबेलमध्ये गणित नाही.", "IFFI चा सुवर्ण मयूर आणि ऑस्कर यांचे विजेते चित्रपट वेगळे."],
+src:[
+["Scroll: साहित्य अकादमी 2025", "https://scroll.in/article/1091420/2025-sahitya-akademi-awards-novelist-navtej-sarmas-crimson-night-wins-in-english"],
+["PMO: कोविंद यांचे आत्मचरित्र", "https://www.pmindia.gov.in/en/news_updates/pm-releases-autobiography-of-former-president-shri-ram-nath-kovind/"],
+["Wikipedia: Belonging", "https://en.wikipedia.org/wiki/Belonging:_A_Journey_of_Love"],
+["PIB: अपनापन", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260966&reg=48&lang=2"],
+["ETV Bharat: 72 वे राष्ट्रीय चित्रपट पुरस्कार", "https://www.etvbharat.com/en/entertainment/72nd-national-film-awards-winners-complete-list-of-winners-across-all-categories-enn26071803273"],
+["ABC News: ऑस्कर 2026", "https://abcnews.com/GMA/Culture/oscars-2026-full-winners-list/story?id=130769299"],
+["PIB: IFFI सुवर्ण मयूर", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343233&reg=48&lang=2"],
+["Pioneer: टिळक पुरस्कार", "https://dailypioneer.com/news/nsa-ajit-doval-conferred-lokmanya-tilak-national-award-2026-in-pune"],
+["Adda247: पद्मपाणी पुरस्कार", "https://currentaffairs.adda247.com/ilaiyaraaja-to-receive-padmapani-award-at-ajanta-ellora-international-film-festival-2026/"],
+["Drishti: लता मंगेशकर पुरस्कार", "https://www.drishtiias.com/state-pcs-current-affairs/kailash-satyarthi-to-receive-lata-deenanath-mangeshkar-award-2026-in-pune"],
+["GKToday: शौर्य पुरस्कार", "https://www.gktoday.in/republic-day-gallantry-awards-honouring-armed-forces-bravery/"],
+["आबेल पुरस्कार", "https://abelprize.no/article/2026/gerd-faltings-awarded-2026-abel-prize"],
+["Nature: फील्ड्स पदक", "https://www.nature.com/articles/d41586-026-02169-1"],
+["InsightsIAS: मॅगसेसे 2026", "https://www.insightsonindia.com/2026/09/02/the-ramon-magsaysay-award/"],
+["Wikipedia: मिस वर्ल्ड 2026", "https://en.wikipedia.org/wiki/Miss_World_2026"]]},
+{id:"ca12",
+s:"ca",
+t:"देशात पहिले, विज्ञान-अवकाश, संरक्षण व न्यायालय 2026",
+imp:3,
+pyq:"'भारतातील/जगातील पहिले ___' हा आयोगाचा आवडता प्रकार: पहिली क्लोन कालवड, पहिली AI अंगणवाडी, पहिले लव्हेंडर फार्म. विज्ञान व संरक्षण धरून 95 पैकी सुमारे 14 प्रश्न.",
+d:`## पहिले / पहिली
+|काय|कोठे / कोण|
+|पहिली <b>वंदे भारत स्लीपर</b>|<b>हावडा – कामाख्या (गुवाहाटी)</b>; 17 जानेवारी 2026|
+|पहिली <b>हायड्रोजन रेल्वे</b>|<b>जिंद – सोनीपत</b>, हरियाणा; 17 जुलै 2026; सुमारे 89 किमी|
+|जगातील पहिला <b>अणु-उष्णतेवर चालणारा हायड्रोजन निर्मिती प्रकल्प</b>|IGCAR, <b>कल्पक्कम</b> (तमिळनाडू); 26 जून 2026|
+|पहिली <b>सहकारी टॅक्सी सेवा</b>|<b>भारत टॅक्सी</b>; अमित शाह यांच्या हस्ते, 5 फेब्रुवारी 2026; चालकांकडून कमिशन नाही|
+|पश्चिम बंगालचे पहिले भाजप मुख्यमंत्री|<b>सुवेंदू अधिकारी</b> (मे 2026)|
+|आंध्र प्रदेश उच्च न्यायालयाच्या पहिल्या महिला मुख्य न्यायमूर्ती|<b>लिसा गिल</b> (एप्रिल 2026)|
+|महिला कँडिडेट्स बुद्धिबळ जिंकणारी पहिली भारतीय|<b>आर. वैशाली</b>|
+## नाव बदल
+- <b>केरळ → केरळम</b> (Keralam): संसदेची मंजुरी ऑगस्ट 2026; कायदा <b>25 ऑगस्ट 2026</b> पासून लागू. राज्यघटनेच्या <b>कलम 3</b> नुसार साध्या बहुमताने; पहिल्या व चौथ्या अनुसूचीत बदल. कलम 368 ची घटनादुरुस्ती लागत नाही.
+## अवकाश
+- <b>आर्टेमिस-2</b> (NASA): 1 ते 10 एप्रिल 2026; चार अंतराळवीर (रीड वाइजमन, व्हिक्टर ग्लोव्हर, क्रिस्टिना कोच, जेरेमी हॅन्सन); चंद्राभोवती प्रदक्षिणा, <b>चंद्रावर उतरले नाहीत</b>.
+- <b>LVM3-M6</b> (24 डिसेंबर 2025): BlueBird Block-2 उपग्रह; भारतीय भूमीवरून सोडलेला सर्वात जड उपग्रह.
+- <b>PSLV-C62</b> (12 जानेवारी 2026): EOS-N1 (अन्वेषा) उपग्रह; मोहीम <b>अयशस्वी</b>.
+## अणुऊर्जा
+- <b>SHANTI कायदा 2025</b>: Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India. खासगी कंपन्यांना अणुऊर्जा निर्मितीत प्रवेश; अणुऊर्जा कायदा 1962 व अणु-दायित्व कायदा 2010 यांची जागा घेतली.
+## संरक्षण
+- <b>INS अरिदमन</b>: भारताची <b>तिसरी</b> अणुशक्तीवर चालणारी बॅलिस्टिक क्षेपणास्त्र पाणबुडी (अरिहंत, अरिघातनंतर); 3 एप्रिल 2026.
+- <b>INS तारागिरी</b> (3 एप्रिल) व <b>INS महेंद्रगिरी</b> (11 जुलै 2026): प्रोजेक्ट 17A फ्रिगेट; विशाखापट्टणम येथे दाखल. दोन्हींची बांधणी माझगाव डॉक, मुंबई.
+- <b>LRLACM</b>: लांब पल्ल्याचे स्वदेशी क्रूझ क्षेपणास्त्र; DRDO ची चाचणी 15 जून 2026, ओडिशा.
+|सराव|देश|2026 मध्ये|
+|<b>युद्ध अभ्यास</b> (22 वा)|भारत–अमेरिका|औली (उत्तराखंड) व महाजन (राजस्थान)|
+|<b>धर्म गार्डियन</b> (7 वा)|भारत–जपान|चौबटिया, उत्तराखंड|
+|<b>मलबार</b>|भारत, अमेरिका, जपान, ऑस्ट्रेलिया|जपान (योकोसुका)|
+|<b>मिलन</b> व आंतरराष्ट्रीय नौदल संचलन|बहुराष्ट्रीय|विशाखापट्टणम, फेब्रुवारी|
+## सर्वोच्च न्यायालय
+- <b>हरीश राणा</b> खटला (11 मार्च 2026): भारतात पहिल्यांदाच एका व्यक्तीला <b>निष्क्रिय इच्छामरणाची</b> परवानगी. सक्रिय इच्छामरण आजही बेकायदा.
+- <b>डॉ. जया ठाकूर</b> खटला (30 जानेवारी 2026): <b>मासिक पाळीतील आरोग्य</b> हा कलम <b>21</b> खालील जीवनाच्या अधिकाराचा भाग; शाळांत मोफत सॅनिटरी पॅड देण्याचे निर्देश.
+## वारसा व पर्यावरण
+- <b>सारनाथ</b> (उत्तर प्रदेश): भारताचे <b>45 वे</b> UNESCO जागतिक वारसा स्थळ; 48 वे अधिवेशन, <b>बुसान</b> (द. कोरिया), जुलै 2026. (44 वे: मराठा लष्करी भूप्रदेश.)
+- <b>रामसर स्थळे: 103</b> (डिसेंबर 2026). 100 वे: सुरहा ताल (बलिया, उ.प्र.; 5 जून 2026). नवीनतम: <b>सुखना</b> (चंदीगड) व सौज झील (मैनपुरी, उ.प्र.), 15 ऑक्टोबर 2026.
+- महाराष्ट्रातील रामसर: नांदूर मध्यमेश्वर, लोणार, ठाणे खाडी.`,
+sn:["वंदे भारत स्लीपर: हावडा–कामाख्या · हायड्रोजन रेल्वे: जिंद–सोनीपत", "अणु-उष्णता हायड्रोजन: कल्पक्कम · सहकारी टॅक्सी: भारत टॅक्सी", "केरळ → केरळम: 25 ऑगस्ट 2026, कलम 3", "INS अरिदमन: तिसरी अणु-क्षेपणास्त्र पाणबुडी", "हरीश राणा: निष्क्रिय इच्छामरण · जया ठाकूर: मासिक पाळी आरोग्य, कलम 21", "सारनाथ: 45 वे वारसा स्थळ · रामसर 103"],
+tr:["आर्टेमिस-2 चंद्रावर उतरली नाही; फक्त प्रदक्षिणा.", "राज्याचे नाव बदलणे: कलम 3, साधे बहुमत. कलम 368 नाही.", "LVM3-M6 हे डिसेंबर 2025 चे यश; PSLV-C62 हे जानेवारी 2026 चे अपयश.", "युद्ध अभ्यास = अमेरिका; धर्म गार्डियन = जपान; सूर्य किरण = नेपाळ."],
+src:[
+["PIB: वंदे भारत स्लीपर", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210517&reg=48&lang=2"],
+["PIB: हायड्रोजन रेल्वे", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285268&reg=48&lang=2"],
+["The Week: कल्पक्कम हायड्रोजन", "https://www.theweek.in/news/india/2026/06/27/india-world-first-nuclear-powered-hydrogen-production-facility.html"],
+["AIR: भारत टॅक्सी", "https://www.newsonair.gov.in/union-minister-amit-shah-launches-indias-first-cooperative-based-ride-hailing-platform-bharat-taxi"],
+["Drishti: केरळम", "https://www.drishtiias.com/daily-updates/daily-news-analysis/parliament-passes-bill-to-rename-kerala-as-keralam"],
+["NASA: आर्टेमिस-2", "https://www.nasa.gov/centers-and-facilities/johnson/artemis-ii-mission-milestones-an-image-and-video-recap/"],
+["PIB: SHANTI", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206598&reg=48&lang=2"],
+["Wikipedia: INS अरिदमन", "https://en.wikipedia.org/wiki/INS_Aridhaman"],
+["Manorama: INS महेंद्रगिरी", "https://www.manoramayearbook.in/current-affairs/india/2026/07/11/indian-navy-commissions-ins-mahendragiri.html"],
+["US Army: युद्ध अभ्यास", "https://www.army.mil/article/295425/us_indian_armies_open_exercise_yudh_abhyas_2026"],
+["Verfassungsblog: हरीश राणा", "https://verfassungsblog.de/harish-rana-v-union-of-india/"],
+["SC Observer: मासिक पाळी आरोग्य", "https://www.scobserver.in/journal/supreme-court-directs-implementation-of-menstrual-health-facilities-in-schools/"],
+["PIB: सारनाथ", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2289399&reg=48&lang=1"],
+["EKWMA: नवीन रामसर स्थळे", "https://ekwma.in/new-ramsar-sites-india/"]]},
+{id:"ca13",
+s:"ca",
+t:"योजना, पोर्टल, ॲप व पूर्ण रूपे 2026",
+imp:3,
+pyq:"95 पैकी सुमारे 18 प्रश्न. आयोग योजनेचे नाव देऊन उद्देश, रक्कम, मंत्रालय, राज्य किंवा पूर्ण रूप विचारतो (उदा. ECINET, YUVIKA, PSA, ILGMS, मैत्री).",
+d:`## केंद्र सरकारच्या योजना
+|योजना|मुख्य मुद्दा|
+|<b>VB-G RAM G</b>|MGNREGA ची जागा; <b>1 जुलै 2026</b> पासून; प्रत्येक ग्रामीण कुटुंबाला <b>125 दिवस</b> रोजगाराची हमी (आधी 100)|
+|<b>PM RAHAT</b>|रस्ते अपघातग्रस्तांना <b>₹1.5 लाखांपर्यंत</b> कॅशलेस उपचार, अपघातापासून <b>7 दिवस</b>; फेब्रुवारी 2026|
+|<b>जल जीवन मिशन 2.0</b>|ग्रामीण घरांना नळाचे पाणी; लक्ष्य <b>2028</b>|
+|<b>इंडिया सेमीकंडक्टर मिशन 2.0</b>|अर्थसंकल्प 2026–27 मध्ये घोषणा; मंत्रिमंडळ मंजुरी जुलै 2026|
+|<b>PM-KISAN</b>|2026–31 साठी पुढे सुरू (वर्षाला ₹6,000)|
+|<b>कापूस उत्पादकता मिशन</b>|सुमारे ₹5,659 कोटी; मे 2026|
+## पूर्ण रूपे
+- <b>VB-G RAM G</b>: Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin).
+- <b>PM RAHAT</b>: Road Accident Victims' Hospitalisation and Assured Treatment.
+- <b>SHANTI</b>: Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India.
+## पोर्टल व ॲप
+|नाव|कोणाचे / कशासाठी|
+|<b>PANKHUDI</b>|महिला व बालविकास मंत्रालय; CSR व भागीदारी एकाच व्यासपीठावर (जानेवारी 2026); रोख देणगी नाही|
+|<b>PM-AJAY पोर्टल व ॲप</b>|सामाजिक न्याय मंत्रालय; अनुसूचित जाती अभ्युदय योजना|
+|<b>NMMS 2.0</b>|VB-G RAM G साठी हजेरी व कामावर देखरेख (ऑक्टोबर 2026)|
+|<b>PAI 3.0</b>|पंचायती राज मंत्रालय; Panchayat Advancement Index (डिसेंबर 2026)|
+|<b>India Code</b> (नवे रूप)|सर्व कायदे एका ठिकाणी; 22 भाषा; AI शोध (ऑगस्ट 2026)|
+|<b>भारत टॅक्सी</b>|सहकारी टॅक्सी ॲप|
+## महाराष्ट्र
+- <b>महाराष्ट्र महिला शेतकरी सक्षमीकरण कायदा 2026</b> (विधिमंडळ, जुलै 2026): महिला शेतकऱ्यांसाठी स्वतंत्र कायदा करणारे <b>पहिले राज्य</b>. जमीन नावावर नसली तरी 'महिला शेतकरी प्रमाणपत्र' मिळते. <b>⚠</b> विधेयक मंजुरीची व कायदा लागू होण्याची नेमकी तारीख स्रोतांत वेगळी आहे.
+- <b>मुख्यमंत्री ग्रामीण पशुधन उद्योजकता योजना</b> (26 नोव्हेंबर 2026): सर्वसाधारण <b>50%</b>, अनुसूचित जाती/जमाती <b>75%</b> अनुदान; अर्ज MahaDBT 2.0 वर.
+- <b>महा AI</b> व <b>MahaDBT 2.0</b> (जून 2026): NIC च्या सहकार्याने शासकीय सेवांसाठी AI व्यासपीठ.
+## इतर राज्ये
+- <b>बांगलार युवा साथी</b>: पश्चिम बंगाल (एप्रिल 2026). पश्चिम बंगाल जून 2026 मध्ये आयुष्मान भारत PM-JAY मध्ये सामील.
+- <b>मुख्यमंत्री सेहत योजना</b>: पंजाब; कुटुंबाला ₹10 लाखांपर्यंत मोफत उपचार.
+- <b>TAPS</b>: तमिळनाडू; राज्य कर्मचाऱ्यांसाठी निश्चित निवृत्तिवेतन.`,
+sn:["VB-G RAM G: 125 दिवस, 1 जुलै 2026 पासून, MGNREGA ऐवजी", "PM RAHAT: अपघात, ₹1.5 लाख, 7 दिवस", "PANKHUDI: महिला व बालविकास, CSR · PAI 3.0: पंचायती राज", "महिला शेतकरी कायदा: महाराष्ट्र पहिले राज्य", "पशुधन उद्योजकता: 50% / 75%", "युवा साथी = प. बंगाल · सेहत योजना = पंजाब · TAPS = तमिळनाडू"],
+tr:["MGNREGA = 100 दिवस; VB-G RAM G = 125 दिवस.", "PM RAHAT = रस्ते अपघात; आपत्ती मदत नाही.", "PANKHUDI मध्ये रोख देणगी स्वीकारली जात नाही.", "PAI पंचायतींसाठी आहे, राज्यांसाठी नाही."],
+src:[
+["PIB: VB-G RAM G", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2279446&reg=48&lang=2"],
+["PIB: PM RAHAT", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233219&reg=3&lang=2"],
+["DD News: PANKHUDI", "https://ddnews.gov.in/en/govt-launches-pankhudi-portal-to-boost-csr-partnerships-for-women-and-child-welfare/"],
+["PIB: PM-AJAY", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265106&reg=3&lang=1"],
+["NIC: नवी पोर्टल व ॲप", "https://www.nic.gov.in/"],
+["GKToday: India Code", "https://www.gktoday.in/government-launches-revamped-india-code-portal/"],
+["योजनांची यादी 2026", "https://currentaffairspulse.com/important-current-affairs/government-schemes-2026"],
+["InsightsIAS: महिला शेतकरी कायदा", "https://www.insightsonindia.com/2026/07/16/maharashtra-gives-legal-recognition-to-women-farmers/"],
+["GramSuvidha: पशुधन योजना", "https://gramsuvidha.co.in/en/mukhyamantri-gramin-pashudhan-udyojakta-yojana-maharashtra-guide/"],
+["Swarajya: महा AI", "https://swarajyamag.com/news-brief/maharashtra-launches-maha-ai-and-digital-governance-reforms-to-streamline-public-services-and-welfare-delivery"],
+["राज्यांच्या योजना", "https://studyyr.com/govt-schemes/"]]},
+{id:"ca14",
+s:"ca",
+t:"निर्देशांक, अहवाल, प्रकाशक व दिनविशेष 2026",
+imp:3,
+pyq:"अहवाल कोणी प्रसिद्ध केला, भारत कितवा, पहिला देश कोणता, आणि दिनाची संकल्पना (थीम) काय, असे प्रश्न येतात (उदा. GODT अहवाल, भारत रोजगार अहवाल, शून्य भेदभाव दिवस). 2024 च्या पत्रिकेत 18 पैकी 4 प्रश्न अहवाल व अर्थसंकल्पावर.",
+d:`## जागतिक निर्देशांक: भारताचा क्रमांक
+|निर्देशांक|प्रकाशक|भारत|पहिला|
+|<b>मानव विकास (HDR 2026)</b>|UNDP|<b>127</b> / 193; HDI <b>0.700</b>; पहिल्यांदाच '<b>उच्च</b>' गटात|–|
+|<b>जागतिक नवोन्मेष (GII 2026)</b>|WIPO|<b>38</b> / 139|स्वित्झर्लंड|
+|<b>जागतिक आनंद 2026</b>|ऑक्सफर्ड विद्यापीठाचे Wellbeing Research Centre|<b>116</b> / 147|फिनलंड (सलग 9 वे वर्ष)|
+|<b>पत्रकारिता स्वातंत्र्य 2026</b>|RSF|<b>157</b> / 180|नॉर्वे|
+|<b>लिंगभाव तफावत 2026</b>|जागतिक आर्थिक मंच (WEF)|<b>131</b> / 145|आइसलँड|
+|<b>जागतिक शांतता (GPI 2026)</b>|Institute for Economics & Peace|<b>127</b> / 163|आइसलँड|
+|<b>भ्रष्टाचार धारणा (CPI 2025)</b>|Transparency International|<b>91</b> / 182 (गुण 39)|–|
+|<b>जागतिक भूक (GHI 2026)</b>|Concern Worldwide व Welthungerhilfe|<b>100</b> / 122|–|
+- HDR 2026 मधील शेजारी: चीन 74, श्रीलंका 91, भूतान 125 (भारताच्या पुढे); बांगलादेश 134, नेपाळ 144, पाकिस्तान 166 (मागे). मागील अहवालात (HDR 2025) भारत 130 वा होता.
+## स्वच्छ सर्वेक्षण 2025–26 (11 नोव्हेंबर 2026)
+- सुपर स्वच्छ लीग: <b>नवी मुंबई पहिली</b>, सुरत दुसरी, विजयवाडा तिसरी. इंदूरची सलग 8 वर्षांची आघाडी संपली.
+- किनारी शहरे: पुरी पहिले; <b>रत्नागिरी</b> तिसरे.
+## आर्थिक पाहणी 2025–26 (केंद्र)
+- संसदेत सादर <b>29 जानेवारी 2026</b>; मुख्य आर्थिक सल्लागारांच्या मार्गदर्शनाखाली तयार.
+- 2025–26 मधील वाढ <b>7.4%</b> (पहिला आगाऊ अंदाज); 2026–27 चा अंदाज <b>6.8% ते 7.2%</b>.
+## दिनविशेष व संकल्पना 2026
+|दिवस|संकल्पना|
+|राष्ट्रीय विज्ञान दिन (28 फेब्रुवारी)|Women in Science: Catalysing Viksit Bharat|
+|आंतरराष्ट्रीय महिला दिन (8 मार्च)|Rights. Justice. Action. For ALL Women and Girls|
+|जागतिक आरोग्य दिन (7 एप्रिल)|Together for health. Stand with science|
+|जागतिक पर्यावरण दिन (5 जून)|Inspired by Nature; यजमान <b>अझरबैजान</b> (बाकू)|
+|आंतरराष्ट्रीय योग दिन (21 जून)|<b>Yoga for Healthy Ageing</b>; मुख्य कार्यक्रम <b>कोलकाता</b>|`,
+sn:["HDI 127 (0.700, 'उच्च' गट) · GPI 127 · GII 38 · आनंद 116", "पत्रकारिता 157 · लिंगभाव 131 · CPI 91 · GHI 100", "प्रकाशक: GII = WIPO · लिंगभाव = WEF · पत्रकारिता = RSF · HDI = UNDP · GPI = IEP", "स्वच्छ सर्वेक्षण 2025–26: नवी मुंबई पहिली", "आर्थिक पाहणी: 29 जाने 2026; 7.4%; पुढील वर्ष 6.8–7.2%", "योग दिन: Healthy Ageing, कोलकाता · पर्यावरण दिन: अझरबैजान"],
+tr:["HDI व GPI दोन्हींत भारत 127 वा आहे, पण एकूण देश वेगळे (193 व 163).", "आइसलँड: शांतता व लिंगभाव समानता; फिनलंड: आनंद; नॉर्वे: पत्रकारिता; स्वित्झर्लंड: नवोन्मेष.", "HDR 2025 मध्ये 130 वा, HDR 2026 मध्ये 127 वा. अहवालाचे वर्ष पाहा.", "इंदूर 2024–25 पर्यंत पहिले; 2025–26 मध्ये नवी मुंबई."],
+src:[
+["NextIAS: HDR 2026", "https://www.nextias.com/ca/current-affairs/02-12-2026/human-development-report-2026"],
+["WIPO: भारत GII 2026", "https://www.wipo.int/gii-ranking/en/india"],
+["Deccan Herald: आनंद अहवाल", "https://www.deccanherald.com/india/india-ranks-116th-in-world-happiness-report-2026-behind-pakistan-bangladesh-3938004"],
+["The Wire: RSF 2026", "https://thewire.in/media/india-is-157th-out-of-180-countries-on-rsfs-2026-world-press-freedom-index"],
+["Utkarsh: लिंगभाव तफावत", "https://utkarsh.com/current-affairs/international/index-update/india-retained-131st-rank-on-global-gender-gap-index-2026"],
+["Sanskriti IAS: GPI 2026", "https://www.sanskritiias.com/current-affairs/global-peace-index-gpi-2026-top-10-safest-and-most-peaceful-countries-in-the-world-india-ranked-127t"],
+["NewsBytes: CPI 2025", "https://www.newsbytesapp.com/news/india/corruption-perceptions-index-2025-india-ranks-91st-among-182-countries/story"],
+["India.com: स्वच्छ सर्वेक्षण", "https://www.india.com/news/india/navi-mumbai-beats-indore-to-become-indias-cleanest-city-check-full-list-of-swachh-survekshan-winners-8544068/"],
+["PIB: आर्थिक पाहणी", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2219907&reg=48&lang=2"],
+["UNEP: पर्यावरण दिन", "https://www.unep.org/en/events/un-day/world-environment-day-2026"],
+["AIR: योग दिन", "https://newsonair.gov.in/theme-of-iyd-2026-is-yoga-for-healthy-ageing-pm-modi-will-lead-main-event-in-kolkata/"],
+["Drishti: विज्ञान दिन", "https://www.drishtiias.com/state-pcs-current-affairs/national-science-day-2026"],
+["WHO: आरोग्य दिन", "https://www.who.int/news-room/events/detail/2026/04/07/default-calendar/world-health-day-2026-together-for-health-stand-with-science"],
+["UN Women: महिला दिन", "https://eca.unwomen.org/en/stories/in-focus/2026/03/in-focus-international-womens-day-2026"]]},
+{id:"ca15",
+s:"ca",
+t:"परिषदा, नेते, नियुक्त्या व निधन 2026",
+imp:3,
+pyq:"परिषदेचे ठिकाण (कंपाला, व्हिएन्तियान, दोहा) आणि संस्थांच्या प्रमुखपदी नियुक्ती (नीती आयोग, लोकपाल, ADB, IGNOU) हे दोन्ही मिळून 95 पैकी सुमारे 22 प्रश्न.",
+d:`## परिषदा व ठिकाणे 2026
+|परिषद|ठिकाण|मुद्दा|
+|<b>AI Impact Summit</b> (फेब्रुवारी)|<b>नवी दिल्ली</b>|'नवी दिल्ली जाहीरनामा'; ऐच्छिक, बंधनकारक नाही|
+|<b>52 वी G7</b> (15–17 जून)|<b>एव्हियाँ</b>, फ्रान्स||
+|<b>NATO</b> (7–8 जुलै)|<b>अंकारा</b>, तुर्कस्तान||
+|<b>26 वी SCO</b> (31 ऑगस्ट – 1 सप्टेंबर)|<b>बिश्केक</b>, किर्गिझस्तान|पुढील अध्यक्षपद <b>पाकिस्तान</b>|
+|<b>18 वी BRICS</b> (12–13 सप्टेंबर)|नवी दिल्ली||
+|<b>CHOGM</b> (राष्ट्रकुल; नोव्हेंबर)|<b>अँटिग्वा व बार्बुडा</b>||
+|<b>49 वी ASEAN</b> (नोव्हेंबर)|<b>मनिला</b>, फिलिपिन्स||
+|<b>QUAD नेते</b> (17 नोव्हेंबर)|<b>मनिला</b>|सप्टेंबर 2024 नंतरची पहिली नेते परिषद|
+|<b>APEC</b> (नोव्हेंबर)|<b>शेनझेन</b>, चीन|भारत सदस्य नाही|
+|<b>COP31</b> / <b>G20</b>|अंताल्या / मायामी||
+## विधानसभा निवडणुका (एप्रिल–मे 2026)
+|राज्य|मुख्यमंत्री|पक्ष|
+|पश्चिम बंगाल|<b>सुवेंदू अधिकारी</b>|भाजप (राज्यातील पहिले भाजप मुख्यमंत्री)|
+|तमिळनाडू|<b>सी. जोसेफ विजय</b>|तमिळगा वेट्री कळघम (TVK)|
+|केरळ (आता केरळम)|<b>व्ही. डी. सतीशन</b>|काँग्रेस (UDF)|
+|आसाम|<b>हिमंता बिस्वा सरमा</b>|भाजप; सलग दुसऱ्यांदा|
+|पुदुचेरी|<b>एन. रंगासामी</b>|पाचव्यांदा|
+## भारतातील नियुक्त्या
+|पद|व्यक्ती|
+|परराष्ट्र सचिव|<b>पवन कपूर</b> (नियुक्ती 9 डिसेंबर; पदभार <b>30 डिसेंबर 2026</b>); तोपर्यंत विक्रम मिस्री|
+|नीती आयोग उपाध्यक्ष|<b>अशोक कुमार लाहिरी</b> (एप्रिल 2026 अधिसूचना; सुमन बेरी यांच्यानंतर)|
+|UPSC अध्यक्ष|अजय कुमार|
+|SEBI अध्यक्ष|तुहिन कांत पांडे|
+|CBI संचालक|प्रवीण सूद (मे 2027 पर्यंत मुदतवाढ)|
+|मुख्य निवडणूक आयुक्त|ज्ञानेश कुमार (26 वे)|
+## जग
+- <b>ब्रिटन</b>: पंतप्रधान <b>अँडी बर्नहॅम</b> (20 जुलै 2026; किअर स्टार्मर यांच्यानंतर; मजूर पक्ष).
+- <b>बांगलादेश</b>: पंतप्रधान <b>तारिक रहमान</b> (BNP; 17 फेब्रुवारी 2026).
+- <b>नेपाळ</b>: बालेन्द्र शाह. <b>जपान</b>: साने ताकाइची.
+- <b>UN Tourism</b>: <b>शेखा अल नोवैस</b> (UAE), पहिल्या महिला महासचिव, 1 जानेवारी 2026.
+- <b>AIIB</b> अध्यक्ष: झोऊ जियायी (जानेवारी 2026).
+## निधन
+- <b>राम सुतार</b> (डिसेंबर 2025; 100 वर्षे): शिल्पकार, स्टॅच्यू ऑफ युनिटी; महाराष्ट्र भूषण.
+- <b>माधव गाडगीळ</b> (7 जानेवारी 2026, पुणे): पर्यावरणतज्ज्ञ; <b>पश्चिम घाट परिसंस्था तज्ज्ञ समितीचे</b> (2011) अध्यक्ष; UN चा Champions of the Earth (2024).
+- <b>अजित पवार</b> (28 जानेवारी 2026): उपमुख्यमंत्री; बारामतीजवळ विमान अपघात.
+- <b>आशा भोसले</b> (12 एप्रिल 2026, मुंबई; 92 वर्षे): पार्श्वगायिका; दादासाहेब फाळके (2000), पद्मविभूषण (2008), महाराष्ट्र भूषण (2021).`,
+sn:["SCO बिश्केक → पाकिस्तान · G7 एव्हियाँ · NATO अंकारा", "QUAD व ASEAN: मनिला · APEC: शेनझेन · CHOGM: अँटिग्वा", "CM: बंगाल अधिकारी, तमिळनाडू विजय, केरळ सतीशन, आसाम सरमा, पुदुचेरी रंगासामी", "नीती उपाध्यक्ष: अशोक लाहिरी · परराष्ट्र सचिव: पवन कपूर (30 डिसें पासून)", "UK: बर्नहॅम · बांगलादेश: तारिक रहमान · नेपाळ: बालेन शाह", "गाडगीळ = पश्चिम घाट समिती · आशा भोसले 12 एप्रिल · राम सुतार = स्टॅच्यू ऑफ युनिटी"],
+tr:["पश्चिम घाट: गाडगीळ समिती (2011) व कस्तुरीरंगन समिती (2013) वेगळ्या.", "परीक्षेच्या दिवशी (24 जानेवारी 2027) परराष्ट्र सचिव पवन कपूर असतील; डिसेंबर अखेरपर्यंत मिस्री.", "COP31 (अंताल्या) व NATO (अंकारा) दोन्ही तुर्कस्तानात, पण शहरे वेगळी.", "नीती आयोगाचे अध्यक्ष पंतप्रधान असतात; लाहिरी उपाध्यक्ष."],
+src:[
+["PIB: AI Impact Summit", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&amp=&amp=&amp=&amp=&amp=&lang=2&reg=3&v=4"],
+["Wikipedia: G7 2026", "https://en.wikipedia.org/wiki/52nd_G7_summit"],
+["Wikipedia: NATO 2026", "https://en.wikipedia.org/wiki/2026_Ankara_NATO_summit"],
+["Atlas News: SCO बिश्केक", "https://www.theatlasnews.com/sco-leaders-adopt-bishkek-declaration-condemn-strikes-on-iran/"],
+["White House: QUAD मनिला", "https://www.whitehouse.gov/briefings-statements/2026/11/quad-leaders-summit-joint-press-release/"],
+["ASEAN: 49 वी परिषद", "https://asean.org/secretary-general-of-asean-to-participate-in-the-49th-asean-summit-and-related-summits-in-the-philippines/"],
+["Wikipedia: APEC 2026", "https://en.wikipedia.org/wiki/APEC_China_2026"],
+["Wikipedia: CHOGM 2026", "https://en.wikipedia.org/wiki/2026_Commonwealth_Heads_of_Government_Meeting"],
+["Onmanorama: पश्चिम बंगाल", "https://www.onmanorama.com/news/india/2026/05/09/suvendu-adhikari-takes-oath-as-first-bjp-cm-of-west-bengal.html"],
+["Statesman: केरळ", "https://www.thestatesman.com/india/d-satheesan-sworn-in-as-keralas-13th-chief-minister-along-with-20-member-cabinet-1503595296.html"],
+["निवडणूक निकाल 2026", "https://currentaffairspulse.com/important-current-affairs/assembly-elections-2026"],
+["Outlook: पवन कपूर", "https://www.outlookindia.com/national/who-is-pavan-kapoor-biography-india-new-foreign-secretary"],
+["Pioneer: नीती आयोग", "https://dailypioneer.com/news/centre-overhauls-niti-aayog-leadership-team"],
+["नियुक्त्यांची यादी", "https://currentaffairspulse.com/important-current-affairs/important-appointments-2026"],
+["Al Jazeera: बर्नहॅम", "https://www.aljazeera.com/news/2026/7/20/andy-burnham-to-become-uks-pm-on-monday-what-happens-next"],
+["AIR: तारिक रहमान", "https://www.newsonair.gov.in/bangladesh-bnp-chief-tarique-rahman-sworn-in-as-prime-minister"],
+["Mongabay: माधव गाडगीळ", "https://news.mongabay.com/2026/01/madhav-gadgil-advocate-of-democratic-conservation-has-died-at-83/"],
+["Al Jazeera: आशा भोसले", "https://www.aljazeera.com/news/2026/4/12/legendary-bollywood-singer-asha-bhosle-dies-aged-92"],
+["AIR: राम सुतार", "https://www.newsonair.gov.in/renowned-sculptor-ram-vanji-sutar-designer-of-statue-of-unity-passes-away-at-100"]]},
+{id:"ca16",
+s:"ca",
+t:"क्रीडा विजेते 2026: टेनिस, क्रिकेट, फुटबॉल, बुद्धिबळ",
+imp:3,
+pyq:"ग्रँड स्लॅम, ड्युरंड कप (उपविजेताही विचारतात), बॅलन डी'ओर, U-19 विश्वचषक: 95 पैकी सुमारे 10 प्रश्न. आशियाई, राष्ट्रकुल व विश्वचषक आधीच्या क्रीडा धड्यात आहेत.",
+d:`## टेनिस: ग्रँड स्लॅम 2026 (एकेरी)
+|स्पर्धा|पुरुष|महिला|
+|ऑस्ट्रेलियन ओपन|<b>कार्लोस अल्काराझ</b>|<b>एलेना रायबाकिना</b>|
+|फ्रेंच ओपन|<b>अलेक्झांडर झ्वेरेव</b>|<b>मिरा अँड्रीवा</b>|
+|विम्बल्डन|<b>यानिक सिनर</b>|<b>लिंडा नोस्कोवा</b>|
+|यूएस ओपन|<b>अलेक्झांडर झ्वेरेव</b>|<b>एलेना रायबाकिना</b>|
+- अल्काराझ: चारही ग्रँड स्लॅम जिंकणारा (करिअर ग्रँड स्लॅम) सर्वात तरुण पुरुष खेळाडू.
+- वर्षात दोन-दोन जेतेपदे: झ्वेरेव व रायबाकिना.
+## क्रिकेट
+|स्पर्धा|विजेता|उपविजेता|
+|<b>IPL 2026</b> (31 मे, अहमदाबाद)|<b>रॉयल चॅलेंजर्स बेंगळुरू</b> (सलग दुसरे)|गुजरात टायटन्स|
+|<b>WPL 2026</b> (5 फेब्रुवारी)|<b>रॉयल चॅलेंजर्स बेंगळुरू</b>|दिल्ली कॅपिटल्स|
+|<b>रणजी करंडक 2025–26</b>|<b>जम्मू-काश्मीर</b> (पहिलेच जेतेपद)|कर्नाटक|
+|<b>U-19 पुरुष विश्वचषक 2026</b> (हरारे, 6 फेब्रुवारी)|<b>भारत</b> (विक्रमी <b>सहावे</b>); कर्णधार <b>आयुष म्हात्रे</b>|इंग्लंड|
+## फुटबॉल व बॅडमिंटन
+- <b>ड्युरंड कप 2026</b>: <b>ईस्ट बंगाल</b> विजेता (17 वे जेतेपद); उपविजेता <b>मोहन बागान</b>; 4–1. (2025: नॉर्थईस्ट युनायटेड विजेता, डायमंड हार्बर उपविजेता.)
+- <b>संतोष करंडक 2025–26</b> (आसाम): <b>सेनादल (Services)</b> विजेता (आठवे); उपविजेता केरळ.
+- <b>बॅलन डी'ओर 2026</b> (लंडन): पुरुष <b>हॅरी केन</b> (इंग्लंड); महिला <b>अलेक्सिया पुतेलास</b> (स्पेन; तिसऱ्यांदा).
+- <b>थॉमस कप 2026</b> (पुरुष; हॉर्सेन्स, डेन्मार्क): <b>चीन</b>. <b>उबेर कप</b> (महिला): <b>दक्षिण कोरिया</b>.
+## बुद्धिबळ
+- <b>महिला कँडिडेट्स 2026</b> (सायप्रस): <b>आर. वैशाली</b>; जिंकणारी पहिली भारतीय. जगज्जेतेपदासाठी आव्हान <b>जू वेनजून</b> (चीन) हिला.
+- खुला कँडिडेट्स: जावोखिर सिंदारोव (उझबेकिस्तान); त्यानेच डिसेंबर 2026 मध्ये गुकेशला हरवून जगज्जेतेपद मिळवले.
+## महाराष्ट्र
+- <b>8 वी खेलो इंडिया युवा स्पर्धा 2026</b> (<b>तेलंगणा</b>): <b>महाराष्ट्र पहिला</b>; <b>143 पदके</b> (58 सुवर्ण, 35 रौप्य, 50 कांस्य); सलग चौथे विजेतेपद.`,
+sn:["ऑस्ट्रेलियन: अल्काराझ, रायबाकिना · फ्रेंच: झ्वेरेव, अँड्रीवा", "विम्बल्डन: सिनर, नोस्कोवा · यूएस: झ्वेरेव, रायबाकिना", "IPL व WPL दोन्ही: RCB · रणजी: जम्मू-काश्मीर", "U-19 विश्वचषक: भारत सहाव्यांदा, आयुष म्हात्रे", "ड्युरंड: ईस्ट बंगाल (उपविजेता मोहन बागान) · संतोष: सेनादल", "बॅलन डी'ओर: केन, पुतेलास · खेलो इंडिया युवा: महाराष्ट्र 143"],
+tr:["'उपविजेता' विचारला आहे का, ते पाहा: ड्युरंड 2025 डायमंड हार्बर, 2026 मोहन बागान.", "थॉमस कप = पुरुष; उबेर कप = महिला (बॅडमिंटन).", "संतोष करंडक = फुटबॉल (राज्य संघ); रणजी = क्रिकेट.", "वैशालीने कँडिडेट्स जिंकली; ती जगज्जेती झालेली नाही."],
+src:[
+["Yahoo Sports: ग्रँड स्लॅम 2026", "https://sports.yahoo.com/articles/2026-grand-slam-winners-list-184211265.html"],
+["Wikipedia: IPL अंतिम सामना", "https://en.wikipedia.org/wiki/2026_Indian_Premier_League_final"],
+["Sunday Guardian: WPL 2026", "https://sundayguardianlive.com/sports/wpl-2026-champions-rcb-win-historic-final-smriti-mandhana-defeats-delhi-capitals-by-6-wickets-check-series-highlights-168608/amp/"],
+["Wisden: रणजी करंडक", "https://www.wisden.com/series/ranji-trophy-2025-26/cricket-news/full-list-of-ranji-trophy-champions-jammu-kashmir-win-first-title-2025-26"],
+["Jagran: U-19 विश्वचषक", "https://www.thedailyjagran.com/cricket/icc-u19-world-cup-2026-winners-list-india-wins-record-extending-sixth-title-ayush-mhatre-virat-kohli-u19-wc-winning-captains-10297245"],
+["Olympics.com: ड्युरंड कप", "https://www.olympics.com/en/news/durand-cup-final-2026-east-bengal-vs-mohun-bagan-football-report"],
+["AIFF: संतोष करंडक", "https://www.the-aiff.com/article/services-defeat-kerala-to-clinch-eighth-santosh-trophy-title"],
+["Olympics.com: बॅलन डी'ओर", "https://www.olympics.com/en/news/ballon-dor-2026-harry-kane-alexia-putellas-full-list-of-winners"],
+["BadmintonPlanet: थॉमस व उबेर कप", "https://www.badmintonplanet.com/badminton-news/china-thomas-cup-2026-korea-uber-cup-final-results.html"],
+["ChessBase India: वैशाली", "https://chessbase.in/news/fide-candidates-2026-round-14-report"],
+["myKhel: खेलो इंडिया युवा", "https://www.mykhel.com/more-sports/khelo-india-youth-games-2026-maharashtra-crowned-champions-for-fourth-consecutive-time-462769.html"]]},
+{id:"ca17",
+s:"ca",
+t:"महाराष्ट्र विशेष: आर्थिक पाहणी, पायाभूत सुविधा, पुरस्कार 2026",
+imp:3,
+pyq:"राज्याच्या आर्थिक पाहणीवर थेट प्रश्न येतात (2024 च्या पत्रिकेत 2 प्रश्न: GST चा वाटा, सेंद्रिय शेतीत क्रमांक). ई-गव्हर्नन्स पुरस्कार मिळालेली ग्रामपंचायत 11 जानेवारी 2026 च्या पत्रिकेत विचारली होती.",
+d:`## महाराष्ट्राची आर्थिक पाहणी 2025–26 (5 मार्च 2026)
+|मुद्दा|आकडा|
+|राज्याच्या अर्थव्यवस्थेची अपेक्षित वाढ|<b>7.9%</b> (मागील वर्षी 7.3%)|
+|कृषी / उद्योग / सेवा|3.4% / 5.7% / सुमारे 9%|
+|स्थूल राज्य उत्पन्न (चालू किमतींनुसार)|सुमारे <b>₹51 लाख कोटी</b>|
+|दरडोई उत्पन्न|<b>₹3,47,903</b>|
+|देशाच्या GDP मधील वाटा (2024–25)|<b>14%</b>|
+|थेट परकीय गुंतवणूक (ऑक्टोबर 2019 – मार्च 2025)|<b>31%</b> वाटा; देशात पहिला|
+|सेंद्रिय शेती उत्पादन|<b>30%</b> वाटा; देशात <b>पहिला</b>|
+|स्टार्टअप|<b>17%</b> वाटा; देशात सर्वाधिक|
+- सेंद्रिय शेतीत 2023–24 च्या पाहणीत महाराष्ट्र <b>दुसरा</b> होता (PYQ 2024); 2025–26 च्या पाहणीत <b>पहिला</b>.
+## पायाभूत सुविधा
+- <b>मुंबई–पुणे द्रुतगती मार्ग 'मिसिंग लिंक'</b>: <b>1 मे 2026</b> (महाराष्ट्र दिन); सुमारे <b>13.3 किमी</b>. त्यातील बोगदा <b>जगातील सर्वात रुंद भूमिगत रस्ता बोगदा</b> (22.33 मी., गिनीज नोंद). खंडाळा घाटाला पर्याय.
+- <b>नवी मुंबई आंतरराष्ट्रीय विमानतळ</b>: व्यावसायिक उड्डाणे <b>25 डिसेंबर 2025</b> पासून; आंतरराष्ट्रीय उड्डाणे जुलै 2026 पासून.
+- <b>समृद्धी महामार्ग</b>: शेवटचा इगतपुरी–आमणे टप्पा जून 2025 मध्ये खुला; मुंबई–नागपूर 701 किमी.
+## पुरस्कार व सन्मान
+- <b>प्रजासत्ताक दिन 2026 चित्ररथ</b>: महाराष्ट्र <b>प्रथम</b>; विषय '<b>गणेशोत्सव: आत्मनिर्भरतेचे प्रतीक</b>'. दुसरा जम्मू-काश्मीर, तिसरा केरळ.
+- <b>राष्ट्रीय ई-गव्हर्नन्स पुरस्कार 2026</b> (सुवर्ण): <b>कडेपूर ग्रामपंचायत</b> (ता. कडेगाव, जि. <b>सांगली</b>); नंदुरबार जिल्हा परिषद ('ई-आरोग्य धमनी'). 2025 मध्ये: रोहिणी (धुळे). बक्षीस ₹10 लाख.
+- <b>स्वच्छ सर्वेक्षण 2025–26</b>: नवी मुंबई देशात पहिली.
+- <b>खेलो इंडिया युवा 2026</b>: महाराष्ट्र पहिला (143 पदके).
+## संमेलने
+|संमेलन|ठिकाण व व्यक्ती|
+|<b>4 थे विश्व मराठी संमेलन</b>|<b>नाशिक</b>; 27 फेब्रुवारी – 1 मार्च 2026|
+|<b>101 वे अ. भा. मराठी नाट्य संमेलन</b>|नियोजित अध्यक्ष <b>मोहन जोशी</b>; स्थळ बोरिवली (मुंबई). <b>⚠</b> तारीख तपासा|
+|99 वे साहित्य संमेलन (2026)|सातारा; विश्वास पाटील|
+|100 वे साहित्य संमेलन (2027)|पुणे; शरणकुमार लिंबाळे|
+## वन्यजीव
+- महाराष्ट्रात <b>6 व्याघ्र प्रकल्प</b>: मेळघाट, ताडोबा-अंधारी, पेंच, सह्याद्री, नवेगाव-नागझिरा, बोर.
+- 2022 च्या व्याघ्रगणनेत महाराष्ट्र <b>444</b> वाघांसह चौथा (मध्य प्रदेश 785 पहिला). 2026 च्या गणनेचा अहवाल <b>2027</b> मध्ये अपेक्षित.`,
+sn:["आर्थिक पाहणी 2025–26: वाढ 7.9%, दरडोई ₹3,47,903, GDP वाटा 14%", "FDI 31%, सेंद्रिय 30%, स्टार्टअप 17%: तिन्हींत पहिला", "मिसिंग लिंक: 1 मे 2026, 13.3 किमी, सर्वात रुंद बोगदा", "चित्ररथ: गणेशोत्सव, प्रथम", "ई-गव्हर्नन्स सुवर्ण: कडेपूर (सांगली); 2025 रोहिणी (धुळे)", "विश्व मराठी संमेलन: नाशिक · नाट्य संमेलन: मोहन जोशी"],
+tr:["सेंद्रिय शेती: 2023–24 च्या पाहणीत दुसरा, 2025–26 च्या पाहणीत पहिला. वर्ष पाहा.", "कडेपूर (सांगली) = 2026; रोहिणी (धुळे) = 2025.", "विश्व मराठी संमेलन (शासनाचे) व अ. भा. साहित्य संमेलन (महामंडळाचे) वेगळे.", "2022 ची व्याघ्रगणना: महाराष्ट्र चौथा, पहिला नाही."],
+src:[
+["राज्य आर्थिक पाहणी 2025–26 ठळक मुद्दे", "https://mahades.maharashtra.gov.in/files/noticeboard/highlights_eng.pdf"],
+["AIR: 7.9% वाढ", "https://www.newsonair.gov.in/maharashtras-economy-expected-to-grow-at-7-9-in-2025-26-steady-rise-from-7-3-in-last-fiscal"],
+["Nagpur News: दरडोई उत्पन्न", "https://nagpurnews.live/article/maharashtra-economy-expected-to-grow-by-79percent-in-2025-26-per-capita-income-likely-to-reach-indian-rupee347-lakh-economic-survey"],
+["ThePrint: मिसिंग लिंक", "https://theprint.in/india/governance/worlds-widest-underground-tunnel-mumbai-pune-missing-link-opens-with-a-guinness-world-record/2919689/"],
+["AIR: चित्ररथ", "https://www.newsonair.gov.in/republic-day-parade-2026-best-marching-contingents-and-tableaux-announced"],
+["PIB: ई-गव्हर्नन्स पुरस्कार", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272480&reg=48&lang=2"],
+["ETV Bharat: विश्व मराठी संमेलन", "https://www.etvbharat.com/mr/state/vishwa-marathi-sammelan-2026-in-nashik-from-feb-27-to-march-1-in-premises-of-maratha-college-gangapur-minister-uday-samant-declares-said-35-awards-will-be-given-maharashtra-news-mhs26021504066"],
+["सामना: नाट्य संमेलन", "https://www.saamana.com/mohan-joshi-named-president-of-101st-akhil-bharatiya-marathi-natya-sammelan/"],
+["नवी मुंबई विमानतळ", "https://www.lordsofthelands.com/blogs/navi-mumbai-airport-status-2026/"],
+["NationPress: वाघ", "https://www.nationpress.com/national/maharashtra-lost-28-tigers-in-2026-naik"]]}
 ],
 Q:{
 ca1:[
@@ -689,7 +1043,7 @@ ca6:[
 ["जागतिक पत्रकारिता स्वातंत्र्य निर्देशांक (World Press Freedom Index) 2026 मध्ये भारताचा क्रमांक कितवा आहे?",["157","151","159","161"],0,"Reporters Without Borders (RSF) च्या 2026 च्या निर्देशांकात भारत 180 देशांपैकी 157 वा आहे; 2025 पेक्षा 6 स्थानांनी घसरण.",{"i":"ca6-013","v":"s","src":"https://scroll.in/latest/1092488/india-ranks-157-out-of-180-countries-in-2026-world-press-freedom-index","y":"2026"}],
 ["जागतिक पत्रकारिता स्वातंत्र्य निर्देशांक कोणती संस्था प्रसिद्ध करते?",["Reporters Without Borders (RSF)","UNESCO","Amnesty International","Freedom House"],0,"हा निर्देशांक पॅरिसस्थित Reporters Without Borders (RSF) दरवर्षी प्रसिद्ध करते. 2026 मध्ये भारत 157 वा.",{"i":"ca6-014","v":"s","src":"https://scroll.in/latest/1092488/india-ranks-157-out-of-180-countries-in-2026-world-press-freedom-index","y":"2026"}],
 ["जागतिक आर्थिक मंचाच्या जागतिक लिंगभाव तफावत निर्देशांक (Global Gender Gap Index) 2026 मध्ये भारताचा क्रमांक कितवा आहे?",["131","129","127","135"],0,"GGGI 2026 मध्ये भारत 131 व्या स्थानी कायम आहे; आइसलँड पहिल्या स्थानी. पूर्ण लिंगसमानतेसाठी अजून सुमारे 120 वर्षे लागतील असे अहवाल सांगतो.",{"i":"ca6-015","v":"s","src":"https://www.freepressjournal.in/india/india-retains-131st-rank-in-global-gender-gap-index-2026-iceland-tops-list","y":"2026"}],
-["UNDP च्या मानव विकास अहवाल 2025 मध्ये भारताचा मानव विकास निर्देशांकातील (HDI) क्रमांक कितवा आहे?",["130","132","134","126"],0,"मे 2025 मध्ये प्रसिद्ध झालेल्या मानव विकास अहवालात भारत 193 देशांपैकी 130 वा आहे आणि 'मध्यम मानव विकास' गटात आहे.",{"i":"ca6-016","v":"s","src":"https://www.undp.org/india/press-releases/indias-human-development-continues-make-progress-ranks-130-out-193-countries","y":"2026"}]],
+["UNDP च्या मानव विकास अहवाल 2025 मध्ये भारताचा मानव विकास निर्देशांकातील (HDI) क्रमांक कितवा आहे?",["130","132","134","126"],0,"मे 2025 मध्ये प्रसिद्ध झालेल्या मानव विकास अहवालात भारत 193 देशांपैकी 130 वा होता आणि 'मध्यम मानव विकास' गटात होता. नंतरच्या HDR 2026 मध्ये (डिसेंबर 2026) भारत 127 वा व 'उच्च' गटात.",{"i":"ca6-016","v":"s","src":"https://www.undp.org/india/press-releases/indias-human-development-continues-make-progress-ranks-130-out-193-countries","y":"2026"}]],
 ca7:[
 ["COP32 हवामान परिषद (2027) कोठे होणार आहे?", ["बेलेम", "अदिस अबाबा", "अंताल्या", "नवी दिल्ली"], 1, "इथिओपिया. COP30 बेलेम, COP31 अंताल्या.", {"i": "ca7-071", "v": "s", "src": "https://en.wikipedia.org/wiki/2027_United_Nations_Climate_Change_Conference"}],
 ["भारत हा क्षेपणास्त्र तंत्रज्ञान नियंत्रण गटात (MTCR) ______ पूर्ण सदस्य बनला आहे.",["35 वा","38 वा","49 वा","21 वा"],0,"27 जून 2016 रोजी भारत MTCR चा 35 वा पूर्ण सदस्य बनला.",{"i":"ca7-070","y":"2016","p":"ta","n":139,"v":"k","src":"कर सहायक परीक्षा 2016 (28 ऑगस्ट 2016) · सामान्य ज्ञान, बुद्धिमापन व अंकगणित विभाग","o":1}],
@@ -830,7 +1184,139 @@ ca10:[
 ["2026 चा जागतिक बुद्धिबळ विजेता जावोखिर सिंदारोव कोणत्या देशाचा आहे?", ["कझाकस्तान", "रशिया", "अझरबैजान", "उझबेकिस्तान"], 3, "उझबेकिस्तानचा पहिला जगज्जेता.", {"i": "ca10-020", "v": "s", "src": "https://worldchess.com/news/gukesh-vs-sindarov-everything-you-need-to-know-about-the-2026-world-chess-championship"}],
 ["भारताने 2026 ची पुरुष आशियाई चॅम्पियन्स ट्रॉफी (हॉकी) अंतिम सामन्यात कोणाला हरवून जिंकली?", ["पाकिस्तान", "मलेशिया", "जपान", "दक्षिण कोरिया"], 2, "जपानवर 4–1, मोहाली, 5 नोव्हेंबर 2026; विक्रमी 6 वे जेतेपद.", {"i": "ca10-021", "v": "s", "src": "https://khelnow.com/hockey/india-japan-final-report-mens-hockey-asian-champions-trophy-202611"}],
 ["राष्ट्रीय क्रीडा पुरस्कार 2025 बाबत कोणते विधान बरोबर आहे?", ["दिव्या देशमुखला खेलरत्न मिळाला", "खेलरत्न कोणालाही देण्यात आला नाही", "अर्जुन पुरस्कार देण्यात आले नाहीत", "नीरज चोप्राला खेलरत्न मिळाला"], 1, "खेलरत्न रिक्त; 17 अर्जुन पुरस्कार, त्यांत दिव्या देशमुख व विदित गुजराथी.", {"i": "ca10-022", "v": "s", "src": "https://www.thehitavada.com/Encyc/2026/11/14/president-murmu-presents-national-sports-awards.html"}],
-["नोव्हेंबर–डिसेंबर 2026 मध्ये झालेला 'सूर्य किरण–XX' हा सराव भारत व कोणत्या देशादरम्यान होता?", ["नेपाळ", "श्रीलंका", "मलेशिया", "मंगोलिया"], 0, "20 वी आवृत्ती; सालझंडी, नेपाळ; 8 डिसेंबरला समारोप.", {"i": "ca10-023", "v": "s", "src": "https://thehimalayantimes.com/nepal/nepal-india-joint-military-exercise-surya-kiran-concludes-in-rupandehi"}]]
+["नोव्हेंबर–डिसेंबर 2026 मध्ये झालेला 'सूर्य किरण–XX' हा सराव भारत व कोणत्या देशादरम्यान होता?", ["नेपाळ", "श्रीलंका", "मलेशिया", "मंगोलिया"], 0, "20 वी आवृत्ती; सालझंडी, नेपाळ; 8 डिसेंबरला समारोप.", {"i": "ca10-023", "v": "s", "src": "https://thehimalayantimes.com/nepal/nepal-india-joint-military-exercise-surya-kiran-concludes-in-rupandehi"}]],
+ca11:[
+["'Triumph of the Indian Republic' हे आत्मचरित्र (ऑगस्ट 2026) कोणाचे आहे?", ["प्रणव मुखर्जी", "एम. वेंकय्या नायडू", "रामनाथ कोविंद", "प्रतिभा पाटील"], 2, "माजी राष्ट्रपती रामनाथ कोविंद; 12 ऑगस्ट 2026 रोजी पंतप्रधानांच्या हस्ते विज्ञान भवनात प्रकाशन.", {"i": "ca11-001", "v": "s", "src": "https://www.pmindia.gov.in/en/news_updates/pm-releases-autobiography-of-former-president-shri-ram-nath-kovind/"}],
+["नोव्हेंबर 2026 मध्ये प्रसिद्ध झालेले 'Belonging: A Journey of Love' हे पुस्तक कोणी लिहिले आहे?", ["सोनिया गांधी", "प्रियंका गांधी", "सुधा मूर्ती", "अरुंधती रॉय"], 0, "सोनिया गांधी यांच्या आठवणी; 10 नोव्हेंबर 2026.", {"i": "ca11-002", "v": "s", "src": "https://en.wikipedia.org/wiki/Belonging:_A_Journey_of_Love"}],
+["पंतप्रधान नरेंद्र मोदी यांच्यासोबतच्या अनुभवांवर आधारित 'अपनापन' हे पुस्तक कोणी लिहिले?", ["अमित शाह", "राजनाथ सिंह", "नितीन गडकरी", "शिवराज सिंह चौहान"], 3, "केंद्रीय कृषिमंत्री शिवराज सिंह चौहान; 26 मे 2026 रोजी प्रकाशन.", {"i": "ca11-003", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260966&reg=48&lang=2"}],
+["'A Sixth of Humanity' हे पुस्तक देवेश कपूर यांच्यासोबत कोणी लिहिले आहे?", ["रघुराम राजन", "अरविंद सुब्रमण्यम", "अमर्त्य सेन", "कौशिक बसू"], 1, "माजी मुख्य आर्थिक सल्लागार अरविंद सुब्रमण्यम; स्वतंत्र भारताच्या विकासाचा इतिहास.", {"i": "ca11-004", "v": "s", "src": "https://en.wikipedia.org/wiki/A_Sixth_of_Humanity"}],
+["साहित्य अकादमी पुरस्कार 2025 (हिंदी) कोणाला मिळाला?", ["गगन गिल", "ममता कालिया", "नवतेज सरना", "गीतांजली श्री"], 1, "ममता कालिया, 'जीते जी इलाहाबाद' (आठवणी).", {"i": "ca11-005", "v": "s", "src": "https://scroll.in/article/1091420/2025-sahitya-akademi-awards-novelist-navtej-sarmas-crimson-night-wins-in-english"}],
+["साहित्य अकादमी पुरस्कार 2025 विजेती इंग्रजी कादंबरी 'Crimson Spring' (नवतेज सरना) कोणत्या घटनेवर आधारित आहे?", ["चौरीचौरा घटना", "दांडी यात्रा", "भारताची फाळणी", "जालियनवाला बाग हत्याकांड"], 3, "1919 च्या जालियनवाला बाग हत्याकांडाची पार्श्वभूमी.", {"i": "ca11-006", "v": "s", "src": "https://scroll.in/article/1091420/2025-sahitya-akademi-awards-novelist-navtej-sarmas-crimson-night-wins-in-english"}],
+["जोड्या लावा (पुस्तक – लेखक):\nअ. Belonging\nब. Triumph of the Indian Republic\nक. The End of Everything\n1. रामनाथ कोविंद\n2. एम. जॉन हॅरिसन\n3. सोनिया गांधी", ["अ-1, ब-3, क-2", "अ-3, ब-1, क-2", "अ-3, ब-2, क-1", "अ-2, ब-1, क-3"], 1, "Belonging: सोनिया गांधी; Triumph of the Indian Republic: कोविंद; The End of Everything: हॅरिसन (बुकर 2026).", {"i": "ca11-007", "v": "s", "src": "https://en.wikipedia.org/wiki/Belonging:_A_Journey_of_Love"}],
+["72 व्या राष्ट्रीय चित्रपट पुरस्कारांत सर्वोत्कृष्ट चित्रपट कोणता ठरला?", ["अमरन", "चंदू चॅम्पियन", "आर्टिकल 370", "ब्रमयुगम"], 2, "आर्टिकल 370; याच चित्रपटासाठी यामी गौतम सर्वोत्कृष्ट अभिनेत्री.", {"i": "ca11-008", "v": "s", "src": "https://www.etvbharat.com/en/entertainment/72nd-national-film-awards-winners-complete-list-of-winners-across-all-categories-enn26071803273"}],
+["72 व्या राष्ट्रीय चित्रपट पुरस्कारांत सर्वोत्कृष्ट अभिनेत्याचा पुरस्कार कोणाला विभागून मिळाला?", ["शाहरुख खान व विक्रांत मॅसी", "कार्तिक आर्यन व मामूट्टी", "ऋषभ शेट्टी व मामूट्टी", "कार्तिक आर्यन व विक्रांत मॅसी"], 1, "कार्तिक आर्यन (चंदू चॅम्पियन) व मामूट्टी (ब्रमयुगम). शाहरुख खान व विक्रांत मॅसी हे 71 व्या पुरस्कारांचे विजेते.", {"i": "ca11-009", "v": "s", "src": "https://www.etvbharat.com/en/entertainment/72nd-national-film-awards-winners-complete-list-of-winners-across-all-categories-enn26071803273"}],
+["72 व्या राष्ट्रीय चित्रपट पुरस्कारांत सर्वोत्कृष्ट मराठी चित्रपट कोणता?", ["मुक्काम पोस्ट बोंबीलवाडी", "श्यामची आई", "गोदावरी", "वाळवी"], 0, "मुक्काम पोस्ट बोंबीलवाडी (2024). श्यामची आई हा 71 व्या पुरस्कारांतील विजेता.", {"i": "ca11-010", "v": "s", "src": "https://www.etvbharat.com/en/entertainment/72nd-national-film-awards-winners-complete-list-of-winners-across-all-categories-enn26071803273"}],
+["98 व्या ऑस्कर (2026) मध्ये सर्वोत्कृष्ट चित्रपट कोणता ठरला?", ["Sinners", "Hamnet", "Sentimental Value", "One Battle After Another"], 3, "दिग्दर्शक पॉल थॉमस अँडरसन; त्यांनाच सर्वोत्कृष्ट दिग्दर्शकाचा पुरस्कार.", {"i": "ca11-011", "v": "s", "src": "https://abcnews.com/GMA/Culture/oscars-2026-full-winners-list/story?id=130769299"}],
+["ऑस्कर 2026 मध्ये सर्वोत्कृष्ट आंतरराष्ट्रीय चित्रपट ठरलेला 'Sentimental Value' कोणत्या देशाचा आहे?", ["ब्राझील", "नॉर्वे", "स्पेन", "फ्रान्स"], 1, "दिग्दर्शक योआकिम त्रिअर; नॉर्वे.", {"i": "ca11-012", "v": "s", "src": "https://abcnews.com/GMA/Culture/oscars-2026-full-winners-list/story?id=130769299"}],
+["57 व्या भारतीय आंतरराष्ट्रीय चित्रपट महोत्सवात (IFFI 2026) 'सुवर्ण मयूर' कोणत्या चित्रपटाला मिळाला?", ["Visitation", "Aquí", "The Golden Age", "We Are All Strangers"], 1, "तियागो गेदेस दिग्दर्शित पोर्तुगीज-फ्रेंच चित्रपट; बक्षीस ₹51 लाख.", {"i": "ca11-013", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343233&reg=48&lang=2"}],
+["2026 चा लोकमान्य टिळक राष्ट्रीय पुरस्कार कोणाला देण्यात आला?", ["नितीन गडकरी", "शरद पवार", "सुधा मूर्ती", "अजित डोवाल"], 3, "राष्ट्रीय सुरक्षा सल्लागार अजित डोवाल; 1 ऑगस्ट 2026, पुणे. (2025: गडकरी, 2024: सुधा मूर्ती.)", {"i": "ca11-014", "v": "s", "src": "https://dailypioneer.com/news/nsa-ajit-doval-conferred-lokmanya-tilak-national-award-2026-in-pune"}],
+["2026 चा 'पद्मपाणी जीवनगौरव पुरस्कार' (अजिंठा-वेरूळ चित्रपट महोत्सव) कोणाला मिळाला?", ["इलयाराजा", "सई परांजपे", "जावेद अख्तर", "ए. आर. रहमान"], 0, "संगीतकार इलयाराजा. 2025 मध्ये सई परांजपे.", {"i": "ca11-015", "v": "s", "src": "https://currentaffairs.adda247.com/ilaiyaraaja-to-receive-padmapani-award-at-ajanta-ellora-international-film-festival-2026/"}],
+["2026 चा 'लता दीनानाथ मंगेशकर पुरस्कार' कोणाला जाहीर झाला?", ["अमिताभ बच्चन", "आशा भोसले", "कैलाश सत्यार्थी", "रतन टाटा"], 2, "नोबेल शांतता विजेते कैलाश सत्यार्थी; पाचवा पुरस्कार, पुणे.", {"i": "ca11-016", "v": "s", "src": "https://www.drishtiias.com/state-pcs-current-affairs/kailash-satyarthi-to-receive-lata-deenanath-mangeshkar-award-2026-in-pune"}],
+["प्रजासत्ताक दिन 2026 निमित्त 'अशोक चक्र' कोणाला जाहीर झाले?", ["ग्रुप कॅप्टन प्रशांत बालकृष्णन नायर", "मेजर अर्शदीप सिंग", "ग्रुप कॅप्टन शुभांशू शुक्ला", "नायब सुभेदार दोलेश्वर सुब्बा"], 2, "ISS मोहिमेसाठी शुभांशू शुक्ला यांना अशोक चक्र; इतर तिघांना कीर्ती चक्र.", {"i": "ca11-017", "v": "s", "src": "https://www.gktoday.in/republic-day-gallantry-awards-honouring-armed-forces-bravery/"}],
+["2026 चा आबेल पुरस्कार गेर्ड फाल्टिंग्ज यांना मिळाला. हा पुरस्कार कोणत्या क्षेत्राशी संबंधित आहे?", ["गणित", "वास्तुकला", "पत्रकारिता", "वैद्यकशास्त्र"], 0, "आबेल पुरस्कार (नॉर्वे) गणितासाठी. फाल्टिंग्ज हे तो मिळवणारे पहिले जर्मन.", {"i": "ca11-018", "v": "s", "src": "https://abelprize.no/article/2026/gerd-faltings-awarded-2026-abel-prize"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. 2026 च्या रॅमन मॅगसेसे पुरस्कार विजेत्यांत एकही भारतीय नाही.\nब. रॅमन मॅगसेसे हे फिलिपिन्सचे माजी राष्ट्राध्यक्ष होते.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 2, "दोन्ही बरोबर. 2026 चे विजेते: टॉमी कोह, रुना खान, बो की.", {"i": "ca11-019", "v": "s", "src": "https://www.insightsonindia.com/2026/09/02/the-ramon-magsaysay-award/"}],
+["73 वी मिस वर्ल्ड स्पर्धा (2026) जिंकणारी जोहेरी मोला कोणत्या देशाची आहे?", ["थायलंड", "डॉमिनिकन रिपब्लिक", "व्हिएतनाम", "पोर्तो रिको"], 1, "स्पर्धा व्हिएतनाममध्ये झाली; 72 वी (2025) थायलंडच्या ओपल सुचाताने जिंकली होती.", {"i": "ca11-020", "v": "s", "src": "https://en.wikipedia.org/wiki/Miss_World_2026"}]],
+ca12:[
+["भारतातील पहिली वंदे भारत स्लीपर रेल्वे कोणत्या मार्गावर सुरू झाली?", ["मुंबई – दिल्ली", "दिल्ली – श्रीनगर", "हावडा – कामाख्या (गुवाहाटी)", "चेन्नई – बेंगळुरू"], 2, "17 जानेवारी 2026 रोजी पश्चिम बंगाल–आसाम मार्गावर.", {"i": "ca12-001", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210517&reg=48&lang=2"}],
+["भारतातील पहिली हायड्रोजनवर चालणारी रेल्वे कोणत्या मार्गावर धावते?", ["जिंद – सोनीपत", "कालका – शिमला", "पुणे – लोणावळा", "अंबाला – पानिपत"], 0, "हरियाणा; सुमारे 89 किमी; 17 जुलै 2026 पासून.", {"i": "ca12-002", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285268&reg=48&lang=2"}],
+["अणुभट्टीतील उष्णतेचा वापर करणारा जगातील पहिला हायड्रोजन निर्मिती प्रकल्प (जून 2026) कोठे सुरू झाला?", ["तारापूर", "कैगा", "कुडनकुलम", "कल्पक्कम"], 3, "इंदिरा गांधी अणुसंशोधन केंद्र (IGCAR), कल्पक्कम, तमिळनाडू.", {"i": "ca12-003", "v": "s", "src": "https://www.theweek.in/news/india/2026/06/27/india-world-first-nuclear-powered-hydrogen-production-facility.html"}],
+["फेब्रुवारी 2026 मध्ये सुरू झालेली 'भारत टॅक्सी' ही सेवा कशावर आधारित आहे?", ["सार्वजनिक-खासगी भागीदारी", "सहकारी तत्त्व", "संपूर्ण सरकारी मालकी", "परदेशी गुंतवणूक"], 1, "देशातील पहिली सहकारी टॅक्सी सेवा; चालकांकडून कमिशन घेतले जात नाही.", {"i": "ca12-004", "v": "s", "src": "https://www.newsonair.gov.in/union-minister-amit-shah-launches-indias-first-cooperative-based-ride-hailing-platform-bharat-taxi"}],
+["केरळ राज्याचे अधिकृत नाव 2026 मध्ये बदलून काय झाले?", ["केरलापुत्र", "केरळम", "मलबार", "मलयाळम प्रदेश"], 1, "The Kerala (Alteration of Name) Act, 2026; 25 ऑगस्ट 2026 पासून लागू.", {"i": "ca12-005", "v": "s", "src": "https://www.drishtiias.com/daily-updates/daily-news-analysis/parliament-passes-bill-to-rename-kerala-as-keralam"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. राज्याचे नाव बदलण्यासाठी संसदेत साधे बहुमत पुरेसे असते.\nब. राज्याचे नाव बदलण्याची तरतूद राज्यघटनेच्या कलम 3 मध्ये आहे.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 2, "दोन्ही बरोबर. कलम 4 नुसार असा कायदा कलम 368 खालील घटनादुरुस्ती मानला जात नाही.", {"i": "ca12-006", "v": "s", "src": "https://www.drishtiias.com/daily-updates/daily-news-analysis/parliament-passes-bill-to-rename-kerala-as-keralam"}],
+["एप्रिल 2026 मध्ये पार पडलेल्या 'आर्टेमिस-2' मोहिमेबाबत योग्य विधान कोणते?", ["चार अंतराळवीरांनी चंद्राभोवती प्रवास केला, पण ते चंद्रावर उतरले नाहीत", "दोन अंतराळवीर चंद्राच्या दक्षिण ध्रुवावर उतरले", "ही मानवरहित मोहीम होती", "ही ISRO व NASA यांची संयुक्त मोहीम होती"], 0, "NASA ची मोहीम, 1–10 एप्रिल 2026; कॅनडाचे जेरेमी हॅन्सनही सहभागी.", {"i": "ca12-007", "v": "s", "src": "https://www.nasa.gov/centers-and-facilities/johnson/artemis-ii-mission-milestones-an-image-and-video-recap/"}],
+["डिसेंबर 2025 मध्ये LVM3-M6 ने प्रक्षेपित केलेला, भारतीय भूमीवरून सोडलेला सर्वात जड उपग्रह कोणता?", ["NISAR", "EOS-N1", "BlueBird Block-2", "CMS-03"], 2, "अमेरिकेच्या AST SpaceMobile चा उपग्रह; 24 डिसेंबर 2025.", {"i": "ca12-008", "v": "s", "src": "https://en.wikipedia.org/wiki/LVM3-M6"}],
+["डिसेंबर 2025 मध्ये मंजूर झालेला 'SHANTI' कायदा कशाशी संबंधित आहे?", ["जागतिक शांतता सेना", "सायबर सुरक्षा", "अणुऊर्जा", "नदीजोड प्रकल्प"], 2, "Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India; खासगी क्षेत्राला प्रवेश.", {"i": "ca12-009", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206598&reg=48&lang=2"}],
+["एप्रिल 2026 मध्ये दाखल झालेली INS अरिदमन ही काय आहे?", ["अणुशक्तीवर चालणारी बॅलिस्टिक क्षेपणास्त्र पाणबुडी", "विमानवाहू युद्धनौका", "प्रोजेक्ट 17A फ्रिगेट", "सर्वेक्षण जहाज"], 0, "INS अरिहंत व INS अरिघात यांच्यानंतरची अशी तिसरी पाणबुडी.", {"i": "ca12-010", "v": "s", "src": "https://en.wikipedia.org/wiki/INS_Aridhaman"}],
+["जुलै 2026 मध्ये विशाखापट्टणम येथे दाखल झालेली प्रोजेक्ट 17A फ्रिगेट कोणती?", ["INS विक्रांत", "INS अरिघात", "INS वागशीर", "INS महेंद्रगिरी"], 3, "11 जुलै 2026; बांधणी माझगाव डॉक, मुंबई.", {"i": "ca12-011", "v": "s", "src": "https://www.manoramayearbook.in/current-affairs/india/2026/07/11/indian-navy-commissions-ins-mahendragiri.html"}],
+["जोड्या लावा (लष्करी सराव – सहभागी देश):\nअ. युद्ध अभ्यास\nब. धर्म गार्डियन\nक. सूर्य किरण\n1. जपान\n2. नेपाळ\n3. अमेरिका", ["अ-3, ब-1, क-2", "अ-1, ब-3, क-2", "अ-3, ब-2, क-1", "अ-2, ब-1, क-3"], 0, "युद्ध अभ्यास: अमेरिका; धर्म गार्डियन: जपान; सूर्य किरण: नेपाळ.", {"i": "ca12-012", "v": "s", "src": "https://www.army.mil/article/295425/us_indian_armies_open_exercise_yudh_abhyas_2026"}],
+["'युद्ध अभ्यास 2026' (22 वी आवृत्ती) भारतात कोठे झाला?", ["बेळगाव व पुणे", "औली व महाजन", "पोखरण व जैसलमेर", "उमरोई व वैरंगटे"], 1, "औली (उत्तराखंड) व महाजन फील्ड फायरिंग रेंज (राजस्थान), सप्टेंबर 2026.", {"i": "ca12-013", "v": "s", "src": "https://www.army.mil/article/295425/us_indian_armies_open_exercise_yudh_abhyas_2026"}],
+["फेब्रुवारी 2026 मधील आंतरराष्ट्रीय नौदल संचलन (IFR) व 'मिलन' सराव कोठे झाला?", ["मुंबई", "कोची", "पोर्ट ब्लेअर", "विशाखापट्टणम"], 3, "राष्ट्रपती द्रौपदी मुर्मू यांनी 18 फेब्रुवारीला ताफ्याची पाहणी केली.", {"i": "ca12-014", "v": "s", "src": "https://en.wikipedia.org/wiki/International_Fleet_Review_2026"}],
+["जून 2026 मध्ये DRDO ने ओडिशा किनाऱ्यावरून चाचणी घेतलेले LRLACM काय आहे?", ["लांब पल्ल्याचे क्रूझ क्षेपणास्त्र", "हवेतून हवेत मारा करणारे क्षेपणास्त्र", "रणगाडाविरोधी क्षेपणास्त्र", "टेहळणी ड्रोन"], 0, "Long Range Land Attack Cruise Missile; 15 जून 2026.", {"i": "ca12-015", "v": "s", "src": "https://www.indiatvnews.com/news/india/drdo-conducts-flight-test-of-indigenous-long-range-land-attack-cruise-missile-off-odisha-coast-2026-06-15-1044945"}],
+["मार्च 2026 मधील 'हरीश राणा' खटला कशाशी संबंधित आहे?", ["समान नागरी कायदा", "शिक्षणाचा हक्क", "निष्क्रिय इच्छामरण", "निवडणूक रोखे"], 2, "सर्वोच्च न्यायालयाने पहिल्यांदाच एका रुग्णाच्या बाबतीत निष्क्रिय इच्छामरणाची परवानगी दिली.", {"i": "ca12-016", "v": "s", "src": "https://verfassungsblog.de/harish-rana-v-union-of-india/"}],
+["जानेवारी 2026 मध्ये सर्वोच्च न्यायालयाने मासिक पाळीतील आरोग्य राज्यघटनेच्या कोणत्या कलमातील अधिकाराचा भाग मानला?", ["कलम 19", "कलम 25", "कलम 21", "कलम 32"], 2, "डॉ. जया ठाकूर वि. भारत सरकार, 30 जानेवारी 2026: जीवनाचा अधिकार.", {"i": "ca12-017", "v": "s", "src": "https://www.scobserver.in/journal/supreme-court-directs-implementation-of-menstrual-health-facilities-in-schools/"}],
+["जुलै 2026 मध्ये भारताचे 45 वे UNESCO जागतिक वारसा स्थळ कोणते ठरले?", ["सारनाथ", "मराठा लष्करी भूप्रदेश", "चराईदेव मोइदम", "नालंदा महाविहार"], 0, "बुसान येथील 48 व्या अधिवेशनात. 44 वे: मराठा लष्करी भूप्रदेश (2025); 43 वे: मोइदम.", {"i": "ca12-018", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2289399&reg=48&lang=1"}],
+["डिसेंबर 2026 पर्यंत भारतातील रामसर स्थळांची संख्या किती आहे?", ["85", "96", "100", "103"], 3, "ऑक्टोबर 2026 मध्ये सुखना (चंदीगड) व सौज झील (उ.प्र.) यांची भर.", {"i": "ca12-019", "v": "s", "src": "https://ekwma.in/new-ramsar-sites-india/", "u": 1}],
+["ऑक्टोबर 2026 मध्ये रामसर यादीत आलेले 'सुखना' पाणथळ क्षेत्र कोठे आहे?", ["पंजाब", "चंदीगड", "हिमाचल प्रदेश", "राजस्थान"], 1, "चंदीगडचे पहिले रामसर स्थळ.", {"i": "ca12-020", "v": "s", "src": "https://ekwma.in/new-ramsar-sites-india/"}],
+["एप्रिल 2026 मध्ये आंध्र प्रदेश उच्च न्यायालयाच्या पहिल्या महिला मुख्य न्यायमूर्ती कोण झाल्या?", ["बी. व्ही. नागरत्ना", "लिसा गिल", "हिमा कोहली", "व्ही. मोहना"], 1, "25 एप्रिल 2026 रोजी शपथ.", {"i": "ca12-021", "v": "s", "src": "https://en.wikipedia.org/wiki/Lisa_Gill"}]],
+ca13:[
+["1 जुलै 2026 पासून MGNREGA ची जागा घेणाऱ्या योजनेत प्रत्येक ग्रामीण कुटुंबाला वर्षाला किती दिवस रोजगाराची हमी आहे?", ["100", "150", "125", "200"], 2, "VB-G RAM G: 125 दिवस. MGNREGA मध्ये 100 दिवस होते.", {"i": "ca13-001", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2279446&reg=48&lang=2"}],
+["'VB-G RAM G' मधील 'VB' चे पूर्ण रूप काय?", ["Viksit Bharat", "Village Bharat", "Vocational Bharat", "Vibrant Bharat"], 0, "Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin).", {"i": "ca13-002", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2279446&reg=48&lang=2"}],
+["'PM RAHAT' योजना कोणासाठी आहे?", ["पूरग्रस्त शेतकरी", "स्थलांतरित मजूर", "ज्येष्ठ नागरिक", "रस्ते अपघातग्रस्त"], 3, "Road Accident Victims' Hospitalisation and Assured Treatment.", {"i": "ca13-003", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233219&reg=3&lang=2"}],
+["'PM RAHAT' योजनेत जास्तीत जास्त किती रकमेचे कॅशलेस उपचार मिळतात?", ["₹50,000", "₹1.5 लाख", "₹5 लाख", "₹10 लाख"], 1, "अपघाताच्या तारखेपासून 7 दिवसांपर्यंत, प्रति व्यक्ती ₹1.5 लाख.", {"i": "ca13-004", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233219&reg=3&lang=2"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. VB-G RAM G कायदा 1 जुलै 2026 पासून लागू झाला.\nब. या कायद्यात रोजगाराची हमी 100 दिवसच ठेवली आहे.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 0, "फक्त अ बरोबर. हमी 125 दिवसांची आहे.", {"i": "ca13-005", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2279446&reg=48&lang=2"}],
+["जानेवारी 2026 मध्ये सुरू झालेले 'PANKHUDI' पोर्टल कोणत्या मंत्रालयाचे आहे?", ["शिक्षण मंत्रालय", "अल्पसंख्याक मंत्रालय", "कौशल्य विकास मंत्रालय", "महिला व बालविकास मंत्रालय"], 3, "CSR व भागीदारीसाठी एकच व्यासपीठ; केंद्रीय मंत्री अन्नपूर्णा देवी.", {"i": "ca13-006", "v": "s", "src": "https://ddnews.gov.in/en/govt-launches-pankhudi-portal-to-boost-csr-partnerships-for-women-and-child-welfare/"}],
+["'PM-AJAY' पोर्टल व ॲप कोणत्या घटकाच्या विकास योजनेशी संबंधित आहे?", ["अनुसूचित जाती", "अनुसूचित जमाती", "अल्पसंख्याक", "दिव्यांग"], 0, "प्रधानमंत्री अनुसूचित जाती अभ्युदय योजना; सामाजिक न्याय मंत्रालय.", {"i": "ca13-007", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265106&reg=3&lang=1"}],
+["डिसेंबर 2026 मध्ये 'PAI 3.0' पोर्टल सुरू झाले. PAI म्हणजे काय?", ["Public Accounts India", "Poverty Alleviation Initiative", "Panchayat Advancement Index", "Primary Agriculture Index"], 2, "पंचायती राज मंत्रालय; पंचायतींची प्रगती मोजणारा निर्देशांक.", {"i": "ca13-008", "v": "s", "src": "https://www.nic.gov.in/"}],
+["ऑक्टोबर 2026 मध्ये सुरू झालेले 'NMMS 2.0' ॲप कोणत्या योजनेच्या अंमलबजावणीसाठी आहे?", ["PM-KISAN", "जल जीवन मिशन", "VB-G RAM G", "आयुष्मान भारत"], 2, "ग्रामीण रोजगार योजनेतील हजेरी व कामावर देखरेख.", {"i": "ca13-009", "v": "s", "src": "https://www.nic.gov.in/"}],
+["देशातील सर्व कायदे एका ठिकाणी उपलब्ध करून देणारे व ऑगस्ट 2026 मध्ये नव्या रूपात आलेले पोर्टल कोणते?", ["India Code", "e-Courts", "DigiLocker", "MyGov"], 0, "विधी विभागाचे पोर्टल; आठव्या अनुसूचीतील 22 भाषांत प्रवेश.", {"i": "ca13-010", "v": "s", "src": "https://www.gktoday.in/government-launches-revamped-india-code-portal/"}],
+["जल जीवन मिशन 2.0 नुसार प्रत्येक ग्रामीण घराला नळाचे पाणी देण्याचे लक्ष्य वर्ष कोणते?", ["2026", "2030", "2047", "2028"], 3, "मूळ मिशन 2019 मध्ये सुरू; लक्ष्य 2028 पर्यंत वाढवले.", {"i": "ca13-011", "v": "s", "src": "https://en.wikipedia.org/wiki/Jal_Jeevan_Mission"}],
+["महिला शेतकऱ्यांना स्वतंत्र कायदेशीर ओळख देणारा कायदा 2026 मध्ये मंजूर करणारे देशातील पहिले राज्य कोणते?", ["पंजाब", "महाराष्ट्र", "कर्नाटक", "तेलंगणा"], 1, "महाराष्ट्र महिला शेतकरी सक्षमीकरण कायदा 2026.", {"i": "ca13-012", "v": "s", "src": "https://www.insightsonindia.com/2026/07/16/maharashtra-gives-legal-recognition-to-women-farmers/"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. महाराष्ट्राच्या महिला शेतकरी सक्षमीकरण कायद्यानुसार प्रमाणपत्रासाठी जमीन महिलेच्या नावावर असणे बंधनकारक आहे.\nब. या कायद्यात पशुपालन व मत्स्यव्यवसाय करणाऱ्या महिलांचाही समावेश आहे.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 1, "फक्त ब बरोबर. जमीन नावावर नसली तरी महिला शेतकरी म्हणून ओळख मिळते.", {"i": "ca13-013", "v": "s", "src": "https://www.insightsonindia.com/2026/07/16/maharashtra-gives-legal-recognition-to-women-farmers/"}],
+["महाराष्ट्राच्या 'मुख्यमंत्री ग्रामीण पशुधन उद्योजकता योजने'त अनुसूचित जाती व जमातीच्या लाभार्थ्यांना किती अनुदान आहे?", ["50%", "60%", "90%", "75%"], 3, "सर्वसाधारण गटाला 50%, अनुसूचित जाती/जमातीला 75%.", {"i": "ca13-014", "v": "s", "src": "https://gramsuvidha.co.in/en/mukhyamantri-gramin-pashudhan-udyojakta-yojana-maharashtra-guide/"}],
+["'बांगलार युवा साथी' ही योजना कोणत्या राज्याची आहे?", ["पश्चिम बंगाल", "आसाम", "त्रिपुरा", "ओडिशा"], 0, "युवकांसाठीची योजना, एप्रिल 2026.", {"i": "ca13-015", "v": "s", "src": "https://testbook.com/question-answer/which-scheme-was-officially-launched-by-the-state--6a1458e5a24d56c43d5efdff"}],
+["कुटुंबाला ₹10 लाखांपर्यंत मोफत उपचार देणारी 'मुख्यमंत्री सेहत योजना' कोणत्या राज्याची आहे?", ["हरियाणा", "राजस्थान", "पंजाब", "हिमाचल प्रदेश"], 2, "पंजाब सरकारची कॅशलेस आरोग्य योजना.", {"i": "ca13-016", "v": "s", "src": "https://studyyr.com/govt-schemes/"}],
+["जोड्या लावा (योजना – मुख्य तरतूद):\nअ. VB-G RAM G\nब. PM RAHAT\nक. PM-KISAN\n1. वर्षाला ₹6,000\n2. 125 दिवस रोजगार\n3. ₹1.5 लाखांपर्यंत उपचार", ["अ-2, ब-1, क-3", "अ-3, ब-2, क-1", "अ-1, ब-3, क-2", "अ-2, ब-3, क-1"], 3, "VB-G RAM G: 125 दिवस; PM RAHAT: ₹1.5 लाख; PM-KISAN: ₹6,000.", {"i": "ca13-017", "v": "s", "src": "https://currentaffairspulse.com/important-current-affairs/government-schemes-2026"}]],
+ca14:[
+["UNDP च्या मानव विकास अहवाल 2026 मध्ये भारताचा क्रमांक कितवा आहे?", ["130", "134", "127", "122"], 2, "193 देशांत 127 वा; HDI 0.700. मागील अहवालात (2025) 130 वा.", {"i": "ca14-001", "v": "s", "src": "https://www.nextias.com/ca/current-affairs/02-12-2026/human-development-report-2026"}],
+["मानव विकास अहवाल 2026 नुसार भारत पहिल्यांदाच कोणत्या गटात गेला?", ["उच्च मानव विकास", "मध्यम मानव विकास", "अति उच्च मानव विकास", "कमी मानव विकास"], 0, "HDI 0.700 झाल्याने 'उच्च' गट (0.700 ते 0.799).", {"i": "ca14-002", "v": "s", "src": "https://www.nextias.com/ca/current-affairs/02-12-2026/human-development-report-2026"}],
+["मानव विकास अहवाल 2026 नुसार भारताच्या पुढे (वरच्या क्रमांकावर) असलेला शेजारी देश कोणता?", ["पाकिस्तान", "नेपाळ", "भूतान", "बांगलादेश"], 2, "भूतान 125, भारत 127, बांगलादेश 134, नेपाळ 144, पाकिस्तान 166.", {"i": "ca14-003", "v": "s", "src": "https://www.nextias.com/ca/current-affairs/02-12-2026/human-development-report-2026"}],
+["जागतिक शांतता निर्देशांक (Global Peace Index) 2026 मध्ये भारताचा क्रमांक कितवा आहे?", ["115", "127", "135", "100"], 1, "163 देशांत 127 वा; 2025 मध्ये 115 वा होता.", {"i": "ca14-004", "v": "s", "src": "https://www.sanskritiias.com/current-affairs/global-peace-index-gpi-2026-top-10-safest-and-most-peaceful-countries-in-the-world-india-ranked-127t"}],
+["जागतिक शांतता निर्देशांक 2026 नुसार सर्वात शांत देश कोणता?", ["स्वित्झर्लंड", "आइसलँड", "न्यूझीलंड", "फिनलंड"], 1, "2008 पासून आइसलँड पहिल्या स्थानी.", {"i": "ca14-005", "v": "s", "src": "https://www.sanskritiias.com/current-affairs/global-peace-index-gpi-2026-top-10-safest-and-most-peaceful-countries-in-the-world-india-ranked-127t"}],
+["जोड्या लावा (निर्देशांक – प्रकाशक):\nअ. जागतिक नवोन्मेष निर्देशांक\nब. जागतिक लिंगभाव तफावत निर्देशांक\nक. मानव विकास निर्देशांक\n1. UNDP\n2. WIPO\n3. जागतिक आर्थिक मंच", ["अ-2, ब-3, क-1", "अ-3, ब-2, क-1", "अ-2, ब-1, क-3", "अ-1, ब-3, क-2"], 0, "GII: WIPO; लिंगभाव तफावत: WEF; HDI: UNDP.", {"i": "ca14-006", "v": "s", "src": "https://www.wipo.int/gii-ranking/en/india"}],
+["जोड्या लावा (2026 चा निर्देशांक – पहिल्या क्रमांकाचा देश):\nअ. जागतिक आनंद अहवाल\nब. पत्रकारिता स्वातंत्र्य\nक. जागतिक नवोन्मेष\n1. नॉर्वे\n2. स्वित्झर्लंड\n3. फिनलंड", ["अ-1, ब-3, क-2", "अ-3, ब-2, क-1", "अ-2, ब-1, क-3", "अ-3, ब-1, क-2"], 3, "आनंद: फिनलंड; पत्रकारिता: नॉर्वे; नवोन्मेष: स्वित्झर्लंड.", {"i": "ca14-007", "v": "s", "src": "https://thewire.in/media/india-is-157th-out-of-180-countries-on-rsfs-2026-world-press-freedom-index"}],
+["जागतिक लिंगभाव तफावत निर्देशांक 2026 मध्ये पहिला देश कोणता?", ["नॉर्वे", "स्वीडन", "आइसलँड", "न्यूझीलंड"], 2, "आइसलँडने 90% पेक्षा जास्त तफावत कमी केली. भारत 145 पैकी 131 वा.", {"i": "ca14-008", "v": "s", "src": "https://utkarsh.com/current-affairs/international/index-update/india-retained-131st-rank-on-global-gender-gap-index-2026"}],
+["स्वच्छ सर्वेक्षण 2025–26 मध्ये सुपर स्वच्छ लीगमध्ये पहिले आलेले शहर कोणते?", ["इंदूर", "सुरत", "नवी मुंबई", "विजयवाडा"], 2, "नवी मुंबई पहिली, सुरत दुसरी, विजयवाडा तिसरी. (11 नोव्हेंबर 2026)", {"i": "ca14-009", "v": "s", "src": "https://www.india.com/news/india/navi-mumbai-beats-indore-to-become-indias-cleanest-city-check-full-list-of-swachh-survekshan-winners-8544068/"}],
+["स्वच्छ सर्वेक्षण 2025–26 मध्ये किनारी शहरांत तिसरे आलेले महाराष्ट्रातील शहर कोणते?", ["रत्नागिरी", "अलिबाग", "मालवण", "डहाणू"], 0, "पुरी पहिले, अलप्पुळा दुसरे, रत्नागिरी तिसरे.", {"i": "ca14-010", "v": "s", "src": "https://www.india.com/news/india/navi-mumbai-beats-indore-to-become-indias-cleanest-city-check-full-list-of-swachh-survekshan-winners-8544068/"}],
+["केंद्राच्या आर्थिक पाहणी 2025–26 नुसार 2026–27 मध्ये GDP वाढीचा अंदाज किती होता?", ["6.0% ते 6.5%", "7.5% ते 8.0%", "5.5% ते 6.0%", "6.8% ते 7.2%"], 3, "29 जानेवारी 2026 रोजी सादर. (RBI चा डिसेंबर 2026 चा अंदाज वेगळा: 7.5%.)", {"i": "ca14-011", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2219907&reg=48&lang=2"}],
+["2026 च्या आंतरराष्ट्रीय योग दिनाची संकल्पना कोणती होती?", ["Yoga for One Earth, One Health", "Yoga for Healthy Ageing", "Yoga for Self and Society", "Yoga for Vasudhaiva Kutumbakam"], 1, "12 वा योग दिन. 'One Earth, One Health' ही 2025 ची संकल्पना.", {"i": "ca14-012", "v": "s", "src": "https://newsonair.gov.in/theme-of-iyd-2026-is-yoga-for-healthy-ageing-pm-modi-will-lead-main-event-in-kolkata/"}],
+["21 जून 2026 रोजी योग दिनाचा मुख्य राष्ट्रीय कार्यक्रम कोठे झाला?", ["विशाखापट्टणम", "कोलकाता", "श्रीनगर", "म्हैसूर"], 1, "रेड रोड, कोलकाता. 2025: विशाखापट्टणम; 2024: श्रीनगर.", {"i": "ca14-013", "v": "s", "src": "https://newsonair.gov.in/theme-of-iyd-2026-is-yoga-for-healthy-ageing-pm-modi-will-lead-main-event-in-kolkata/"}],
+["जागतिक पर्यावरण दिन 2026 चा यजमान देश कोणता?", ["दक्षिण कोरिया", "सौदी अरेबिया", "भारत", "अझरबैजान"], 3, "बाकू येथे मुख्य कार्यक्रम. 2025: दक्षिण कोरिया; 2024: सौदी अरेबिया.", {"i": "ca14-014", "v": "s", "src": "https://www.unep.org/en/events/un-day/world-environment-day-2026"}],
+["2026 च्या राष्ट्रीय विज्ञान दिनाची संकल्पना कोणत्या घटकावर केंद्रित होती?", ["विज्ञानातील महिला", "अणुऊर्जा", "हवामान बदल", "कृत्रिम बुद्धिमत्ता"], 0, "Women in Science: Catalysing Viksit Bharat. दिवस 28 फेब्रुवारी (रामन परिणाम).", {"i": "ca14-015", "v": "s", "src": "https://www.drishtiias.com/state-pcs-current-affairs/national-science-day-2026"}],
+["'Together for health. Stand with science' ही 2026 मधील कोणत्या दिवसाची संकल्पना आहे?", ["जागतिक एड्स दिन", "राष्ट्रीय विज्ञान दिन", "जागतिक आरोग्य दिन", "जागतिक क्षयरोग दिन"], 2, "7 एप्रिल; जागतिक आरोग्य संघटना (WHO).", {"i": "ca14-016", "v": "s", "src": "https://www.who.int/news-room/events/detail/2026/04/07/default-calendar/world-health-day-2026-together-for-health-stand-with-science"}]],
+ca15:[
+["26 वी शांघाय सहकार्य संघटना (SCO) शिखर परिषद 2026 कोठे झाली?", ["तियानजिन", "अस्ताना", "बिश्केक", "इस्लामाबाद"], 2, "किर्गिझस्तान; 31 ऑगस्ट–1 सप्टेंबर. 2025: तियानजिन (चीन).", {"i": "ca15-001", "v": "s", "src": "https://www.theatlasnews.com/sco-leaders-adopt-bishkek-declaration-condemn-strikes-on-iran/"}],
+["2026–27 साठी SCO चे अध्यक्षपद कोणत्या देशाकडे आहे?", ["पाकिस्तान", "भारत", "कझाकस्तान", "उझबेकिस्तान"], 0, "किर्गिझस्तानकडून पाकिस्तानकडे.", {"i": "ca15-002", "v": "s", "src": "https://www.theatlasnews.com/sco-leaders-adopt-bishkek-declaration-condemn-strikes-on-iran/"}],
+["जून 2026 मधील 52 वी G7 शिखर परिषद कोणत्या देशात झाली?", ["कॅनडा", "इटली", "अमेरिका", "फ्रान्स"], 3, "एव्हियाँ-ले-बाँ, फ्रान्स; 15–17 जून. 2025: कानानास्किस, कॅनडा.", {"i": "ca15-003", "v": "s", "src": "https://en.wikipedia.org/wiki/52nd_G7_summit"}],
+["जुलै 2026 ची NATO शिखर परिषद कोठे झाली?", ["द हेग", "अंकारा", "अंताल्या", "वॉर्सा"], 1, "तुर्कस्तान; 7–8 जुलै. 2025: द हेग (नेदरलँड्स).", {"i": "ca15-004", "v": "s", "src": "https://en.wikipedia.org/wiki/2026_Ankara_NATO_summit"}],
+["नोव्हेंबर 2026 ची QUAD नेत्यांची शिखर परिषद कोणत्या शहरात झाली?", ["नवी दिल्ली", "मनिला", "टोकियो", "सिडनी"], 1, "17 नोव्हेंबर 2026, फिलिपिन्स. QUAD: भारत, अमेरिका, जपान, ऑस्ट्रेलिया.", {"i": "ca15-005", "v": "s", "src": "https://www.whitehouse.gov/briefings-statements/2026/11/quad-leaders-summit-joint-press-release/"}],
+["2026 ची APEC नेत्यांची बैठक कोठे झाली?", ["ग्योंगजू", "लिमा", "शांघाय", "शेनझेन"], 3, "चीन. 2025: ग्योंगजू (द. कोरिया). भारत APEC चा सदस्य नाही.", {"i": "ca15-006", "v": "s", "src": "https://en.wikipedia.org/wiki/APEC_China_2026"}],
+["राष्ट्रकुल राष्ट्रप्रमुखांची परिषद (CHOGM) 2026 कोणत्या देशात झाली?", ["अँटिग्वा व बार्बुडा", "सामोआ", "रवांडा", "जमैका"], 0, "नोव्हेंबर 2026, सेंट जॉन्स. 2024: सामोआ.", {"i": "ca15-007", "v": "s", "src": "https://en.wikipedia.org/wiki/2026_Commonwealth_Heads_of_Government_Meeting"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. AI Impact Summit फेब्रुवारी 2026 मध्ये नवी दिल्ली येथे झाली.\nब. या परिषदेतील 'नवी दिल्ली जाहीरनामा' सर्व देशांवर कायदेशीररीत्या बंधनकारक आहे.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 0, "फक्त अ बरोबर. जाहीरनामा ऐच्छिक आहे, बंधनकारक नाही.", {"i": "ca15-008", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&amp=&amp=&amp=&amp=&amp=&lang=2&reg=3&v=4"}],
+["जोड्या लावा (परिषद 2026 – ठिकाण):\nअ. SCO\nब. NATO\nक. APEC\n1. शेनझेन\n2. बिश्केक\n3. अंकारा", ["अ-3, ब-2, क-1", "अ-2, ब-3, क-1", "अ-1, ब-3, क-2", "अ-2, ब-1, क-3"], 1, "SCO: बिश्केक; NATO: अंकारा; APEC: शेनझेन.", {"i": "ca15-009", "v": "s", "src": "https://www.theatlasnews.com/sco-leaders-adopt-bishkek-declaration-condemn-strikes-on-iran/"}],
+["मे 2026 मध्ये पश्चिम बंगालचे मुख्यमंत्री कोण झाले?", ["सुवेंदू अधिकारी", "ममता बॅनर्जी", "दिलीप घोष", "अभिषेक बॅनर्जी"], 0, "राज्यातील पहिले भाजप मुख्यमंत्री; 9 मे 2026.", {"i": "ca15-010", "v": "s", "src": "https://www.onmanorama.com/news/india/2026/05/09/suvendu-adhikari-takes-oath-as-first-bjp-cm-of-west-bengal.html"}],
+["मे 2026 मध्ये तमिळनाडूचे मुख्यमंत्री झालेले सी. जोसेफ विजय कोणत्या पक्षाचे आहेत?", ["DMK", "AIADMK", "भाजप", "तमिळगा वेट्री कळघम (TVK)"], 3, "1967 नंतर DMK व AIADMK सोडून इतर पक्षाचे पहिले मुख्यमंत्री.", {"i": "ca15-011", "v": "s", "src": "https://currentaffairspulse.com/important-current-affairs/assembly-elections-2026"}],
+["18 मे 2026 रोजी केरळच्या मुख्यमंत्रिपदाची शपथ कोणी घेतली?", ["पिनराई विजयन", "व्ही. डी. सतीशन", "रमेश चेन्निथला", "शशी थरूर"], 1, "काँग्रेसप्रणीत UDF; 140 पैकी 102 जागा.", {"i": "ca15-012", "v": "s", "src": "https://www.thestatesman.com/india/d-satheesan-sworn-in-as-keralas-13th-chief-minister-along-with-20-member-cabinet-1503595296.html"}],
+["2026 मध्ये नीती आयोगाचे उपाध्यक्ष म्हणून कोणाची नियुक्ती झाली?", ["सुमन बेरी", "अशोक कुमार लाहिरी", "राजीव गौबा", "अरविंद पनगढिया"], 1, "सुमन बेरी यांच्यानंतर; माजी मुख्य आर्थिक सल्लागार.", {"i": "ca15-013", "v": "s", "src": "https://dailypioneer.com/news/centre-overhauls-niti-aayog-leadership-team"}],
+["विक्रम मिस्री यांच्यानंतर भारताचे परराष्ट्र सचिव म्हणून कोणाची नियुक्ती झाली?", ["विनय मोहन क्वात्रा", "तरनजित सिंग संधू", "रणधीर जयस्वाल", "पवन कपूर"], 3, "नियुक्ती 9 डिसेंबर 2026; पदभार 30 डिसेंबर 2026 पासून.", {"i": "ca15-014", "v": "s", "src": "https://www.outlookindia.com/national/who-is-pavan-kapoor-biography-india-new-foreign-secretary", "u": 1}],
+["जुलै 2026 मध्ये ब्रिटनचे पंतप्रधान कोण झाले?", ["अँडी बर्नहॅम", "किअर स्टार्मर", "ऋषी सुनक", "वेस स्ट्रीटिंग"], 0, "20 जुलै 2026; मजूर पक्ष; आधी ग्रेटर मँचेस्टरचे महापौर.", {"i": "ca15-015", "v": "s", "src": "https://www.aljazeera.com/news/2026/7/20/andy-burnham-to-become-uks-pm-on-monday-what-happens-next"}],
+["फेब्रुवारी 2026 मध्ये बांगलादेशचे पंतप्रधान कोण झाले?", ["मुहम्मद युनूस", "शेख हसीना", "तारिक रहमान", "खालिदा झिया"], 2, "बांगलादेश नॅशनलिस्ट पार्टी (BNP); 17 फेब्रुवारी 2026.", {"i": "ca15-016", "v": "s", "src": "https://www.newsonair.gov.in/bangladesh-bnp-chief-tarique-rahman-sworn-in-as-prime-minister"}],
+["UN Tourism (जागतिक पर्यटन संघटना) च्या पहिल्या महिला महासचिव कोण?", ["क्रिस्टालिना जॉर्जिव्हा", "ऑड्री अझुले", "शेखा अल नोवैस", "ॲमी पोप"], 2, "संयुक्त अरब अमिराती; 1 जानेवारी 2026 पासून.", {"i": "ca15-017", "v": "s", "src": "https://en.wikipedia.org/wiki/Shaikha_Al_Nowais"}],
+["जानेवारी 2026 मध्ये निधन झालेले माधव गाडगीळ कोणत्या समितीचे अध्यक्ष होते?", ["पश्चिम घाट परिसंस्था तज्ज्ञ समिती", "व्याघ्र कृती दल", "गंगा नदी खोरे प्राधिकरण", "हिमालयीन हिमनदी समिती"], 0, "2011 चा अहवाल. UN चा 'Champions of the Earth' पुरस्कार 2024 मध्ये.", {"i": "ca15-018", "v": "s", "src": "https://news.mongabay.com/2026/01/madhav-gadgil-advocate-of-democratic-conservation-has-died-at-83/"}],
+["डिसेंबर 2025 मध्ये निधन झालेले राम सुतार कोणत्या कलाकृतीसाठी प्रसिद्ध आहेत?", ["इंडिया गेट", "गेटवे ऑफ इंडिया", "विवेकानंद शिला स्मारक", "स्टॅच्यू ऑफ युनिटी"], 3, "महाराष्ट्र भूषण विजेते शिल्पकार; जन्म धुळे जिल्ह्यात.", {"i": "ca15-019", "v": "s", "src": "https://www.newsonair.gov.in/renowned-sculptor-ram-vanji-sutar-designer-of-statue-of-unity-passes-away-at-100"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. आशा भोसले यांना दादासाहेब फाळके पुरस्कार मिळाला होता.\nब. आशा भोसले यांना महाराष्ट्र भूषण पुरस्कार मिळाला होता.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 2, "दोन्ही बरोबर: फाळके 2000, महाराष्ट्र भूषण 2021. निधन 12 एप्रिल 2026.", {"i": "ca15-020", "v": "s", "src": "https://en.wikipedia.org/wiki/Asha_Bhosle"}]],
+ca16:[
+["2026 च्या ऑस्ट्रेलियन ओपनमध्ये अनुक्रमे पुरुष व महिला एकेरीचे विजेते कोण?", ["यानिक सिनर – मॅडिसन कीज", "कार्लोस अल्काराझ – आर्यना सबालेंका", "कार्लोस अल्काराझ – एलेना रायबाकिना", "नोव्हाक जोकोविच – एलेना रायबाकिना"], 2, "अल्काराझने जोकोविचला हरवले. (2025: सिनर – मॅडिसन कीज.)", {"i": "ca16-001", "v": "s", "src": "https://sports.yahoo.com/articles/2026-grand-slam-winners-list-184211265.html"}],
+["विम्बल्डन 2026 मध्ये अनुक्रमे पुरुष व महिला एकेरीचे विजेते कोण?", ["यानिक सिनर – लिंडा नोस्कोवा", "कार्लोस अल्काराझ – इगा श्वियाँतेक", "अलेक्झांडर झ्वेरेव – मिरा अँड्रीवा", "यानिक सिनर – इगा श्वियाँतेक"], 0, "सिनर व चेक प्रजासत्ताकाची नोस्कोवा.", {"i": "ca16-002", "v": "s", "src": "https://en.wikipedia.org/wiki/2026_Wimbledon_Championships"}],
+["2026 मध्ये फ्रेंच ओपन व यूएस ओपन या दोन्ही स्पर्धांत पुरुष एकेरी कोणी जिंकली?", ["कार्लोस अल्काराझ", "यानिक सिनर", "नोव्हाक जोकोविच", "अलेक्झांडर झ्वेरेव"], 3, "जर्मनीचा झ्वेरेव.", {"i": "ca16-003", "v": "s", "src": "https://sports.yahoo.com/articles/2026-grand-slam-winners-list-184211265.html"}],
+["फ्रेंच ओपन 2026 महिला एकेरीची विजेती कोण?", ["कोको गॉफ", "मिरा अँड्रीवा", "आर्यना सबालेंका", "एलेना रायबाकिना"], 1, "2025 ची विजेती कोको गॉफ होती.", {"i": "ca16-004", "v": "s", "src": "https://en.wikipedia.org/wiki/2026_French_Open"}],
+["IPL 2026 चा उपविजेता संघ कोणता?", ["पंजाब किंग्ज", "गुजरात टायटन्स", "मुंबई इंडियन्स", "चेन्नई सुपर किंग्ज"], 1, "RCB ने 5 गडी राखून हरवले; RCB चे सलग दुसरे जेतेपद. (2025 चा उपविजेता पंजाब किंग्ज.)", {"i": "ca16-005", "v": "s", "src": "https://en.wikipedia.org/wiki/2026_Indian_Premier_League_final"}],
+["महिला प्रीमियर लीग (WPL) 2026 कोणत्या संघाने जिंकली?", ["मुंबई इंडियन्स", "दिल्ली कॅपिटल्स", "यूपी वॉरियर्स", "रॉयल चॅलेंजर्स बेंगळुरू"], 3, "अंतिम सामन्यात दिल्ली कॅपिटल्सवर 6 गडी राखून विजय.", {"i": "ca16-006", "v": "s", "src": "https://sundayguardianlive.com/sports/wpl-2026-champions-rcb-win-historic-final-smriti-mandhana-defeats-delhi-capitals-by-6-wickets-check-series-highlights-168608/amp/"}],
+["रणजी करंडक 2025–26 पहिल्यांदाच कोणत्या संघाने जिंकला?", ["जम्मू-काश्मीर", "विदर्भ", "केरळ", "कर्नाटक"], 0, "अंतिम सामन्यात कर्नाटकविरुद्ध पहिल्या डावातील आघाडीवर विजय. (2024–25: विदर्भ.)", {"i": "ca16-007", "v": "s", "src": "https://www.wisden.com/series/ranji-trophy-2025-26/cricket-news/full-list-of-ranji-trophy-champions-jammu-kashmir-win-first-title-2025-26"}],
+["भारताने 19 वर्षांखालील पुरुष क्रिकेट विश्वचषक 2026 मध्ये कितव्यांदा जिंकला?", ["चौथ्यांदा", "पाचव्यांदा", "सहाव्यांदा", "सातव्यांदा"], 2, "हरारे येथे इंग्लंडवर 100 धावांनी विजय.", {"i": "ca16-008", "v": "s", "src": "https://www.thedailyjagran.com/cricket/icc-u19-world-cup-2026-winners-list-india-wins-record-extending-sixth-title-ayush-mhatre-virat-kohli-u19-wc-winning-captains-10297245"}],
+["U-19 विश्वचषक 2026 जिंकणाऱ्या भारतीय संघाचा कर्णधार कोण होता?", ["वैभव सूर्यवंशी", "उदय सहारन", "आयुष म्हात्रे", "यश धुल"], 2, "मुंबईचा आयुष म्हात्रे.", {"i": "ca16-009", "v": "s", "src": "https://www.thedailyjagran.com/cricket/icc-u19-world-cup-2026-winners-list-india-wins-record-extending-sixth-title-ayush-mhatre-virat-kohli-u19-wc-winning-captains-10297245"}],
+["ड्युरंड कप 2026 चा उपविजेता संघ कोणता?", ["मोहन बागान सुपर जायंट", "ईस्ट बंगाल", "डायमंड हार्बर FC", "नॉर्थईस्ट युनायटेड"], 0, "ईस्ट बंगालने 4–1 ने हरवले. डायमंड हार्बर हा 2025 चा उपविजेता.", {"i": "ca16-010", "v": "s", "src": "https://www.olympics.com/en/news/durand-cup-final-2026-east-bengal-vs-mohun-bagan-football-report"}],
+["फेब्रुवारी 2026 मध्ये संतोष करंडक (फुटबॉल) कोणत्या संघाने जिंकला?", ["केरळ", "पश्चिम बंगाल", "महाराष्ट्र", "सेनादल (Services)"], 3, "केरळवर 1–0 (अतिरिक्त वेळ); सेनादलाचे आठवे जेतेपद.", {"i": "ca16-011", "v": "s", "src": "https://www.the-aiff.com/article/services-defeat-kerala-to-clinch-eighth-santosh-trophy-title"}],
+["2026 च्या बॅलन डी'ओर पुरस्काराचे पुरुष व महिला विजेते अनुक्रमे कोण?", ["कायलियन एम्बापे – ऐताना बोनमाती", "उस्मान डेंबेले – ऐताना बोनमाती", "लामिन यमाल – अलेक्सिया पुतेलास", "हॅरी केन – अलेक्सिया पुतेलास"], 3, "26 ऑक्टोबर 2026, लंडन. 2025: डेंबेले – बोनमाती.", {"i": "ca16-012", "v": "s", "src": "https://www.olympics.com/en/news/ballon-dor-2026-harry-kane-alexia-putellas-full-list-of-winners"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. थॉमस कप 2026 चीनने जिंकला.\nब. उबेर कप ही पुरुषांची बॅडमिंटन सांघिक स्पर्धा आहे.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 0, "फक्त अ बरोबर. उबेर कप महिलांसाठी आहे; 2026 मध्ये दक्षिण कोरिया विजेता.", {"i": "ca16-013", "v": "s", "src": "https://www.badmintonplanet.com/badminton-news/china-thomas-cup-2026-korea-uber-cup-final-results.html"}],
+["फिडे महिला कँडिडेट्स स्पर्धा 2026 जिंकणारी पहिली भारतीय खेळाडू कोण?", ["दिव्या देशमुख", "कोनेरू हंपी", "हरिका द्रोणावल्ली", "आर. वैशाली"], 3, "सायप्रस येथे; जगज्जेती जू वेनजूनला आव्हान देण्यास पात्र.", {"i": "ca16-014", "v": "s", "src": "https://chessbase.in/news/fide-candidates-2026-round-14-report"}],
+["8 व्या खेलो इंडिया युवा स्पर्धेत (2026) पदकतालिकेत पहिले राज्य कोणते?", ["महाराष्ट्र", "हरियाणा", "कर्नाटक", "तेलंगणा"], 0, "143 पदके (58 सुवर्ण); सलग चौथे विजेतेपद; यजमान तेलंगणा.", {"i": "ca16-015", "v": "s", "src": "https://www.mykhel.com/more-sports/khelo-india-youth-games-2026-maharashtra-crowned-champions-for-fourth-consecutive-time-462769.html"}],
+["8 व्या खेलो इंडिया युवा स्पर्धेचे (2026) यजमान राज्य कोणते?", ["बिहार", "महाराष्ट्र", "तेलंगणा", "तमिळनाडू"], 2, "2025 चे यजमान बिहार, 2024 चे तमिळनाडू.", {"i": "ca16-016", "v": "s", "src": "https://www.mykhel.com/more-sports/khelo-india-youth-games-2026-maharashtra-crowned-champions-for-fourth-consecutive-time-462769.html"}]],
+ca17:[
+["महाराष्ट्राच्या आर्थिक पाहणी 2025–26 नुसार राज्याच्या अर्थव्यवस्थेची अपेक्षित वाढ किती आहे?", ["6.5%", "7.3%", "7.9%", "8.7%"], 2, "2024–25 मध्ये 7.3%; देशाचा अंदाज 7.4%.", {"i": "ca17-001", "v": "s", "src": "https://www.newsonair.gov.in/maharashtras-economy-expected-to-grow-at-7-9-in-2025-26-steady-rise-from-7-3-in-last-fiscal"}],
+["महाराष्ट्राच्या आर्थिक पाहणी 2025–26 नुसार राज्याचे अंदाजित दरडोई उत्पन्न किती?", ["₹3,47,903", "₹2,78,681", "₹3,09,340", "₹4,12,500"], 0, "सुमारे ₹3.48 लाख.", {"i": "ca17-002", "v": "s", "src": "https://nagpurnews.live/article/maharashtra-economy-expected-to-grow-by-79percent-in-2025-26-per-capita-income-likely-to-reach-indian-rupee347-lakh-economic-survey"}],
+["आर्थिक पाहणी 2025–26 नुसार सेंद्रिय शेती उत्पादनात महाराष्ट्राचा देशात कितवा क्रमांक आहे?", ["दुसरा", "तिसरा", "चौथा", "पहिला"], 3, "30% वाटा. 2023–24 च्या पाहणीत दुसरा होता (PYQ 2024).", {"i": "ca17-003", "v": "s", "src": "https://mahades.maharashtra.gov.in/files/noticeboard/highlights_eng.pdf"}],
+["आर्थिक पाहणी 2025–26 नुसार देशातील स्टार्टअपमध्ये महाराष्ट्राचा वाटा सुमारे किती आहे?", ["10%", "17%", "25%", "31%"], 1, "देशात सर्वाधिक. 31% हा थेट परकीय गुंतवणुकीतील वाटा.", {"i": "ca17-004", "v": "s", "src": "https://mahades.maharashtra.gov.in/files/noticeboard/highlights_eng.pdf"}],
+["पुढील विधाने विचारात घ्या. योग्य विधान/विधाने कोणती?\nअ. ऑक्टोबर 2019 ते मार्च 2025 या काळात थेट परकीय गुंतवणुकीत महाराष्ट्र देशात पहिला आहे.\nब. 2024–25 मध्ये देशाच्या GDP मध्ये महाराष्ट्राचा वाटा सुमारे 14% होता.", ["फक्त अ", "फक्त ब", "अ व ब दोन्ही", "दोन्ही नाहीत"], 2, "दोन्ही बरोबर (आर्थिक पाहणी 2025–26). FDI वाटा 31%.", {"i": "ca17-005", "v": "s", "src": "https://mahades.maharashtra.gov.in/files/noticeboard/highlights_eng.pdf"}],
+["आर्थिक पाहणी 2025–26 नुसार महाराष्ट्राच्या कोणत्या क्षेत्राची वाढ सर्वात कमी अपेक्षित आहे?", ["सेवा क्षेत्र", "उद्योग क्षेत्र", "तिन्हींची समान", "कृषी व संलग्न क्षेत्र"], 3, "कृषी 3.4%, उद्योग 5.7%, सेवा सुमारे 9%.", {"i": "ca17-006", "v": "s", "src": "https://nagpurnews.live/article/maharashtra-economy-expected-to-grow-by-79percent-in-2025-26-per-capita-income-likely-to-reach-indian-rupee347-lakh-economic-survey"}],
+["मुंबई–पुणे द्रुतगती मार्गावरील 'मिसिंग लिंक' प्रकल्पाचे उद्घाटन केव्हा झाले?", ["1 मे 2026", "26 जानेवारी 2026", "15 ऑगस्ट 2026", "25 डिसेंबर 2025"], 0, "महाराष्ट्र दिनी; मुख्यमंत्री देवेंद्र फडणवीस यांच्या हस्ते.", {"i": "ca17-007", "v": "s", "src": "https://theprint.in/india/governance/worlds-widest-underground-tunnel-mumbai-pune-missing-link-opens-with-a-guinness-world-record/2919689/"}],
+["'मिसिंग लिंक' प्रकल्पातील बोगद्याची गिनीज बुकमध्ये कोणती नोंद झाली?", ["जगातील सर्वात लांब रस्ता बोगदा", "जगातील सर्वात खोल बोगदा", "जगातील सर्वात रुंद भूमिगत रस्ता बोगदा", "जगातील सर्वात उंच बोगदा"], 2, "रुंदी 22.33 मीटर.", {"i": "ca17-008", "v": "s", "src": "https://theprint.in/india/governance/worlds-widest-underground-tunnel-mumbai-pune-missing-link-opens-with-a-guinness-world-record/2919689/"}],
+["प्रजासत्ताक दिन 2026 च्या संचलनात प्रथम क्रमांक मिळवलेल्या महाराष्ट्राच्या चित्ररथाचा विषय काय होता?", ["पंढरपूरची वारी", "शिवराज्याभिषेक", "गणेशोत्सव", "साडेतीन शक्तिपीठे"], 2, "'गणेशोत्सव: आत्मनिर्भरतेचे प्रतीक'.", {"i": "ca17-009", "v": "s", "src": "https://www.newsonair.gov.in/republic-day-parade-2026-best-marching-contingents-and-tableaux-announced"}],
+["राष्ट्रीय ई-गव्हर्नन्स पुरस्कार 2026 मध्ये सुवर्ण पुरस्कार मिळालेली महाराष्ट्रातील ग्रामपंचायत कोणती?", ["कडेपूर", "रोहिणी", "हिवरे बाजार", "पाटोदा"], 0, "कडेगाव तालुका, सांगली. रोहिणी (धुळे) ही 2025 ची विजेती.", {"i": "ca17-010", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272480&reg=48&lang=2"}],
+["राष्ट्रीय ई-गव्हर्नन्स पुरस्कार 2026 विजेती कडेपूर ग्रामपंचायत कोणत्या जिल्ह्यात आहे?", ["धुळे", "सातारा", "कोल्हापूर", "सांगली"], 3, "कडेगाव तालुका.", {"i": "ca17-011", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272480&reg=48&lang=2"}],
+["'ई-आरोग्य धमनी' उपक्रमासाठी 2026 चा राष्ट्रीय ई-गव्हर्नन्स सुवर्ण पुरस्कार कोणत्या जिल्हा परिषदेला मिळाला?", ["गडचिरोली", "नंदुरबार", "पालघर", "अमरावती"], 1, "जिल्हास्तरीय ई-गव्हर्नन्स गटात.", {"i": "ca17-012", "v": "s", "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272480&reg=48&lang=2"}],
+["4 थे विश्व मराठी संमेलन (2026) कोठे झाले?", ["पुणे", "नाशिक", "मुंबई", "नागपूर"], 1, "27 फेब्रुवारी – 1 मार्च 2026. आधीचे (3 रे, 2025) पुणे येथे.", {"i": "ca17-013", "v": "s", "src": "https://www.etvbharat.com/mr/state/vishwa-marathi-sammelan-2026-in-nashik-from-feb-27-to-march-1-in-premises-of-maratha-college-gangapur-minister-uday-samant-declares-said-35-awards-will-be-given-maharashtra-news-mhs26021504066"}],
+["101 व्या अखिल भारतीय मराठी नाट्य संमेलनाच्या अध्यक्षपदी कोणाची निवड झाली?", ["प्रशांत दामले", "जब्बार पटेल", "अशोक सराफ", "मोहन जोशी"], 3, "मार्च 2026 मध्ये एकमताने निवड. 100 व्या संमेलनाचे अध्यक्ष डॉ. जब्बार पटेल.", {"i": "ca17-014", "v": "s", "src": "https://www.saamana.com/mohan-joshi-named-president-of-101st-akhil-bharatiya-marathi-natya-sammelan/"}],
+["2022 च्या व्याघ्रगणनेनुसार वाघांच्या संख्येत महाराष्ट्राचा देशात कितवा क्रमांक आहे?", ["चौथा", "पहिला", "दुसरा", "तिसरा"], 0, "मध्य प्रदेश 785, कर्नाटक 563, उत्तराखंड 560, महाराष्ट्र 444. 2026 च्या गणनेचा अहवाल 2027 मध्ये अपेक्षित.", {"i": "ca17-015", "v": "s", "src": "https://www.nationpress.com/national/maharashtra-lost-28-tigers-in-2026-naik"}]]
 }};
 /* प्रश्न questions.js च्या QB मध्ये भरले जातात, म्हणजे सर्व सराव/मॉक त्यांनाच वापरतात */
 if(typeof QB==="object")Object.assign(QB,CA.Q);
