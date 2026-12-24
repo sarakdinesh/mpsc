@@ -3302,6 +3302,7 @@ function vToday(n){
   ${FULL&&n===cur?`<p class="small">👤 खाते: <b>${ME.name}</b> · पूर्ण-दिवस आराखडा (सकाळी 6 ते रात्री 10:30)</p>`:""}
   ${t<START&&n===1?`<p class="note">आराखडा ${START.getDate()} नोव्हेंबरपासून सुरू होतो. खाली दिवस 1 चे काम आहे.</p>`:""}
   ${n===cur?nnCard():""}
+  ${n===cur?boostCard(D):""}
   ${n===cur&&drillPending()?`<div class="note"><b>🎯 मॉकनंतरचा कमजोर धडे ड्रिल बाकी आहे (25 प्रश्न)</b><br><small>शेवटच्या मॉकमधील सर्वात कमजोर धड्यांतून नवे प्रश्न.</small><div class="btns" style="margin:10px 0 0"><button class="btn pri" id="tdrl">ड्रिल सुरू करा</button><a class="btn" href="#mr-${drillPending().mid}">मॉक निकाल</a></div></div>`:""}
   <div class="daynav"><button class="btn sm" id="pv" ${n<=1?"disabled":""}>‹</button><div><b>दिवस ${n}</b> · ${fmtD(dateOf(n))}<br><small>${n===TOT?"परीक्षा 🎯":typ[D.t]}</small></div><button class="btn sm" id="nx" ${n>=TOT?"disabled":""}>›</button></div>
   ${n===TOT?`<p class="lead">आज परीक्षा. हॉल तिकीट, हॉल तिकिटावर सांगितलेले ओळखपत्र, 2 काळी बॉलपेन घ्या. पहिली फेरी खात्रीचे प्रश्न, दुसरी फेरी गणित व अडलेले प्रश्न. एक पर्याय तरी नक्की चूक दिसत असेल तर उत्तर द्या. <a href='#strategy'>परीक्षा रणनीती एकदा वाचा ›</a> शुभेच्छा!</p>`:dayCard(n)}
@@ -3676,6 +3677,38 @@ function mockInsights(m){const {qs,ans,n}=m;let out="";
     if(gr+gw){const net=gr-gw*.25;out+=`<h2>अंदाजाचा हिशेब</h2><p class="small">तुम्ही ${gr+gw} प्रश्न अंदाजाने सोडवले: ${gr} बरोबर, ${gw} चूक. निव्वळ <b>${net>=0?"+":""}${fmt(net)} गुण</b>. ${net>0?"तुमचे अंदाज फायद्याचे ठरत आहेत; एक पर्याय नक्की बाद होत असेल तेव्हा अंदाज लावत राहा.":"अंदाजांमुळे गुण गेले. पुढच्या वेळी किमान एक पर्याय नक्की चूक दिसत असेल तरच अंदाज लावा."}</p>`}}
   return out}
 
+/* ---------- गुण-योजना: स्वतःच्या नोंदींवरून अंदाजे गुण व पुढचे गुण कुठून मिळतील ----------
+   नवी storage key नाही: stats, lstats, mockrev, wrong, read वाचतो. विषयाचा दर = शेवटच्या मॉक/चाचण्यांतील निव्वळ गुण (10+ प्रश्न), नसल्यास सर्व सरावातील अचूकता. */
+const PLX=["re9","ma12","re10","ca20","re11","ma13","ca18","ec8","ca19","ca11","ca12","ca13","ca14","ca15","ca16","ca17","ca10"].filter(id=>LX[id]);
+const plxLeft=()=>PLX.filter(id=>!isRead(id)&&!DAYS.some(D=>D.gs&&D.gs.includes(id)));
+function subRates(){const st=store.get("stats",{}),o={};
+  store.get("mockrev",[]).forEach(m=>m.qs.forEach((q,k)=>{const v=o[q.s]=o[q.s]||[0,0];v[1]++;if(m.ans[k]>=0)v[0]+=m.ans[k]===q.a?1:-.25}));
+  const res={};Object.keys(WT).filter(s=>WT[s]).forEach(s=>{const m=o[s],a=st[s];
+    if(m&&m[1]>=10)res[s]={r:Math.max(0,m[0]/m[1]),n:m[1],mock:1};
+    else if(a&&a[1]>=10){const p=a[0]/a[1];res[s]={r:Math.max(0,p-.25*(1-p)),n:a[1]}}});
+  return res}
+function scorePlan(){const R=subRates(),ids=Object.keys(WT).filter(s=>WT[s]),have=ids.filter(s=>R[s]);
+  return{R,ids,have,tot:have.reduce((a,s)=>a+R[s].r*WT[s],0),max:have.reduce((a,s)=>a+WT[s],0),lost:have.map(s=>[s,(1-R[s].r)*WT[s]]).sort((a,b)=>b[1]-a[1])}}
+const f1=x=>fmt(+x.toFixed(1));
+const tstBtn=s=>{const k=nextSet("st-"+s+"-",TESTS[s]);return `<button class="btn sm" data-run="${k}">चाचणी ${k.split("-").pop()}</button>`};
+function shareText(){const P=scorePlan(),fm=fullMocks(),l=fm[fm.length-1],d=store.get("days",{})[dkey(today0())]||0,o=dGet();
+  return ["📚 गट-क सराव: आजचा अहवाल ("+fmtD(today0())+")","परीक्षेला "+daysLeft()+" दिवस","आज सोडवलेले प्रश्न: "+d,"आजची 3 कामे: "+NN.filter(([k])=>o[k]).length+"/3","सलग सराव: "+streak()+" दिवस",l?"शेवटचा मॉक: "+f1(l.p)+"/100":"मॉक अजून दिला नाही",...(P.lost.length?["आता लक्ष: "+P.lost.slice(0,2).map(x=>SN[x[0]].name).join(", ")]:[]),"","तुझा आजचा अहवाल पाठव!"].join("\n")}
+function vScore(){const P=scorePlan(),all=P.have.length===P.ids.length,aw=allWeak(),need=TARGET-P.tot;
+  main.innerHTML=`<a class="back" href="#progress">‹ प्रगती</a><h1>माझी गुण-योजना</h1>
+  <p class="lead">तुमच्या स्वतःच्या उत्तरांवरून: आज परीक्षा असती तर अंदाजे किती गुण, आणि पुढचे गुण कुठून मिळतील.</p>
+  ${P.have.length?`<div class="big">${f1(P.tot)}<small>/${P.max}</small></div><p class="lead">${all?(need>0?`लक्ष्य ${TARGET} साठी अजून <b>${f1(need)} गुण</b> हवेत.`:`लक्ष्य ${TARGET} च्या वर आहात. हीच पातळी टिकवा.`):`हा अंदाज ${P.ids.length} पैकी ${P.have.length} विषयांचा आहे. बाकी विषयांची एकेक चाचणी द्या, म्हणजे 100 पैकी अंदाज दिसेल.`}</p>`:`<div class="note">अजून पुरेशी उत्तरे नाहीत. खालील प्रत्येक विषयाची एक चाचणी द्या (25 प्रश्न, 20 मिनिटे).</div>`}
+  <h2>विषयनिहाय</h2><div class="scroll"><table class="t"><thead><tr><th>विषय</th><th>अंदाजे गुण</th><th>पुढची</th></tr></thead><tbody>${P.ids.map(s=>`<tr><td>${SN[s].name}${P.R[s]&&!P.R[s].mock?" *":""}</td><td class="n">${P.R[s]?f1(P.R[s].r*WT[s]):"—"} / ${WT[s]}</td><td>${tstBtn(s)}</td></tr>`).join("")}</tbody></table></div>
+  <p class="small">चुकीच्या उत्तराचे −0.25 धरले आहेत. * = मॉक/चाचणीत 10 पेक्षा कमी प्रश्न, म्हणून सरावातील अचूकता वापरली; ती खऱ्या परीक्षेपेक्षा जास्त दिसू शकते. हा फक्त अंदाज आहे.</p>
+  ${P.lost.length?`<h2>पुढचे गुण इथून मिळतील</h2><ol>${P.lost.slice(0,3).map(([s,v])=>{const w=aw.filter(([l])=>LX[l].s===s).slice(0,2);return `<li><b>${SN[s].name}</b>: सध्या सुमारे ${f1(v)} गुण सुटतात.${w.length?" आधी हे धडे: "+w.map(([l])=>`<a href="#l-${l}">${LX[l].t}</a>`).join(" · "):""}</li>`}).join("")}</ol><div class="btns"><button class="btn pri" id="sdrl">🎯 कमजोर धडे ड्रिल (25)</button></div>`:""}
+  ${plxLeft().length?`<h2>वेळापत्रकाबाहेरचे महत्त्वाचे धडे (${plxLeft().length} बाकी)</h2><ul class="plain">${plxLeft().map(id=>`<li><a href="#l-${id}">${LX[id].t}</a> <small>${SN[LX[id].s].name}</small></li>`).join("")}</ul>`:""}
+  <h2>सोबत्याला अहवाल पाठवा</h2><p class="small">रोज रात्री एकमेकांना पाठवा. बटण दाबल्यावर तुम्ही निवडाल त्यालाच हा मजकूर जातो; आपोआप काहीही पाठवले जात नाही.</p>
+  <pre class="box" id="shx" style="white-space:pre-wrap;font:inherit">${esc(shareText())}</pre><div class="btns"><button class="btn pri" id="shb">📤 अहवाल पाठवा</button></div><p class="small" id="shm"></p>`;
+  main.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runSet(b.dataset.run));
+  const d=$("#sdrl");if(d)d.onclick=()=>startDrill();
+  $("#shb").onclick=async()=>{const x=shareText(),m=$("#shm");try{if(navigator.share){await navigator.share({text:x});return}await navigator.clipboard.writeText(x);m.textContent="मजकूर कॉपी झाला ✓ WhatsApp मध्ये पेस्ट करा."}catch(e){if(e&&e.name==="AbortError")return;m.textContent="पाठवता आले नाही. वरचा मजकूर निवडून कॉपी करा."}}}
+function boostCard(D){if(!D)return "";const x=D.t==="light"?[]:plxLeft(),P=scorePlan(),w=P.lost[0];
+  return `<div class="note"><b>📈 माझी गुण-योजना</b><br><small>${P.have.length?`अंदाजे ${f1(P.tot)}/${P.max}${w?` · सर्वात जास्त गुण सुटतात: ${SN[w[0]].name}`:""}`:"प्रत्येक विषयाची एक चाचणी द्या, मग अंदाजे गुण दिसतील."}</small>${x.length?`<br><small>आजचा जादा धडा (30 मिनिटे): <a href="#l-${x[0]}"><b>${LX[x[0]].t}</b></a> · एकूण ${x.length} बाकी</small>`:""}<div class="btns" style="margin:10px 0 0"><a class="btn" href="#score">गुण-योजना उघडा</a></div></div>`}
+
 /* ---------- परीक्षा रणनीती ---------- */
 const SYL=[["चालू घडामोडी: जागतिक तसेच भारतातील","ca"],["नागरिकशास्त्र: भारताची घटना, भारतीय राज्यव्यवस्था (शासन यंत्रणा), ग्राम प्रशासन व स्थानिक स्वराज्य संस्था","pol"],["इतिहास: आधुनिक भारताचा, विशेषतः महाराष्ट्राचा इतिहास","his"],["भूगोल (महाराष्ट्रावर भर): पृथ्वी, हवामान, अक्षांश-रेखांश; महाराष्ट्राचा प्राकृतिक, आर्थिक व सामाजिक भूगोल","geo"],["अर्थव्यवस्था: राष्ट्रीय उत्पन्न, शेती, उद्योग, परकीय व्यापार, बँकिंग, लोकसंख्या, दारिद्र्य व बेरोजगारी, चलन व राजकोषीय धोरण; शासकीय अर्थव्यवस्था: अर्थसंकल्प, लेखा, लेखापरीक्षण","eco"],["सामान्य विज्ञान: भौतिकशास्त्र, रसायनशास्त्र, प्राणिशास्त्र, वनस्पतीशास्त्र, आरोग्यशास्त्र","sci"],["अंकगणित: बेरीज, वजाबाकी, गुणाकार, भागाकार, दशांश अपूर्णांक, टक्केवारी इ.","mat"],["बुद्धिमापन चाचणी: किती लवकर व अचूक विचार करता येतो हे तपासणारे प्रश्न","rea"]];
 const REFS=typeof REF!=="undefined"&&Array.isArray(REF)?REF:[];
@@ -3727,6 +3760,7 @@ function vProgress(){const st=store.get("stats",{}),h=store.get("mocks",[]),ls=s
   main.innerHTML=`<h1>प्रगती</h1>${PB("प्रगती अहवाल प्रिंट / PDF")}
   <div class="stats"><div><b>${streak()}</b><small>दिवस सलग सराव</small></div><div><b>${nnStreak()}</b><small>दिवस तिन्ही कामे</small></div><div><b>${store.get("read",[]).length}/${L.length}</b><small>धडे वाचले</small></div><div><b>${Object.values(st).reduce((a,v)=>a+v[1],0)}</b><small>प्रश्न सोडवले</small></div></div>
   <h2>मॉक गुण (100 मध्ये)</h2>${h.length?`<div class="mk">${h.slice(-12).map(m=>{const p=m.sc/m.n*100;return `<div class="mc"><i style="height:${Math.max(2,p)}%" class="${p>=TARGET?"g":p>=CUTOFF[0].open?"m":""}"></i><small>${Math.round(p)}</small></div>`}).join("")}<span class="line" style="bottom:${TARGET}%">लक्ष्य ${TARGET}</span><span class="line cl" style="bottom:${CUTOFF[0].open}%">कट-ऑफ ${CUTOFF[0].open}*</span></div>`:`<p class="small">अजून मॉक दिली नाही. दिवस 43 पासून पूर्ण मॉक सुरू होतात; त्याआधी मिनी मॉक देऊ शकता.</p>`}
+  <a class="btn pri" href="#score" style="width:100%;margin:12px 0 4px">📈 माझी गुण-योजना ›</a>
   ${cutCard()}
   ${nnCard()}
   <h2>विषयनिहाय अचूकता</h2><div class="bars">${SUB.map(s=>{const v=st[s.id];if(!v)return `<div class="br"><span>${s.name}</span><div></div><b>—</b></div>`;const p=Math.round(v[0]/v[1]*100);return `<div class="br ${p<60?"weak":""}"><span>${s.name}</span><div><i style="width:${p}%"></i></div><b>${p}%</b></div>`}).join("")}</div>
@@ -3769,7 +3803,7 @@ function route(){clearInterval(timer);document.body.classList.remove("pm");const
   const tab=h.startsWith("l-")||h.startsWith("rv-")||h==="sh"||h.startsWith("sh-")||h==="strategy"||h==="ref"||h.startsWith("rf-")||h.startsWith("pq-l-")?"learn":/^pq-(sub-|py-|mix$|wrong$|due$)/.test(h)?"practice":h.startsWith("mr-")||h.startsWith("pq-")||h==="guess"?"mock":h==="plan"||h.startsWith("plan-")?"today":h;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+tab));
   if(h.startsWith("l-"))vLesson(h.slice(2));else if(h.startsWith("rv-"))vRevise(h.slice(3));else if(h.startsWith("mr-"))vMockReview(h.slice(3));else if(h.startsWith("rf-"))vRefSec(h.slice(3));else if(h==="sh"||h.startsWith("sh-"))vSheet(h.slice(3));else if(h.startsWith("pq-"))vPaper(h.slice(3));else if(h==="plan"||h.startsWith("plan-"))vPlan(h.slice(5));
-  else({today:()=>vToday(),learn:vLearn,strategy:vStrategy,guess:vGuess,ref:vRef,practice:vPractice,mock:vMock,progress:vProgress}[h]||(()=>vToday()))();
+  else({today:()=>vToday(),learn:vLearn,strategy:vStrategy,guess:vGuess,ref:vRef,practice:vPractice,mock:vMock,progress:vProgress,score:vScore}[h]||(()=>vToday()))();
   if(!h.startsWith("sec-"))window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);$("#dl").textContent=daysLeft();route();
 if(typeof CA!=="object")main.insertAdjacentHTML("afterbegin",`<div class="exp r">चालू घडामोडी (current-affairs.js) लोड झाल्या नाहीत. इंटरनेट चालू करून पान पुन्हा उघडा.</div>`);
