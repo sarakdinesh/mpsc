@@ -143,7 +143,7 @@ header .hr{display:flex;align-items:center}
 body.pm [data-set],body.pm [data-s]:not([data-s=due]):not([data-s=drill]),body.pm #full,body.pm #mini{outline:2px dashed #142a6e;outline-offset:2px}
 body.pm .tile[data-set] b::before,body.pm .tile[data-s] b::before,body.pm #full b::before,body.pm #mini b::before{content:"🖨 "}
 .pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.pbar .btn{min-height:40px;padding:6px 14px;font-size:15px}.pbar small{color:var(--mut);font-size:13px}
-.only-print{display:none}
+.only-print{display:none}.pp.bk.nofull .bf,.pp.bk.noshort .bs,.pp.bk.noqs .bq,.pp.bk [hidden],.pp.inl .pkw,.pp.bk:not(.inl) .pe{display:none}.bkl{max-height:280px;overflow:auto}.bkt{border-bottom:3px solid var(--pink);padding-bottom:4px;margin-top:28px}
 .popt{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}.popt label{display:flex;gap:6px;align-items:center;font-size:15px;min-height:40px;cursor:pointer}.popt input{width:20px;height:20px;accent-color:var(--pink)}
 .pp ol.pq{padding-left:28px;margin:0}.pq>li{margin:0 0 14px;break-inside:avoid}.pq p{margin:0 0 4px;white-space:pre-line;font-weight:600}
 .pq .po{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;margin:0;padding:0;list-style:none}.pq .po li{font-size:15px}
@@ -173,7 +173,8 @@ body.pm .tile[data-set] b::before,body.pm .tile[data-s] b::before,body.pm #full 
  .lesson h3{font-size:14.5pt}.t th,.t td{padding:4pt 6pt}
  header,nav,#login,.noprint,.pbar,.btns,.tabs,.flt,.back,.nav2,.daynav button,button,.btn,#sec-q,textarea{display:none!important}
  #main{padding:0!important;margin:0!important;max-width:none!important}
- .only-print{display:block!important}
+ .only-print{display:block!important}body.noq .lqp{display:none!important}
+ .lqp,.pp.bk article+article{break-before:page}.lqp .pa,.pp.bk .pa{font-size:12pt}.pp.bk .bkt{font-size:19pt;margin-top:0}
  a{color:inherit!important;text-decoration:none}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .hero{background-image:none;border:1px solid #bbb}
@@ -242,7 +243,7 @@ if(!ME)document.documentElement.classList.add("locked");
   if(!authOk())setTimeout(()=>document.getElementById("lgu").focus(),0)})();
 </script>
 <script src="questions.js?v=22"></script>
-<script src="current-affairs.js?v=9"></script>
+<script src="current-affairs.js?v=10"></script>
 <script src="guess.js?v=1"></script>
 <script src="academy.js?v=1"></script>
 <script src="ref.js?v=1"></script>
@@ -3330,7 +3331,7 @@ function vLearn(){
   <a class="btn" href="#sh" style="width:100%;margin:0 0 12px">📄 एक-पानी उजळणी पत्रके (शेवटचे 5 दिवस) ›</a>
   ${PB("अभ्यासक्रम यादी प्रिंट / PDF",`<a class="btn" href="#plan">📅 अभ्यास आराखडा प्रिंट ›</a>`)}
   <details class="box"><summary>हे आकडे कुठून आले?</summary><p class="small">MPSC विषयनिहाय प्रश्नसंख्या अधिकृतपणे जाहीर करत नाही; 20 मे 2026 च्या सुधारित परीक्षायोजनेत फक्त एकूण 100 प्रश्न दिले आहेत. वरचे आकडे ${WTSRC}. गणित व बुद्धिमत्ता मिळून 20 प्रश्न होते; app मध्ये ते 10 + 10 असे घेतले आहेत. Open प्रवर्गाचा cut-off साधारण 60–72 अपेक्षित असतो (एका वर्षी 48.25 नोंदवला गेला). म्हणून लक्ष्य: मॉकमध्ये सातत्याने 70+.</p></details>
-  ${SUB.map(s=>`<div class="sc" style="--c:${s.c}"><h3>${s.name}</h3><ul>${bySub(s.id).map(l=>`<li><a href="#l-${l.id}"><span>${isRead(l.id)?"✓ ":""}${l.t}</span><span class="st">${stars(l.imp)}</span></a></li>`).join("")}</ul><a class="rvlink" href="#rv-${s.id}">⚡ सर्व छोट्या नोट्स (उजळणी)</a></div>`).join("")}
+  ${SUB.map(s=>`<div class="sc" style="--c:${s.c}"><h3>${s.name}</h3><ul>${bySub(s.id).map(l=>`<li><a href="#l-${l.id}"><span>${isRead(l.id)?"✓ ":""}${l.t}</span><span class="st">${stars(l.imp)}</span></a></li>`).join("")}</ul><a class="rvlink" href="#rv-${s.id}">⚡ सर्व छोट्या नोट्स (उजळणी)</a><a class="rvlink" href="#bk-${s.id}">🖨 पूर्ण पुस्तिका PDF (नोट्स + प्रश्न)</a></div>`).join("")}
   <div class="sc" style="--c:#555"><h3>मूळ जुन्या प्रश्नपत्रिका</h3><p>2018, 2019, 2022, 2023, 2025, जानेवारी 2026 च्या गट-क पूर्व परीक्षेच्या प्रश्नपत्रिका व उत्तरतालिका <a href="https://mpsc.gov.in" target="_blank" rel="noopener">mpsc.gov.in</a> वर आहेत. <a href="https://www.mpscs.in/exams" target="_blank" rel="noopener">mpscs.in</a> वर त्या फोनवर ऑनलाइन सोडवता येतात. उजळणी आठवड्यापासून (दिवस 36) रोज एक पेपर सोडवा.</p></div>`;
 }
 function vLesson(id){
@@ -3341,12 +3342,13 @@ function vLesson(id){
   <p class="kicker" style="color:${s.c}">${s.name} · महत्त्व ${stars(l.imp)}${ls?` · तुमची अचूकता ${Math.round(ls[0]/ls[1]*100)}%`:""}</p>
   <h1>${l.t}</h1>
   <div class="pyq"><b>जुन्या पेपर्समध्ये:</b> ${l.pyq}</div>
-  ${PB("धडा प्रिंट / PDF",`<a class="btn" href="#pq-l-${id}">📝 या धड्याचे प्रश्न छापा ›</a>`)}
+  ${PB("नोट्स + प्रश्न प्रिंट / PDF",`<button class="btn" type="button" data-print="n">🖨 फक्त नोट्स</button><a class="btn" href="#pq-l-${id}">📝 फक्त प्रश्न ›</a>`)}
   <div class="tabs"><a href="#sec-d">सविस्तर</a><a href="#sec-s">छोट्या नोट्स</a><a href="#sec-t">सापळे</a><a href="#sec-q">क्विझ</a></div>
   <section id="sec-d" class="lesson">${md(l.d)}${typeof NOTES==="object"&&NOTES[id]?`<div class="deep"><h2>📖 सखोल अभ्यास: परीक्षेत विचारले जाणारे तपशील</h2>${md(NOTES[id])}</div>`:""}</section>
   <section id="sec-s" class="sn"><h2>छोट्या नोट्स (उजळणीसाठी)</h2><ul>${l.sn.map(x=>`<li>${x}</li>`).join("")}</ul></section>
   <section id="sec-t" class="trap"><h2>परीक्षक कसा फसवतो</h2><ul>${l.tr.map(x=>`<li>${x}</li>`).join("")}</ul></section>
   ${l.src?`<section class="src"><h2>स्रोत (माहिती तपासण्यासाठी)</h2><ul>${l.src.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>`:""}
+  <section class="only-print lqp pp inl"></section>
   <section id="sec-q"><div class="btns"><button class="btn pri" id="lq">या धड्याचा क्विझ (${GEN[id]?"15":l.q.length})</button><button class="btn" id="rd">${isRead(id)?"✓ वाचला":"धडा वाचला ✓"}</button></div></section>
   <div class="nav2">${i>0?`<a href="#l-${sib[i-1].id}">‹ ${sib[i-1].t}</a>`:"<span></span>"}${i<sib.length-1?`<a href="#l-${sib[i+1].id}">${sib[i+1].t} ›</a>`:""}</div>`;
   main.querySelectorAll(".tabs a").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})});
@@ -3362,12 +3364,12 @@ function vSheet(sid){const ids=SUB.map(s=>s.id).filter(id=>sheetOf(id));
   const sh=sheetOf(sid),s=SN[sid],i=ids.indexOf(sid);
   main.innerHTML=`<a class="back noprint" href="#sh">‹ सर्व पत्रके</a><h1>📄 ${sh.t}</h1>
   <div class="sheet" style="--c:${s.c}">${sh.g.map(([h,b])=>`<h3>${h}</h3><ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div>
-  <div class="btns noprint"><button class="btn" type="button" data-print>🖨 प्रिंट / PDF</button><a class="btn" href="#rv-${sid}">सविस्तर छोट्या नोट्स ›</a>${i<ids.length-1?`<a class="btn pri" href="#sh-${ids[i+1]}">पुढचे: ${SN[ids[i+1]].name} ›</a>`:""}</div>`;}
+  <div class="btns noprint"><button class="btn" type="button" data-print>🖨 प्रिंट / PDF</button><a class="btn" href="#bk-${sid}-s">📚 छोट्या नोट्स + प्रश्न PDF ›</a><a class="btn" href="#rv-${sid}">सविस्तर छोट्या नोट्स ›</a>${i<ids.length-1?`<a class="btn pri" href="#sh-${ids[i+1]}">पुढचे: ${SN[ids[i+1]].name} ›</a>`:""}</div>`;}
 function vRevise(sid){
   const s=SN[sid];if(!s){location.hash="learn";return}
   main.innerHTML=`<a class="back" href="#learn">‹ अभ्यास</a><h1>⚡ ${s.name}: उजळणी</h1><p class="lead">सर्व धड्यांच्या छोट्या नोट्स एकत्र. प्रवासात किंवा परीक्षेच्या आदल्या दिवशी वाचण्यासाठी.</p>
   ${bySub(sid).map(l=>`<div class="sc" style="--c:${s.c}"><h3><a href="#l-${l.id}">${l.t}</a></h3><ul class="plain">${l.sn.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
-  ${PB(s.name+" छोट्या नोट्स प्रिंट / PDF")}
+  ${PB(s.name+" छोट्या नोट्स प्रिंट / PDF",`<a class="btn pri" href="#bk-${sid}-s">📚 छोट्या नोट्स + प्रश्न PDF ›</a>`)}
   <div class="btns"><button class="btn pri" id="rq">${s.name}: 40 प्रश्नांचा सराव</button></div>`;
   $("#rq").onclick=()=>quiz(bankSub(sid,40),s.name);
 }
@@ -3385,7 +3387,7 @@ function vPractice(){
   <button class="tile" data-s="drill" style="--c:#b8560f" ${allWeak().length?"":"disabled"}><b>🎯 कमजोर धडे ड्रिल</b><small>${allWeak().length?"सर्वात कमजोर "+Math.min(5,allWeak().length)+" धड्यांतून 25 प्रश्न":"आधी थोडा सराव करा"}</small></button></div>
   <h2>मागील प्रश्नपत्रिकांतील प्रश्न (विषयवार)</h2><p class="small">MPSC गट-क व गट-ब पूर्वपरीक्षांच्या मूळ प्रश्नपत्रिकांतील प्रश्न. हे ॲप फक्त पूर्वपरीक्षेसाठी आहे, म्हणून मुख्य परीक्षेचे प्रश्न काढले आहेत. पूर्ण प्रश्नपत्रिका वेळेसह सोडवण्यासाठी <a href="#mock">मॉक › मागील वर्षांच्या प्रश्नपत्रिका</a>.</p>
   <div class="grid">${SUB.map(s=>[s,pyqAll().filter(q=>q.s===s.id&&!q.c).length]).filter(x=>x[1]).map(([s,c])=>`<button class="tile" data-s="py-${s.id}" style="--c:${s.c}"><b>PYQ: ${s.name}</b><small>${c} मूळ प्रश्न</small></button>`).join("")}</div>
-  <h2>🖨 संपूर्ण प्रश्नसंच प्रिंट / PDF</h2><p class="small">सरावात एका वेळी 25 प्रश्न येतात. एखाद्या विषयाचे <b>सर्व</b> प्रश्न (उत्तरतालिका व स्पष्टीकरणासह) छापायचे किंवा PDF करायचे असल्यास खालील बटण दाबा. धड्यानुसार छापण्यासाठी धडा उघडून "📝 या धड्याचे प्रश्न छापा" वापरा. वरचे "🖨 प्रिंट / PDF" बटण दाबून कोणत्याही संचावर टॅप केल्यासही तो छापता येतो.</p>
+  <h2>🖨 संपूर्ण प्रश्नसंच प्रिंट / PDF</h2><p class="small">सरावात एका वेळी 25 प्रश्न येतात. एखाद्या विषयाचे <b>सर्व</b> प्रश्न (उत्तरतालिका व स्पष्टीकरणासह) छापायचे किंवा PDF करायचे असल्यास खालील बटण दाबा. धड्यानुसार छापण्यासाठी धडा उघडून "🖨 नोट्स + प्रश्न" किंवा "📝 फक्त प्रश्न" वापरा. विषयाच्या नोट्स व प्रश्न एकत्र हवे असल्यास 'अभ्यास' मधील "🖨 पूर्ण पुस्तिका PDF" उघडा. वरचे "🖨 प्रिंट / PDF" बटण दाबून कोणत्याही संचावर टॅप केल्यासही तो छापता येतो.</p>
   <div class="btns">${SUB.map(s=>[s,bySub(s.id).reduce((a,l)=>a+l.q.filter(q=>!(q[4]&&q[4].c)).length,0)]).filter(x=>x[1]).map(([s,c])=>`<a class="btn" href="#pq-sub-${s.id}">🖨 ${s.name}: सर्व ${c}</a>`).join("")}</div>
   <div class="btns">${SUB.map(s=>[s,pyqAll().filter(q=>q.s===s.id&&!q.c).length]).filter(x=>x[1]).map(([s,c])=>`<a class="btn" href="#pq-py-${s.id}">🖨 PYQ ${s.name}: ${c}</a>`).join("")}</div>
   <h2>चुकलेल्या प्रश्नांची उजळणी</h2>
@@ -3456,7 +3458,7 @@ function fixedMock(k){return withSeed(hsh("fm"+k),()=>{const out=[];
   for(const s of PAPER){const c=MIX[s];const gen=bySub(s).map(l=>l.id).filter(id=>GEN[id]);const nst=gen.length?Math.ceil(c/2):c;
     const st=slice(s,k*nst,nst);const gq=gen.length?Array.from({length:c-st.length},()=>genFor(pick(gen))):[];
     out.push(...shuffle([...st,...gq]))}return out})}
-const TESTS={his:20,geo:20,pol:20,eco:20,sci:20,gk:8,ca:19,mat:20,rea:20};
+const TESTS={his:20,geo:20,pol:20,eco:20,sci:20,gk:8,ca:23,mat:20,rea:20};
 function subTest(s,k){const gen=bySub(s).map(l=>l.id).filter(id=>GEN[id]);
   return withSeed(hsh("st"+s+k),()=>{const nst=gen.length?15:25;const st=slice(s,k*nst,nst);
     const gq=gen.length?Array.from({length:25-st.length},()=>genFor(pick(gen))):[];return shuffle([...st,...gq])})}
@@ -3575,13 +3577,15 @@ function PB(t,extra){return `<div class="pbar"><button class="btn" type="button"
 function PSW(w){return `<div class="psw noprint"><button type="button" class="btn ${PMODE?"":"pri"}" data-pm="0">▶ सोडवा</button><button type="button" class="btn ${PMODE?"pri":""}" data-pm="1">🖨 प्रिंट / PDF</button></div><p class="exp g pmh noprint" ${PMODE?"":"hidden"}>🖨 <b>प्रिंट मोड चालू.</b> आता खालील कोणत्याही ${w}वर टॅप करा: सोडवण्याऐवजी त्याचे <b>सर्व प्रश्न</b> छापण्याचे पान उघडेल (प्रश्नपत्रिका, OMR व उत्तरतालिका). तिथे "Save as PDF" निवडून PDF मिळेल.</p>`}
 function pswBind(){const set=v=>{PMODE=v;document.body.classList.toggle("pm",v);main.querySelectorAll("[data-pm]").forEach(x=>x.classList.toggle("pri",(x.dataset.pm==="1")===v));const h=main.querySelector(".pmh");if(h)h.hidden=!v};
   main.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>set(b.dataset.pm==="1"));set(PMODE)}
-function doPrint(){try{window.print()}catch(e){}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-print]");if(b){e.preventDefault();doPrint()}});
+function doPrint(k){const lp=main.querySelector(".lqp"),lm=location.hash.match(/^#l-(.+)$/);if(lp&&lm&&!lp.innerHTML)lp.innerHTML=qPrint(lesQs(lm[1]));
+  document.body.classList.toggle("noq",k==="n");try{window.print()}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-print]");if(b){e.preventDefault();doPrint(b.dataset.print)}});
 let pOpened=[];
 window.addEventListener("beforeprint",()=>{
+  const lp=main.querySelector(".lqp"),lm=location.hash.match(/^#l-(.+)$/);if(lp&&lm&&!lp.innerHTML)lp.innerHTML=qPrint(lesQs(lm[1]));
   pOpened=[...main.querySelectorAll("details:not([open])")];pOpened.forEach(d=>d.open=true);
   const ph=$("#phead"),h1=main.querySelector("h1");if(ph)ph.textContent="गट-क सराव · "+(ME?ME.name+" · ":"")+fmtD(new Date())+" "+new Date().getFullYear()+(h1?" · "+h1.textContent:"")});
-window.addEventListener("afterprint",()=>{pOpened.forEach(d=>d.open=false);pOpened=[]});
+window.addEventListener("afterprint",()=>{document.body.classList.remove("noq");pOpened.forEach(d=>d.open=false);pOpened=[]});
 /* छापण्यासाठी प्रश्नसंच: मॉक/चाचणी/वर्ष पेपर runSet सारखेच (ठरलेले seed), त्यामुळे छापलेला पेपर ॲपमधल्या पेपरसारखाच असतो. */
 function paperOf(key){let m;
   const PR={back:`<a class="back" href="#practice">‹ सराव</a>`,pr:1};
@@ -3600,6 +3604,28 @@ function paperOf(key){let m;
     if(GEN[l.id])qs=qs.concat(withSeed(hsh("pl"+l.id),()=>Array.from({length:Math.max(0,15-qs.length)},()=>genFor(l.id))));
     return{t:l.t+": धड्याचे प्रश्न",qs,min:Math.max(5,Math.round(qs.length*.6)),l:l.id}}
   return null}
+const qStar=q=>q.u||(/^20/.test(q.y||"")&&q.v!=="k");
+const pqLi=q=>`<li><p>${esc(q.q)}</p>${qim(q)}<ul class="po">${q.o.map((o,j)=>`<li>(${LT[j]}) ${esc(o)}</li>`).join("")}</ul><div class="pa">उत्तर: (${LT[q.a]}) ${esc(q.o[q.a])}${qStar(q)?" *":""}</div><div class="pe">${esc(q.e||"")}${qwarn(q)}</div></li>`;
+/* नोट्ससोबत छापायचे प्रश्न: धडा (#l-…) छापताना आपोआप, आणि विषय-पुस्तिकेत (#bk-…). पडद्यावर धड्यात दिसत नाहीत, फक्त प्रिंट/PDF मध्ये. */
+const lesQs=id=>{const P=paperOf("l-"+id);return P?P.qs:[]};
+const lesNotes=l=>`<section class="lesson">${md(l.d)}${typeof NOTES==="object"&&NOTES[l.id]?`<div class="deep"><h2>📖 सखोल अभ्यास: परीक्षेत विचारले जाणारे तपशील</h2>${md(NOTES[l.id])}</div>`:""}</section>`;
+const lesSn=l=>`<section class="sn"><h2>छोट्या नोट्स</h2><ul>${l.sn.map(x=>`<li>${x}</li>`).join("")}</ul></section><section class="trap"><h2>परीक्षक कसा फसवतो</h2><ul>${l.tr.map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
+const qPrint=qs=>`<h2>📝 या धड्याचे प्रश्न (${qs.length})</h2><ol class="pq">${qs.map(pqLi).join("")}</ol><div class="pkw"><h3>उत्तरे</h3><div class="pk">${qs.map((q,k)=>`<span>${k+1} → <b>${LT[q.a]}</b>${qStar(q)?"*":""}</span>`).join("")}</div></div>${qs.some(qStar)?`<p class="small">* = उत्तर अधिकृत अंतिम उत्तरतालिकेशी तपासलेले नाही किंवा तपशील अनिश्चित आहे.</p>`:""}`;
+/* विषयाची पूर्ण पुस्तिका: सर्व धड्यांच्या नोट्स व त्यांचे सर्व प्रश्न एकाच PDF मध्ये */
+function vBook(a){const m=a.match(/^([a-z]+)(-s)?$/),s=m&&SN[m[1]];if(!s){location.hash="learn";return}
+  const ls=bySub(s.id),Q=Object.fromEntries(ls.map(l=>[l.id,lesQs(l.id)])),n=ls.reduce((t,l)=>t+Q[l.id].length,0);
+  main.innerHTML=`<a class="back" href="#learn">‹ अभ्यास</a><h1>📚 ${s.name}: नोट्स + प्रश्न</h1>
+  <p class="small">${ls.length} धडे · ${n} प्रश्न. प्रत्येक धड्याच्या नोट्सनंतर त्याचे प्रश्न.</p>
+  <div class="noprint box"><b>काय छापायचे?</b>
+   <div class="popt"><label><input type="checkbox" data-bk="nofull" ${m[2]?"":"checked"}> सविस्तर नोट्स</label><label><input type="checkbox" data-bk="noshort" checked> छोट्या नोट्स व सापळे</label><label><input type="checkbox" data-bk="noqs" checked> प्रश्न</label><label><input type="checkbox" data-bk="inl" data-on="1" checked> उत्तर व स्पष्टीकरण प्रश्नाखाली (काढल्यास उत्तरे धड्याच्या शेवटी)</label></div>
+   <details><summary>कोणते धडे? (<span id="bkn">${ls.length}</span> निवडले)</summary><div class="btns"><button class="btn sm" type="button" data-all="1">सर्व</button><button class="btn sm" type="button" data-all="0">एकही नाही</button></div>
+   <div class="popt bkl">${ls.map(l=>`<label><input type="checkbox" data-les="${l.id}" checked> ${l.t} (${Q[l.id].length})</label>`).join("")}</div></details>
+   <div class="btns" style="margin:8px 0 0"><button class="btn pri" type="button" data-print>🖨 प्रिंट / PDF</button></div>
+   <p class="small">फोनवर: प्रिंट मेनूमध्ये "Save as PDF" निवडा. पूर्ण पुस्तिका मोठी असते; कागदावर छापताना हवे तेवढेच धडे निवडा.</p></div>
+  <div class="pp bk inl${m[2]?" nofull":""}" id="pp">${ls.map(l=>`<article id="bk_${l.id}"><h2 class="bkt">${l.t}</h2><div class="pyq"><b>जुन्या पेपर्समध्ये:</b> ${l.pyq}</div><div class="bf">${lesNotes(l)}</div><div class="bs">${lesSn(l)}</div><div class="bq">${qPrint(Q[l.id])}</div></article>`).join("")}</div>`;
+  const pp=$("#pp"),bx=[...main.querySelectorAll("[data-les]")],up=()=>{bx.forEach(c=>$("#bk_"+c.dataset.les).hidden=!c.checked);$("#bkn").textContent=bx.filter(c=>c.checked).length};
+  main.querySelectorAll("[data-bk]").forEach(c=>c.onchange=()=>pp.classList.toggle(c.dataset.bk,c.dataset.on?c.checked:!c.checked));
+  bx.forEach(c=>c.onchange=up);main.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{bx.forEach(c=>c.checked=b.dataset.all==="1");up()})}
 function vPaper(key,PD){const P=PD||paperOf(key);
   if(!P||!P.qs.length){main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>${P?esc(P.t):"प्रश्नपत्रिका"}</h1><p class="lead">${P?"या संचात अजून प्रश्न नाहीत.":"हा पेपर सापडला नाही."}</p>`;return}
   const {qs}=P,n=qs.length,back=P.back||(P.l?`<a class="back" href="#l-${P.l}">‹ धडा</a>`:`<a class="back" href="#mock">‹ मॉक</a>`);
@@ -3610,7 +3636,7 @@ function vPaper(key,PD){const P=PD||paperOf(key);
    <div class="btns" style="margin:8px 0 0"><button class="btn pri" type="button" data-print>🖨 प्रिंट / PDF</button>${P.k?`<button class="btn" type="button" id="prun">हा पेपर ॲपमध्ये वेळ लावून सोडवा</button>`:""}${P.rnd?`<button class="btn" type="button" id="pnew">नवा संच</button>`:""}</div>
    <p class="small">फोनवर: प्रिंट मेनूमध्ये प्रिंटरऐवजी "Save as PDF" निवडा. मग ही PDF कुठेही, इंटरनेटशिवाय वाचता किंवा छापता येईल.</p></div>
   <div class="pp noexp" id="pp">
-   <ol class="pq">${qs.map((q,k)=>`<li><p>${esc(q.q)}</p>${qim(q)}<ul class="po">${q.o.map((o,j)=>`<li>(${LT[j]}) ${esc(o)}</li>`).join("")}</ul><div class="pa">उत्तर: (${LT[q.a]}) ${esc(q.o[q.a])}${q.u||(/^20/.test(q.y||"")&&q.v!=="k")?" *":""}</div><div class="pe">${esc(q.e||"")}${qwarn(q)}</div></li>`).join("")}</ol>
+   <ol class="pq">${qs.map(pqLi).join("")}</ol>
    <section class="pomr pbreak"><h2>OMR उत्तरपत्रिका</h2><p class="small">नाव: ____________________ · दिनांक: __________ · सुरुवात: ______ · शेवट: ______</p><div class="omrs">${qs.map((_,k)=>`<span><b>${k+1}.</b>${LT.map(x=>`<i>${x}</i>`).join("")}</span>`).join("")}</div>
     <p class="small">गुण: बरोबर ____ − (चूक ____ × 0.25) = ______ / ${n}</p></section>
    <section class="pans pbreak"><h2>उत्तरतालिका</h2><div class="pk">${qs.map((q,k)=>`<span>${k+1} → <b>${LT[q.a]}</b>${q.u||(/^20/.test(q.y||"")&&q.v!=="k")?"*":""}</span>`).join("")}</div>
@@ -3679,7 +3705,7 @@ function mockInsights(m){const {qs,ans,n}=m;let out="";
 
 /* ---------- गुण-योजना: स्वतःच्या नोंदींवरून अंदाजे गुण व पुढचे गुण कुठून मिळतील ----------
    नवी storage key नाही: stats, lstats, mockrev, wrong, read वाचतो. विषयाचा दर = शेवटच्या मॉक/चाचण्यांतील निव्वळ गुण (10+ प्रश्न), नसल्यास सर्व सरावातील अचूकता. */
-const PLX=["re9","ma12","re10","ca20","re11","ma13","ca18","ec8","ca19","ca11","ca12","ca13","ca14","ca15","ca16","ca17","ca10"].filter(id=>LX[id]);
+const PLX=["re9","ma12","re10","ca23","ca20","re11","ma13","ca18","ca21","ec8","ca19","ca22","ca11","ca12","ca13","ca14","ca15","ca16","ca17","ca10"].filter(id=>LX[id]);
 const plxLeft=()=>PLX.filter(id=>!isRead(id)&&!DAYS.some(D=>D.gs&&D.gs.includes(id)));
 function subRates(){const st=store.get("stats",{}),o={};
   store.get("mockrev",[]).forEach(m=>m.qs.forEach((q,k)=>{const v=o[q.s]=o[q.s]||[0,0];v[1]++;if(m.ans[k]>=0)v[0]+=m.ans[k]===q.a?1:-.25}));
@@ -3800,9 +3826,9 @@ function readBackup(f){const r=new FileReader();r.onload=()=>{let o;try{o=JSON.p
   r.onerror=()=>{$("#bkm").innerHTML=`<div class="exp r">फाइल वाचता आली नाही.</div>`};r.readAsText(f)}
 
 function route(){clearInterval(timer);document.body.classList.remove("pm");const h=location.hash.slice(1)||"today";
-  const tab=h.startsWith("l-")||h.startsWith("rv-")||h==="sh"||h.startsWith("sh-")||h==="strategy"||h==="ref"||h.startsWith("rf-")||h.startsWith("pq-l-")?"learn":/^pq-(sub-|py-|mix$|wrong$|due$)/.test(h)?"practice":h.startsWith("mr-")||h.startsWith("pq-")||h==="guess"?"mock":h==="plan"||h.startsWith("plan-")?"today":h;
+  const tab=h.startsWith("l-")||h.startsWith("rv-")||h.startsWith("bk-")||h==="sh"||h.startsWith("sh-")||h==="strategy"||h==="ref"||h.startsWith("rf-")||h.startsWith("pq-l-")?"learn":/^pq-(sub-|py-|mix$|wrong$|due$)/.test(h)?"practice":h.startsWith("mr-")||h.startsWith("pq-")||h==="guess"?"mock":h==="plan"||h.startsWith("plan-")?"today":h;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+tab));
-  if(h.startsWith("l-"))vLesson(h.slice(2));else if(h.startsWith("rv-"))vRevise(h.slice(3));else if(h.startsWith("mr-"))vMockReview(h.slice(3));else if(h.startsWith("rf-"))vRefSec(h.slice(3));else if(h==="sh"||h.startsWith("sh-"))vSheet(h.slice(3));else if(h.startsWith("pq-"))vPaper(h.slice(3));else if(h==="plan"||h.startsWith("plan-"))vPlan(h.slice(5));
+  if(h.startsWith("l-"))vLesson(h.slice(2));else if(h.startsWith("rv-"))vRevise(h.slice(3));else if(h.startsWith("bk-"))vBook(h.slice(3));else if(h.startsWith("mr-"))vMockReview(h.slice(3));else if(h.startsWith("rf-"))vRefSec(h.slice(3));else if(h==="sh"||h.startsWith("sh-"))vSheet(h.slice(3));else if(h.startsWith("pq-"))vPaper(h.slice(3));else if(h==="plan"||h.startsWith("plan-"))vPlan(h.slice(5));
   else({today:()=>vToday(),learn:vLearn,strategy:vStrategy,guess:vGuess,ref:vRef,practice:vPractice,mock:vMock,progress:vProgress,score:vScore}[h]||(()=>vToday()))();
   if(!h.startsWith("sec-"))window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);$("#dl").textContent=daysLeft();route();
