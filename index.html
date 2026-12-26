@@ -70,6 +70,8 @@ a{color:var(--blue)}
 #clock{color:var(--blue);font-size:17px}#clock.warn{color:var(--bad)}
 .bar{height:5px;background:var(--line);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--pink);border-radius:3px}
 .sheet{border-left:4px solid var(--c);padding:2px 0 2px 12px}.sheet h3{margin:12px 0 4px;font-size:17px;color:var(--c)}.sheet ul{margin:0;padding-left:18px}.sheet li{margin:3px 0;font-size:15px;line-height:1.45}
+.jd{width:100%;table-layout:fixed;border-collapse:collapse;margin:4px 0 14px;break-inside:avoid;font-size:17px;line-height:1.4}.jd td,.jd th{width:50%;border:1px solid var(--line,#ddd);padding:8px 9px;vertical-align:top;text-align:left;overflow-wrap:anywhere;white-space:normal}.jd b{white-space:nowrap}
+.pq .jd,.rev .jd{font-size:inherit;margin:4px 0 8px}.pq .jd td,.pq .jd th{padding:3px 6px}
 .qs{font-size:20px;font-weight:600;line-height:1.45;margin:16px 0;white-space:pre-line}
 .qim{display:block;max-width:100%;height:auto;margin:6px 0 14px;background:#fff;border:1px solid var(--line,#ddd);border-radius:8px;padding:6px;box-sizing:border-box}
 .pq .qim,.rev .qim{max-width:min(100%,15cm);margin:4px 0 8px;break-inside:avoid}
@@ -220,7 +222,7 @@ if(!ME)document.documentElement.classList.add("locked");
  <label class="small" style="display:flex;gap:8px;align-items:center"><input id="lgs" type="checkbox" style="width:auto;margin:0">पासवर्ड दाखवा</label>
  <div id="lgm" role="alert"></div>
  <button class="btn pri" type="submit">लॉगिन</button>
- <p class="small">आवृत्ती 51</p>
+ <p class="small">आवृत्ती 52</p>
 </form></div>
 <header><b>गट-क सराव</b><span class="hr"><span>परीक्षेला <b id="dl" style="font-size:16px"></b> दिवस</span><button id="lgout" type="button">लॉगआउट</button></span></header>
 <a id="gpbar" class="noprint" href="#guess"><span>🔮 <b>Guess Papers</b> · अंदाज प्रश्नपत्रिका</span><i id="gpn"></i></a>
@@ -2899,6 +2901,21 @@ const OLDQ=[];L.forEach(l=>{const a=((QOK&&QB[l.id])||[]).filter(q=>!(q[4]&&q[4]
 /* ID किंवा मजकुरावरून सध्याचा प्रश्न (जुन्या जतन प्रगतीसाठी) */
 const QIX={};[...L.flatMap(l=>l.q.map(q=>[l,q])),...OLDQ].forEach(([l,q])=>{const m=q[4]||{};if(m.i)QIX[m.i]=[l,q];QIX["t:"+q[0]]=[l,q]});
 /* आकृती असलेले मूळ प्रश्न: मेटा im = img/pyq/ मधील फाइल (जतन केलेल्या जुन्या नोंदींसाठी ID वरून शोधतो) */
+/* 'जोड्या लावा' प्रश्न: दोन्ही याद्या समोरासमोर (फक्त दाखवण्यासाठी; साठवलेला मजकूर बदलत नाही). ओळखता न आल्यास मजकूर तसाच. */
+const JDL=[["अ","ब","क","ड","इ"],["a","b","c","d","e"],["A","B","C","D","E"],["P","Q","R","S","T"],["I","II","III","IV","V"]],JDR=[["i","ii","iii","iv","v","vi","vii","viii"],["1","2","3","4","5","6"],["I","II","III","IV","V","VI"],["१","२","३","४","५","६"],["p","q","r","s","t"],["अ","ब","क","ड","इ"]];
+function jdFind(t,set,from){const out=[];let at=from;for(const k of set){const m=new RegExp("(^|\\s)(\\("+k+"\\)|"+k+"[.)])(?=\\s)","g");m.lastIndex=Math.max(0,at);const x=m.exec(t);if(!x)break;const s=x.index+x[1].length;out.push({k,s,e:s+x[2].length});at=s+x[2].length}return out}
+function jdParse(t){if(!/जोड|जुळ/.test(t))return null;
+  let best=null;for(const a of JDL){const l=jdFind(t,a,0);if(l.length<3||best&&best[0].s<=l[0].s)continue;for(const b of JDR){const r=jdFind(t,b,l[0].e);if(r.length>=3&&r.length>=l.length){best=l;best.r=r;break}}}
+  if(!best)return null;const L=best,R=best.r,all=[...L.map(x=>({...x,z:0})),...R.map(x=>({...x,z:1}))].sort((x,y)=>x.s-y.s);
+  let mid="",tail="";const c=[[],[]];
+  for(let i=0;i<all.length;i++){const x=all[i];let v=t.slice(x.e,i+1<all.length?all[i+1].s:t.length).trim();const n=v.indexOf("\n");
+    if(n>=0){const rest=v.slice(n).trim();v=v.slice(0,n).trim();if(i===all.length-1)tail=rest;else if(!x.z&&all[i+1].z&&!mid)mid=rest;else return null}
+    if(!x.z)v=v.replace(/\s*[-–—]+$/,"");if(!v)return null;c[x.z].push([x.k,v])}
+  let head=t.slice(0,L[0].s).trim(),hl="";if(mid){const n=head.lastIndexOf("\n");if(n>0){hl=head.slice(n).trim();head=head.slice(0,n).trim()}}
+  return {head,hl,mid,l:c[0],r:c[1],tail}}
+const qtx=(t,cls)=>{const p=`<p${cls?` class="${cls}"`:""}>`,j=jdParse(String(t));if(!j)return p+esc(t)+"</p>";
+  const cell=x=>x?`<td><b>${esc(x[0])}.</b> ${esc(x[1])}</td>`:"<td></td>",n=Math.max(j.l.length,j.r.length);
+  return `${p}${esc(j.head)}</p><table class="jd">${j.hl||j.mid?`<tr><th>${esc(j.hl)}</th><th>${esc(j.mid)}</th></tr>`:""}${Array.from({length:n},(_,k)=>`<tr>${cell(j.l[k])}${cell(j.r[k])}</tr>`).join("")}</table>${j.tail?`<p class="small">${esc(j.tail)}</p>`:""}`};
 const qim=q=>{const h=q&&(q.im||(q.id&&QIX[q.id]&&(QIX[q.id][1][4]||{}).im));return h?`<img class="qim" src="img/${h.includes("/")?h:"pyq/"+h}" alt="प्रश्नाची आकृती" loading="lazy">`:""};
 const SN={};SUB.forEach(s=>SN[s.id]=s);
 const LX={};L.forEach(l=>LX[l.id]=l);
@@ -3428,7 +3445,7 @@ function quiz(qs,title,noSr,onDone){
     if(i>=qs.length){if(!fin){fin=true;if(qs.length>=20)dSet("t",1);syncRv();if(onDone)onDone()}const left=srDue().length;const wr=qs.length-score-skip,net=score-wr*.25;main.innerHTML=`<h1>${title}: निकाल</h1><div class="big">${score}/${qs.length}</div><p class="small">बरोबर ${score} · चूक ${wr} · माहीत नाही ${skip} · MPSC पद्धतीने गुण (चुकीला −0.25): <b>${fmt(net)}</b></p><p class="lead">${Math.round(score/qs.length*100)}% बरोबर. ${score/qs.length>=.7?"छान! हाच वेग ठेवा.":"चुकलेल्या प्रश्नांचे धडे पुन्हा वाचा."}</p>${title==="आजची उजळणी"?`<p class="small">बरोबर आलेले प्रश्न पुढच्या टप्प्यात गेले; चुकलेले उद्या पुन्हा येतील.${left?` आज अजून ${left} देय आहेत.`:""}</p>`:""}<div class="btns">${title==="आजची उजळणी"&&left?`<button class="btn pri" id="more">पुढचे ${Math.min(30,left)} प्रश्न</button>`:""}<a class="btn pri" href="#practice">सराव मेनू</a><a class="btn" href="#today">आज</a><button class="btn" type="button" id="qpr">🖨 हे ${qs.length} प्रश्न उत्तरांसह प्रिंट / PDF</button>${allPr(qs)}</div>`;$("#qpr").onclick=()=>qPrint(1);const m=$("#more");if(m)m.onclick=startReview;window.scrollTo(0,0);return}
     const q=qs[i];
     main.innerHTML=`<div class="qhead"><span>${title}</span><span>${i+1}/${qs.length} · बरोबर ${score}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
-    <p class="small">${qtag(q)}${SN[q.s].name}</p><p class="qs">${esc(q.q)}</p>${qim(q)}
+    <p class="small">${qtag(q)}${SN[q.s].name}</p>${qtx(q.q,"qs")}${qim(q)}
     <div class="opts">${q.o.map((o,k)=>`<button class="op" data-k="${k}"><span class="bub">${LT[k]}</span>${esc(o)}</button>`).join("")}</div><button class="btn" id="dk" style="margin-top:12px">माहीत नाही, सोडतो</button><div id="fb"></div>${i===0?`<div class="pbar"><button class="btn" type="button" id="qpr">🖨 हा संच (${qs.length} प्रश्न) प्रिंट / PDF</button><small>कागदावर सोडवण्यासाठी; छापण्याचे पान उघडल्यावर हा सराव थांबेल.</small></div>`:""}`;
     if(i===0)$("#qpr").onclick=()=>qPrint(0);
     const answer=k=>{const sk=k<0,ok=k===q.a;if(ok)score++;if(sk)skip++;rec(q,ok,noSr);$("#dk").remove();
@@ -3555,7 +3572,7 @@ function runMock(n,min,pre,meta){const qs=pre||buildMock(n);n=qs.length;const an
   const pend=()=>flag.map((f,k)=>f&&ans[k]<0?k:-1).filter(k=>k>=0);
   const draw=()=>{const q=qs[cur],lk=ans[cur]>=0,pd=pend(),nf=pd.find(k=>k>cur)??pd[0];
     main.innerHTML=`<div class="qhead sticky"><span id="clock"></span><span>प्रश्न ${cur+1}/${n} · OMR ${ans.filter(a=>a>=0).length} · ⚑ ${pd.length}</span></div>
-    <p class="small">${qtag(q)}${SN[q.s].name}${lk?" · 🔒 OMR मध्ये भरले, आता बदलता येणार नाही":flag[cur]?" · ⚑ सोडलेला":""}</p><p class="qs">${esc(q.q)}</p>${qim(q)}
+    <p class="small">${qtag(q)}${SN[q.s].name}${lk?" · 🔒 OMR मध्ये भरले, आता बदलता येणार नाही":flag[cur]?" · ⚑ सोडलेला":""}</p>${qtx(q.q,"qs")}${qim(q)}
     <div class="opts">${q.o.map((o,k)=>`<button class="op ${(lk?ans[cur]:sel[cur])===k?"sel":""}" data-k="${k}" ${lk?"disabled":""}><span class="bub">${LT[k]}</span>${esc(o)}</button>`).join("")}</div>
     ${lk?(gs[cur]?`<p class="small">🤔 अंदाज म्हणून नोंदवले</p>`:""):`<label class="gs"><input type="checkbox" id="gs" ${gs[cur]?"checked":""}>हे उत्तर अंदाजाने देतोय</label>`}
     <div class="btns"><button class="btn" id="pv" ${cur?"":"disabled"}>‹ मागे</button>${lk?`<button class="btn pri" id="nx">${cur<n-1?"पुढे ›":"सबमिट"}</button>`:`<button class="btn" id="fl">⚑ सोडा, नंतर</button><button class="btn pri" id="ok" ${sel[cur]<0?"disabled":""}>OMR मध्ये भरा ✓</button>`}</div>
@@ -3620,7 +3637,7 @@ function paperOf(key){let m;
     return{t:l.t+": धड्याचे प्रश्न",qs,min:Math.max(5,Math.round(qs.length*.6)),l:l.id}}
   return null}
 const qStar=q=>q.u||(/^20/.test(q.y||"")&&q.v!=="k");
-const pqLi=q=>`<li><p>${esc(q.q)}</p>${qim(q)}<ul class="po">${q.o.map((o,j)=>`<li>(${LT[j]}) ${esc(o)}</li>`).join("")}</ul><div class="pa">उत्तर: (${LT[q.a]}) ${esc(q.o[q.a])}${qStar(q)?" *":""}</div><div class="pe">${esc(q.e||"")}${qwarn(q)}</div></li>`;
+const pqLi=q=>`<li>${qtx(q.q)}${qim(q)}<ul class="po">${q.o.map((o,j)=>`<li>(${LT[j]}) ${esc(o)}</li>`).join("")}</ul><div class="pa">उत्तर: (${LT[q.a]}) ${esc(q.o[q.a])}${qStar(q)?" *":""}</div><div class="pe">${esc(q.e||"")}${qwarn(q)}</div></li>`;
 /* नोट्ससोबत छापायचे प्रश्न: धडा (#l-…) छापताना आपोआप, आणि विषय-पुस्तिकेत (#bk-…). पडद्यावर धड्यात दिसत नाहीत, फक्त प्रिंट/PDF मध्ये. */
 const lesQs=id=>{const P=paperOf("l-"+id);return P?P.qs:[]};
 const lesNotes=l=>`<section class="lesson">${md(l.d)}${typeof NOTES==="object"&&NOTES[l.id]?`<div class="deep"><h2>📖 सखोल अभ्यास: परीक्षेत विचारले जाणारे तपशील</h2>${md(NOTES[l.id])}</div>`:""}</section>`;
@@ -3697,7 +3714,7 @@ function vMockReview(id,f){
   <p class="small">हे प्रश्न 1-3-7 दिवसांच्या उजळणीतही जोडले गेले आहेत.</p>`:""}
   <h2>उत्तरे तपासा</h2>
   <div class="flt">${["r","sk","g","all"].map(x=>`<button data-f="${x}" class="${x===f?"on":""}">${lab[x]} (${cnt[x]})</button>`).join("")}</div>
-  ${list.length?`<ol class="rev">${list.map(([q,k])=>`<li value="${k+1}" class="${st(k)}"><p>${esc(q.q)}</p>${qim(q)}
+  ${list.length?`<ol class="rev">${list.map(([q,k])=>`<li value="${k+1}" class="${st(k)}">${qtx(q.q)}${qim(q)}
    <ul class="ol">${q.o.map((o,j)=>`<li class="${j===q.a?"a":j===ans[k]?"y":""}">${LT[j]}. ${esc(o)}${j===q.a?" ✓":j===ans[k]?" ✗":""}</li>`).join("")}</ul>
    <p class="small">${ans[k]<0?"तुम्ही हा प्रश्न सोडला. ":""}${m.gs&&m.gs[k]?"<span class='tag'>अंदाज</span> ":""}${m.tm?"<span class='tag'>⏱ "+m.tm[k]+" से.</span> ":""}${esc(q.e)}${qwarn(q)}</p>
    <p class="small"><a href="#l-${q.l}">धडा: ${LX[q.l]?LX[q.l].t:"पाहा"} ›</a></p></li>`).join("")}</ol>`:`<p class="small">या गटात एकही प्रश्न नाही.</p>`}
