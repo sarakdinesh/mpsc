@@ -8,6 +8,8 @@
  *    प्रमाण होते, ते प्रत्येक पेपरमध्ये शक्य तितके राखते.
  * 4. एकही जुना प्रश्न नाही: आयोगाच्या परीक्षांतील प्रश्न (y असलेले) घेत नाही, आणि त्यांच्याशी शब्दरचना व उत्तर दोन्ही जुळणारे
  *    (sameAsPY) प्रश्नही वगळते. तसेच रद्द (c), कालबाह्य (o), अनिश्चित (u), निवृत्त (x) वगळते.
+ * 6. गणित व बुद्धिमत्ता: खऱ्या पेपरसारखे मोठे शाब्दिक प्रश्न व आकृत्यांचे प्रश्न (खालील PAT) शेवटच्या टप्प्यात घालते. प्रत्येक
+ *    पेपरमध्ये गणिताची 1 व बुद्धिमत्तेच्या 2 आकृत्या; त्यांच्या बदल्यात वजनापेक्षा जास्त झालेल्या धड्यातील सर्वात लहान प्रश्न काढते.
  * 5. कोणत्याही दोन पेपरमध्ये एकही प्रश्न पुन्हा नाही. निकाल ठरलेला (hash). ॲपमध्ये या पेपरच्या निकालाची कळ 'gn1'..'gn25' आहे
  *    ('gp..' = 26 डिसेंबर 2026 पूर्वीचे 5 पेपर, ते बदलले). पेपर प्रकाशित झाल्यावर पुन्हा तयार करू नका; वापरकर्ते ते सोडवतात. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -26,6 +28,14 @@ const isPY = m => /^20\d\d$/.test(m.y || "") && m.n;
 const GC = new Set(["2018", "2019", "2021", "2022", "2024", "2026", "2023-bc"]);
 const W = k => GC.has(k) ? 3 : /-gb$/.test(k) ? 2 : /^2017/.test(k) ? 1.5 : 1;
 const hsh = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 };
+
+// मूळ पेपरच्या धर्तीचे खास प्रश्न: f = आकृती (img/gn), t = मोठे शाब्दिक. "धडा-पासून-पर्यंत"
+const span = t => t.split(" ").flatMap(r => { const [l, a, b] = r.split("-"); return Array.from({ length: b - a + 1 }, (_, k) => l + "-" + String(+a + k).padStart(3, "0")) });
+const PAT = {
+  mat: { f: span("ma13-23-36 ma11-84-94"), t: span("ma4-95-114 ma7-76-93 ma3-122-133 ma5-56-63 ma6-56-65 ma8-72-79 ma9-50-59 ma10-70-77 ma2-53-58") },
+  rea: { f: span("re11-26-75"), t: span("re8-234-238 re10-21-34 re5-51-58 re9-74-82 re3-97-102 re4-34-39 re7-48-53 re1-95-104 re11-23-25") }
+};
+const PATS = new Set(Object.values(PAT).flatMap(x => [...x.f, ...x.t]));
 
 // धड्यानुसार वारंवारता
 const F = {}, PAP = {}, NQ = {}, papers = new Set();
@@ -62,7 +72,7 @@ const sameAsPY = q => SKIP.has(q.m.i) || (PYL[q.s] || []).some(b => { if (b.t ==
 const seen = new Set(), AC = P.map(() => [0, 0, 0, 0]), dropped = {};
 for (const [s, c] of ORDER) {
   const ls = lessonsOf(s), pool = {};
-  ls.forEach(l => { const st = new Set(); pool[l] = all.filter(q => { if (q.l !== l || !q.m.i || q.m.y || q.m.c || q.m.o || q.m.u || st.has(q.t)) return false; if (sameAsPY(q)) { dropped[s] = (dropped[s] || 0) + 1; return false } st.add(q.t); return true }) });
+  ls.forEach(l => { const st = new Set(); pool[l] = all.filter(q => { if (q.l !== l || !q.m.i || PATS.has(q.m.i) || q.m.y || q.m.c || q.m.o || q.m.u || st.has(q.t)) return false; if (sameAsPY(q)) { dropped[s] = (dropped[s] || 0) + 1; return false } st.add(q.t); return true }) });
   // धड्याचे वजन: मागील पेपरमधील वारंवारता^0.7; चालू घडामोडींत (नवे धडे असल्याने) उपलब्ध प्रश्नांच्या प्रमाणात
   const wt = {}; ls.forEach(l => { wt[l] = s === "ca" ? pool[l].length : Math.pow(F[l] || 0, 0.7) });
   const avg = ls.reduce((t, l) => t + wt[l], 0) / ls.length; if (s !== "ca") ls.forEach(l => { if (wt[l] < avg * 0.3) wt[l] = avg * 0.3 });
@@ -85,6 +95,17 @@ for (const [s, c] of ORDER) {
   }
   P.forEach((_, p) => { got[p].sort((a, b) => ls.indexOf(byId[a].l) - ls.indexOf(byId[b].l) || hsh(a) - hsh(b)); P[p].push(...got[p]) });
 }
+// 6. PAT प्रश्न क्रमाने वाटणे (एकाच प्रकारचे लागोपाठचे प्रश्न वेगवेगळ्या पेपरमध्ये जातात)
+{ const len = i => { const z = QB[byId[i].l].find(x => x[4] && x[4].i === i); return z[0].length + z[1].join("").length };
+  let at = 0; for (const [s, c] of ORDER) { if (PAT[s]) {
+    const ls = lessonsOf(s), add = [...PAT[s].f, ...PAT[s].t], tot = {}; ls.forEach(l => tot[l] = 0);
+    P.forEach(p => p.slice(at, at + c).forEach(i => tot[byId[i].l]++)); add.forEach(i => tot[byId[i].l]++);
+    const w = {}; ls.forEach(l => w[l] = Math.pow(F[l] || 0, 0.7)); const av = ls.reduce((t, l) => t + w[l], 0) / ls.length; ls.forEach(l => w[l] = Math.max(w[l], av * 0.3));
+    P.forEach((p, k) => {
+      const nw = add.filter((_, j) => j % NP === k), sec = p.slice(at, at + c);
+      nw.forEach(() => { const x = sec.slice().sort((a, b) => tot[byId[b].l] / w[byId[b].l] - tot[byId[a].l] / w[byId[a].l] || len(a) - len(b) || hsh(a) - hsh(b))[0]; sec.splice(sec.indexOf(x), 1); tot[byId[x].l]-- });
+      sec.push(...nw); sec.sort((a, b) => ls.indexOf(byId[a].l) - ls.indexOf(byId[b].l) || hsh(a) - hsh(b)); p.splice(at, c, ...sec);
+    }) } at += c } }
 if (process.exitCode) { console.error("प्रश्न कमी; guess.js बदलले नाही"); process.exit(1) }
 const trend = {}; for (const [s] of ORDER) trend[s] = lessonsOf(s).filter(l => NQ[l]).map(l => [l, NQ[l], PAP[l].size]).sort((a, b) => b[1] - a[1]);
 const today = new Date().toISOString().slice(0, 10);
@@ -104,4 +125,4 @@ ${P.map(p => JSON.stringify(p)).join(",\n")}
 `;
 fs.writeFileSync(path.join(ROOT, "guess.js"), out);
 console.log("papers analysed", papers.size, "| जुन्यासारखे वगळले", JSON.stringify(dropped));
-P.forEach((p, i) => { const f = { dir: 0, vid: 0, neg: 0, jod: 0 }; p.forEach(x => f[byId[x].f]++); let nr = 0; p.forEach((x, k) => { if (near(byId[x], p.slice(0, k))) nr++ }); if (p.length !== 100 || p.some(x => byId[x].m.y)) throw new Error("पेपर " + (i + 1)); console.log("GP" + (i + 1), JSON.stringify(f), AC[i].join("/"), "सारखे", nr) });
+P.forEach((p, i) => { const f = { dir: 0, vid: 0, neg: 0, jod: 0 }; p.forEach(x => f[byId[x].f]++); let nr = 0; p.forEach((x, k) => { if (near(byId[x], p.slice(0, k))) nr++ }); if (p.length !== 100 || p.some(x => byId[x].m.y)) throw new Error("पेपर " + (i + 1)); console.log("GP" + (i + 1), JSON.stringify(f), [0, 1, 2, 3].map(a => p.filter(x => byId[x].a === a).length).join("/"), "आकृत्या", p.filter(x => byId[x].m.im).length, "सारखे", nr) });

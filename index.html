@@ -248,9 +248,9 @@ if(!ME)document.documentElement.classList.add("locked");
     document.documentElement.classList.add("locked");document.getElementById("lgu").focus()};
   if(!authOk())setTimeout(()=>document.getElementById("lgu").focus(),0)})();
 </script>
-<script src="questions.js?v=26"></script>
+<script src="questions.js?v=27"></script>
 <script src="current-affairs.js?v=13"></script>
-<script src="guess.js?v=3"></script>
+<script src="guess.js?v=4"></script>
 <script src="academy.js?v=1"></script>
 <script src="ref.js?v=1"></script>
 <script src="sheets.js?v=1"></script>
@@ -2894,7 +2894,7 @@ const OLDQ=[];L.forEach(l=>{const a=((QOK&&QB[l.id])||[]).filter(q=>!(q[4]&&q[4]
 /* ID किंवा मजकुरावरून सध्याचा प्रश्न (जुन्या जतन प्रगतीसाठी) */
 const QIX={};[...L.flatMap(l=>l.q.map(q=>[l,q])),...OLDQ].forEach(([l,q])=>{const m=q[4]||{};if(m.i)QIX[m.i]=[l,q];QIX["t:"+q[0]]=[l,q]});
 /* आकृती असलेले मूळ प्रश्न: मेटा im = img/pyq/ मधील फाइल (जतन केलेल्या जुन्या नोंदींसाठी ID वरून शोधतो) */
-const qim=q=>{const h=q&&(q.im||(q.id&&QIX[q.id]&&(QIX[q.id][1][4]||{}).im));return h?`<img class="qim" src="img/pyq/${h}" alt="प्रश्नाची आकृती" loading="lazy">`:""};
+const qim=q=>{const h=q&&(q.im||(q.id&&QIX[q.id]&&(QIX[q.id][1][4]||{}).im));return h?`<img class="qim" src="img/${h.includes("/")?h:"pyq/"+h}" alt="प्रश्नाची आकृती" loading="lazy">`:""};
 const SN={};SUB.forEach(s=>SN[s.id]=s);
 const LX={};L.forEach(l=>LX[l.id]=l);
 const bySub=id=>L.filter(l=>l.s===id);
@@ -3504,6 +3504,7 @@ function vGuess(){
   <li><b>घटकांचे वाटप:</b> ज्या घटकावर मागील पेपरमध्ये जास्त प्रश्न आले (उदा. राष्ट्रीय सभा, वने-वन्यजीव, सार्वजनिक वित्त, पेशी व वर्गीकरण) त्यावर जास्त प्रश्न. गट-क पेपरला 3 पट, गट-ब ला 2 पट वजन.</li>
   <li><b>जुने प्रश्न वगळले:</b> आयोगाच्या पेपरमधील मूळ प्रश्न, त्यांच्याशी शब्द व उत्तर दोन्ही जुळणारे प्रश्न, तसेच रद्द, कालबाह्य व "पुन्हा तपासा" खुणेचे प्रश्न घेतले नाहीत. विषय तेच असल्याने एखाद्या प्रश्नात तीच माहिती वेगळ्या प्रकारे विचारलेली असू शकते.</li>
   <li><b>प्रश्नप्रकार:</b> थेट, विधाने, जोड्या व "चुकीचे कोणते" यांचे प्रमाण प्रत्येक विषयात 2017 पासूनच्या पेपरच्या जवळ. प्रत्येक पेपरमध्ये साधारण 25 विधानांचे व 5 जोड्यांचे प्रश्न.</li>
+  <li><b>आकृत्या व मोठे शाब्दिक प्रश्न:</b> प्रत्येक पेपरमध्ये 3 आकृत्यांचे प्रश्न (गणित 1: आलेख, आकार, छायांकित भाग; बुद्धिमत्ता 2: फासा, घन, त्रिकोण मोजणी, वेन आकृती, आकृती मालिका इ.). अलीकडच्या गट-क पेपरमध्ये असे 0 ते 4 प्रश्न होते.</li>
   <li><b>चालू घडामोडी फक्त 2026 च्या.</b> 25 पेपरमध्ये एकही प्रश्न पुन्हा नाही; प्रत्येक पेपरमध्ये उत्तरे 1–4 मध्ये समान वाटलेली.</li></ul>
   <div class="scroll"><table class="t"><thead><tr><th>प्रश्न क्र.</th><th>विभाग</th><th>प्रश्न</th></tr></thead><tbody>${GPRNG.map(([s,r])=>`<tr><td>${r}</td><td>${SN[s].name}${s==="geo"?" (+ महाराष्ट्र विशेष)":""}</td><td class="n">${(GP.order.find(x=>x[0]===s)||[0,0])[1]}</td></tr>`).join("")}</tbody></table></div>
   </details>
