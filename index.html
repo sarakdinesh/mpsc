@@ -70,6 +70,8 @@ a{color:var(--blue)}
 #clock{color:var(--blue);font-size:17px}#clock.warn{color:var(--bad)}
 .bar{height:5px;background:var(--line);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--pink);border-radius:3px}
 .sheet{border-left:4px solid var(--c);padding:2px 0 2px 12px}.sheet h3{margin:12px 0 4px;font-size:17px;color:var(--c)}.sheet ul{margin:0;padding-left:18px}.sheet li{margin:3px 0;font-size:15px;line-height:1.45}
+.ll{list-style:none;padding:0;counter-reset:l}.ll>li{counter-increment:l;overflow-wrap:anywhere;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.ll .lq{font-weight:600;margin:4px 0 10px;white-space:pre-line}.ll .lq:before{content:counter(l) ". "}.ll .small{margin:0}.ll .jd{font-size:16px}
+.lo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.lo button{min-width:0;overflow-wrap:anywhere;font:inherit;text-align:left;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer}.ll .le{display:none;margin:10px 0 0}.ll .on .le{display:block}.ll .on [data-r]{border-color:var(--ok);font-weight:700}.lo .bad{border-color:var(--bad)}
 .jd{width:100%;table-layout:fixed;border-collapse:collapse;margin:4px 0 14px;break-inside:avoid;font-size:17px;line-height:1.4}.jd td,.jd th{width:50%;border:1px solid var(--line,#ddd);padding:8px 9px;vertical-align:top;text-align:left;overflow-wrap:anywhere;white-space:normal}.jd b{white-space:nowrap}
 .pq .jd,.rev .jd{font-size:inherit;margin:4px 0 8px}.pq .jd td,.pq .jd th{padding:3px 6px}
 .qs{font-size:20px;font-weight:600;line-height:1.45;margin:16px 0;white-space:pre-line}
@@ -222,7 +224,7 @@ if(!ME)document.documentElement.classList.add("locked");
  <label class="small" style="display:flex;gap:8px;align-items:center"><input id="lgs" type="checkbox" style="width:auto;margin:0">पासवर्ड दाखवा</label>
  <div id="lgm" role="alert"></div>
  <button class="btn pri" type="submit">लॉगिन</button>
- <p class="small">आवृत्ती 52</p>
+ <p class="small">आवृत्ती 53</p>
 </form></div>
 <header><b>गट-क सराव</b><span class="hr"><span>परीक्षेला <b id="dl" style="font-size:16px"></b> दिवस</span><button id="lgout" type="button">लॉगआउट</button></span></header>
 <a id="gpbar" class="noprint" href="#guess"><span>🔮 <b>Guess Papers</b> · अंदाज प्रश्नपत्रिका</span><i id="gpn"></i></a>
@@ -261,7 +263,7 @@ if(!ME)document.documentElement.classList.add("locked");
 <script src="academy.js?v=1"></script>
 <script src="ref.js?v=1"></script>
 <script src="sheets.js?v=1"></script>
-<script src="notes.js?v=3"></script>
+<script src="notes.js?v=4"></script>
 <script>
 const L=[];
 L.push(
@@ -3359,7 +3361,7 @@ function vLearn(){
   <a class="btn" href="#sh" style="width:100%;margin:0 0 12px">📄 एक-पानी उजळणी पत्रके (शेवटचे 5 दिवस) ›</a>
   ${PB("अभ्यासक्रम यादी प्रिंट / PDF",`<a class="btn" href="#plan">📅 अभ्यास आराखडा प्रिंट ›</a>`)}
   <details class="box"><summary>हे आकडे कुठून आले?</summary><p class="small">MPSC विषयनिहाय प्रश्नसंख्या अधिकृतपणे जाहीर करत नाही; 20 मे 2026 च्या सुधारित परीक्षायोजनेत फक्त एकूण 100 प्रश्न दिले आहेत. वरचे आकडे ${WTSRC}. गणित व बुद्धिमत्ता मिळून 20 प्रश्न होते; app मध्ये ते 10 + 10 असे घेतले आहेत. Open प्रवर्गाचा cut-off साधारण 60–72 अपेक्षित असतो (एका वर्षी 48.25 नोंदवला गेला). म्हणून लक्ष्य: मॉकमध्ये सातत्याने 70+.</p></details>
-  ${SUB.map(s=>`<div class="sc" style="--c:${s.c}"><h3>${s.name}</h3><ul>${bySub(s.id).map(l=>`<li><a href="#l-${l.id}"><span>${isRead(l.id)?"✓ ":""}${l.t}</span><span class="st">${stars(l.imp)}</span></a></li>`).join("")}</ul><a class="rvlink" href="#rv-${s.id}">⚡ सर्व छोट्या नोट्स (उजळणी)</a><a class="rvlink" href="#bk-${s.id}">🖨 पूर्ण पुस्तिका PDF (नोट्स + प्रश्न)</a></div>`).join("")}
+  ${SUB.map(s=>`<div class="sc" style="--c:${s.c}"><h3>${s.name}</h3><ul>${bySub(s.id).map(l=>`<li><a href="#l-${l.id}"><span>${isRead(l.id)?"✓ ":""}${l.t}</span><span class="st"><small>${l.q.length} प्रश्न</small> ${stars(l.imp)}</span></a></li>`).join("")}</ul><a class="rvlink" href="#rv-${s.id}">⚡ सर्व छोट्या नोट्स (उजळणी)</a><a class="rvlink" href="#bk-${s.id}">🖨 पूर्ण पुस्तिका PDF (नोट्स + प्रश्न)</a></div>`).join("")}
   <div class="sc" style="--c:#555"><h3>मूळ जुन्या प्रश्नपत्रिका</h3><p>2018, 2019, 2022, 2023, 2025, जानेवारी 2026 च्या गट-क पूर्व परीक्षेच्या प्रश्नपत्रिका व उत्तरतालिका <a href="https://mpsc.gov.in" target="_blank" rel="noopener">mpsc.gov.in</a> वर आहेत. <a href="https://www.mpscs.in/exams" target="_blank" rel="noopener">mpscs.in</a> वर त्या फोनवर ऑनलाइन सोडवता येतात. उजळणी आठवड्यापासून (दिवस 36) रोज एक पेपर सोडवा.</p></div>`;
 }
 function vLesson(id){
@@ -3371,18 +3373,30 @@ function vLesson(id){
   <h1>${l.t}</h1>
   <div class="pyq"><b>जुन्या पेपर्समध्ये:</b> ${l.pyq}</div>
   ${PB("नोट्स + प्रश्न प्रिंट / PDF",`<button class="btn" type="button" data-print="n">🖨 फक्त नोट्स</button><a class="btn" href="#pq-l-${id}">📝 फक्त प्रश्न ›</a>`)}
-  <div class="tabs"><a href="#sec-d">सविस्तर</a><a href="#sec-s">छोट्या नोट्स</a><a href="#sec-t">सापळे</a><a href="#sec-q">क्विझ</a></div>
+  <div class="tabs"><a href="#sec-d">सविस्तर</a><a href="#sec-s">छोट्या नोट्स</a><a href="#sec-t">सापळे</a><a href="#sec-l">प्रश्न (${lesQs(id).length})</a><a href="#sec-q">क्विझ</a></div>
   <section id="sec-d" class="lesson">${md(l.d)}${typeof NOTES==="object"&&NOTES[id]?`<div class="deep"><h2>📖 सखोल अभ्यास: परीक्षेत विचारले जाणारे तपशील</h2>${md(NOTES[id])}</div>`:""}</section>
   <section id="sec-s" class="sn"><h2>छोट्या नोट्स (उजळणीसाठी)</h2><ul>${l.sn.map(x=>`<li>${x}</li>`).join("")}</ul></section>
   <section id="sec-t" class="trap"><h2>परीक्षक कसा फसवतो</h2><ul>${l.tr.map(x=>`<li>${x}</li>`).join("")}</ul></section>
   ${l.src?`<section class="src"><h2>स्रोत (माहिती तपासण्यासाठी)</h2><ul>${l.src.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>`:""}
   <section class="only-print lqp pp inl"></section>
+  <section id="sec-l" class="noprint"></section>
   <section id="sec-q"><div class="btns"><button class="btn pri" id="lq">या धड्याचा क्विझ (${GEN[id]?"15":l.q.length})</button><button class="btn" id="rd">${isRead(id)?"✓ वाचला":"धडा वाचला ✓"}</button></div></section>
   <div class="nav2">${i>0?`<a href="#l-${sib[i-1].id}">‹ ${sib[i-1].t}</a>`:"<span></span>"}${i<sib.length-1?`<a href="#l-${sib[i+1].id}">${sib[i+1].t} ›</a>`:""}</div>`;
   main.querySelectorAll(".tabs a").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})});
   $("#lq").onclick=()=>{markRead(id);quiz(bankLessons([id],GEN[id]?15:l.q.length),l.t)};
   $("#rd").onclick=()=>{markRead(id);vLesson(id)};
+  lesList(id);
 }
+/* धड्यातच त्याचे सर्व प्रश्न: पर्याय दाबला की उत्तर व स्पष्टीकरण. फक्त वाचनासाठी; गुण किंवा प्रगती नोंदवत नाही. */
+function lesList(id){const box=$("#sec-l"),all=lesQs(id),py=all.filter(q=>/^20/.test(q.y||""));if(!box||!all.length)return;let cur=py.length?[...py,...all.filter(q=>!py.includes(q))]:all,n=0;const full=cur;
+  box.innerHTML=`<h2>📝 या धड्याचे सर्व प्रश्न (${all.length})</h2><p class="small">पर्याय दाबा: उत्तर व स्पष्टीकरण लगेच दिसेल. हे फक्त अभ्यासासाठी आहे; गुण नोंदवायचे असतील तर खालचा क्विझ द्या.</p>
+  <div class="btns"><button class="btn pri" type="button" data-f="0">सर्व (${all.length})</button>${py.length?`<button class="btn" type="button" data-f="1">जुन्या पेपरमधील (${py.length})</button>`:""}<label class="btn"><input type="checkbox" id="lans" style="width:auto;margin:0 8px 0 0">उत्तरे दाखवा</label></div><ol class="ll"></ol><div class="btns"><button class="btn" type="button" id="lmore"></button></div>`;
+  const ol=box.querySelector(".ll"),mb=box.querySelector("#lmore"),an=box.querySelector("#lans");
+  const more=()=>{const a=cur.slice(n,n+10);ol.insertAdjacentHTML("beforeend",a.map((q,k)=>`<li data-k="${n+k}"${an.checked?' class="on"':""}><p class="small">${qtag(q)}</p>${qtx(q.q,"lq")}${qim(q)}<div class="lo">${q.o.map((o,j)=>`<button type="button" data-j="${j}"${j===q.a?' data-r="1"':""}>(${LT[j]}) ${esc(o)}</button>`).join("")}</div><div class="exp g le"><b>उत्तर: (${LT[q.a]}) ${esc(q.o[q.a])}</b><br>${esc(q.e||"")}${qwarn(q)}</div></li>`).join(""));
+    n+=a.length;mb.hidden=n>=cur.length;mb.textContent=`आणखी प्रश्न दाखवा (${cur.length-n} बाकी)`};
+  ol.onclick=e=>{const b=e.target.closest(".lo button");if(!b)return;const li=b.closest("li");if(li.classList.contains("on"))return;li.classList.add("on");if(!b.dataset.r)b.classList.add("bad")};
+  an.onchange=()=>ol.querySelectorAll("li").forEach(l=>l.classList.toggle("on",an.checked));
+  mb.onclick=more;box.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{cur=b.dataset.f==="1"?py:full;n=0;ol.innerHTML="";box.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("pri",x===b));more()});more()}
 /* ---------- एक-पानी उजळणी पत्रके (sheets.js; चालू घडामोडी CA धड्यांच्या छोट्या नोट्समधून) ---------- */
 function sheetOf(sid){if(sid==="ca"){const ls=bySub("ca");return ls.length?{t:"चालू घडामोडी",g:ls.map(l=>[l.t,l.sn||[]])}:null}
   return typeof SHEETS==="object"?SHEETS[sid]:null}
