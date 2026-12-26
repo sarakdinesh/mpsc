@@ -205,7 +205,7 @@ body.pm .tile[data-set] b::before,body.pm .tile[data-s] b::before,body.pm #full 
 const AUTH_HASH="c47d3b0bede0dc16675e06beb790b41e59869da93e0dad92a50540a6c28fdebb";
 const USERS={
   "c47d3b0bede0dc16675e06beb790b41e59869da93e0dad92a50540a6c28fdebb":{id:"d",pfx:"gc2_",name:"दिनेश",full:0},
-  "e6c6a64062335e52b295931c0bcff5dbcef0b456367a45a28f1a1db5bcd0bf1b":{id:"u2",pfx:"gc2u2_",name:"मित्र",full:1}};
+  "eec2b6002eea0ab23a3bbf9266d290537d4e13d6780310991ef442031e2e81b7":{id:"u2",pfx:"gc2u2_",name:"मित्र",full:1}};
 function curUser(){try{return USERS[localStorage.getItem("gc2auth")]||null}catch(e){return null}}
 function authOk(){return !!curUser()}
 const ME=curUser();
@@ -216,9 +216,11 @@ if(!ME)document.documentElement.classList.add("locked");
 <div id="login"><form id="lgf" autocomplete="on">
  <h1>गट-क सराव</h1><p class="small">सुरू करण्यासाठी लॉगिन करा.</p>
  <label for="lgu">वापरकर्ता नाव</label><input id="lgu" name="username" autocomplete="username" inputmode="numeric" required>
- <label for="lgp">पासवर्ड</label><input id="lgp" name="password" type="password" autocomplete="current-password" required>
+ <label for="lgp">पासवर्ड</label><input id="lgp" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+ <label class="small" style="display:flex;gap:8px;align-items:center"><input id="lgs" type="checkbox" style="width:auto;margin:0">पासवर्ड दाखवा</label>
  <div id="lgm" role="alert"></div>
  <button class="btn pri" type="submit">लॉगिन</button>
+ <p class="small">आवृत्ती 51</p>
 </form></div>
 <header><b>गट-क सराव</b><span class="hr"><span>परीक्षेला <b id="dl" style="font-size:16px"></b> दिवस</span><button id="lgout" type="button">लॉगआउट</button></span></header>
 <a id="gpbar" class="noprint" href="#guess"><span>🔮 <b>Guess Papers</b> · अंदाज प्रश्नपत्रिका</span><i id="gpn"></i></a>
@@ -238,12 +240,15 @@ if(!ME)document.documentElement.classList.add("locked");
   async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("")}
   f.onsubmit=async e=>{e.preventDefault();m.innerHTML="";
     const u=document.getElementById("lgu").value.trim(),p=document.getElementById("lgp").value;let h="";
-    try{h=await sha("gc2-login|"+u+"|"+p)}catch(err){m.innerHTML='<div class="exp r">हा ब्राउझर लॉगिन तपासू शकत नाही. Chrome मध्ये उघडा.</div>';return}
+    /* आधी जसे लिहिले तसे; नाही जुळले तर मराठी अंक, स्पेस व मोठी अक्षरे दुरुस्त करून */
+    const fx=t=>t.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)).replace(/[\s\u200b-\u200d\ufeff]/g,"");
+    try{h=await sha("gc2-login|"+u+"|"+p);if(!USERS[h])h=await sha("gc2-login|"+fx(u).replace(/^\+?91(?=\d{10}$)/,"")+"|"+fx(p));if(!USERS[h])h=await sha("gc2-login|"+fx(u).replace(/^\+?91(?=\d{10}$)/,"")+"|"+fx(p).toLowerCase())}catch(err){m.innerHTML='<div class="exp r">हा ब्राउझर लॉगिन तपासू शकत नाही. Chrome मध्ये उघडा.</div>';return}
     if(!USERS[h]){m.innerHTML='<div class="exp r">वापरकर्ता नाव किंवा पासवर्ड चुकीचा आहे.</div>';document.getElementById("lgp").value="";return}
     try{localStorage.setItem("gc2auth",h)}catch(err){}
     /* पान ज्या खात्यासाठी सुरू झाले त्यापेक्षा वेगळे खाते असेल तर पान पुन्हा लोड करा, म्हणजे फक्त त्याच खात्याची प्रगती दिसेल */
     if(!ME||ME!==USERS[h]){location.reload();return}
     document.getElementById("lgp").value="";document.documentElement.classList.remove("locked");window.scrollTo(0,0)};
+  document.getElementById("lgs").onchange=e=>{document.getElementById("lgp").type=e.target.checked?"text":"password"};
   document.getElementById("lgout").onclick=()=>{try{localStorage.removeItem("gc2auth")}catch(err){}
     document.documentElement.classList.add("locked");document.getElementById("lgu").focus()};
   if(!authOk())setTimeout(()=>document.getElementById("lgu").focus(),0)})();
