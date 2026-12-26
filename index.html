@@ -248,7 +248,7 @@ if(!ME)document.documentElement.classList.add("locked");
     document.documentElement.classList.add("locked");document.getElementById("lgu").focus()};
   if(!authOk())setTimeout(()=>document.getElementById("lgu").focus(),0)})();
 </script>
-<script src="questions.js?v=24"></script>
+<script src="questions.js?v=25"></script>
 <script src="current-affairs.js?v=13"></script>
 <script src="guess.js?v=2"></script>
 <script src="academy.js?v=1"></script>
@@ -3487,13 +3487,14 @@ const NAC=ACOK?AC.P.length:0;
 function acPaper(k){return L.flatMap(l=>l.q.filter(q=>q[4]&&q[4].ac===k).map(q=>toQ(l,q))).sort((a,b)=>(a.n||0)-(b.n||0))}
 const actitle=k=>"शिंगारे अकॅडमी सराव पेपर "+k+": "+AC.P[k-1].t;
 const acTiles=()=>{const ss=store.get("sets",{});return `<div class="grid">${Array.from({length:NAC},(_,i)=>{const k=i+1,r=ss["ac"+k],n=acPaper(k).length;return `<button class="tile" data-set="ac${k}" style="--c:#00695c"><b>📘 ${esc(AC.P[i].t.split(" (")[0])}</b><small>${n} प्रश्न · 60 मिनिटे${r?" · मागील: "+fmt(r.sc)+"/"+r.n:""}</small></button>`}).join("")}</div>`};
-const gpList=()=>{const ss=store.get("sets",{}),K=Array.from({length:NGP},(_,k)=>k+1),nx=K.find(k=>!ss["gp"+k]);return `<ul class="gpl">${K.map(k=>{const r=ss["gp"+k];return `<li><div><b>अंदाज पेपर ${k}</b><small>${r?`✓ मागील: ${fmt(r.sc)}/${r.n}${r.d?" · "+esc(String(r.d)):""}`:"100 प्रश्न · 60 मिनिटे"+(k===nx?" · पुढचा पेपर":"")}</small></div><button class="btn sm ${k===nx?"pri":""}" data-gp="gp${k}" aria-label="अंदाज पेपर ${k} ${r?"पुन्हा द्या":"सोडवा"}">${r?"पुन्हा":"सोडवा"}</button><a class="btn sm" href="#pq-gp${k}" aria-label="अंदाज पेपर ${k} प्रिंट किंवा PDF">🖨 PDF</a></li>`}).join("")}</ul>`};
+const gpList=()=>{const ss=store.get("sets",{}),K=Array.from({length:NGP},(_,k)=>k+1),lv=(GPOK&&GP.lvl)||[],nx=K.find(k=>lv[k-1]>=80&&!ss["gp"+k])||K.find(k=>!ss["gp"+k]);return `<ul class="gpl">${K.map(k=>{const r=ss["gp"+k];return `<li><div><b>अंदाज पेपर ${k}</b><small>${r?`✓ मागील: ${fmt(r.sc)}/${r.n}${r.d?" · "+esc(String(r.d)):""}`:(k===nx?"पुढचा पेपर":"100 प्रश्न · 60 मिनिटे")}${lv[k-1]?`<br>परीक्षा लेव्हल: ${lv[k-1]}/100${lv[k-1]<80?" · सोपा":""}`:""}</small></div><button class="btn sm ${k===nx?"pri":""}" data-gp="gp${k}" aria-label="अंदाज पेपर ${k} ${r?"पुन्हा द्या":"सोडवा"}">${r?"पुन्हा":"सोडवा"}</button><a class="btn sm" href="#pq-gp${k}" aria-label="अंदाज पेपर ${k} प्रिंट किंवा PDF">🖨 PDF</a></li>`}).join("")}</ul>`};
 function vGuess(){
   if(!GPOK){main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>अंदाज प्रश्नपत्रिका</h1><p class="lead">guess.js लोड झाले नाही. इंटरनेट चालू करून पान पुन्हा उघडा.</p>`;return}
   const tr=GP.trend||{},rows=s=>(tr[s]||[]).map(([l,n,pp])=>{const t=LX[l]?LX[l].t:l,mx=(tr[s][0]||[0,1])[1];return `<tr><td><a href="#l-${l}">${esc(t)}</a><div style="height:6px;background:var(--line);border-radius:3px;margin-top:3px"><div style="height:6px;width:${Math.round(100*n/mx)}%;background:${SN[s==="geo"&&LX[l]&&LX[l].s==="gk"?"gk":s].c};border-radius:3px"></div></div></td><td class="n">${n}</td><td class="n">${pp}/${GP.np}</td></tr>`}).join("");
   main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>🔮 Guess Papers: ${NGP} अंदाज प्रश्नपत्रिका</h1>
   <p class="lead">जानेवारी 2027 साठी. प्रत्येकी 100 प्रश्न · 60 मिनिटे · −0.25. ${(()=>{const v=Object.entries(store.get("sets",{})).filter(([k])=>/^gp\d+$/.test(k)).map(x=>x[1]);return v.length?`दिलेले: <b>${v.length}/${NGP}</b> · सरासरी ${fmt(Math.round(v.reduce((a,r)=>a+r.sc,0)/v.length*4)/4)} · सर्वोत्तम ${fmt(Math.max(...v.map(r=>r.sc)))}`:"अजून एकही दिलेला नाही."})()}</p>
   <div class="exp r">⚠ या आयोगाच्या प्रश्नपत्रिका नाहीत आणि परीक्षेत हेच प्रश्न येतील असा दावा नाही. मागील पेपरमध्ये कोणते घटक किती वेळा विचारले गेले यावरून बनवलेले हे सराव पेपर आहेत.</div>
+  <p class="small"><b>परीक्षा लेव्हल 82/100</b> म्हणजे 100 पैकी 82 प्रश्न एकतर आयोगाच्या जुन्या परीक्षांतील मूळ प्रश्न किंवा त्याच धाटणीचे (विधाने, जोड्या, "चुकीचे कोणते") आहेत. "82 प्रश्न परीक्षेत येतील" असा याचा अर्थ नाही. पेपर 6–25 आधी द्या; 1–5 सोपे आहेत.</p>
   ${gpList()}
   <p class="small">सुचवलेला वापर: एका बैठकीत 60 मिनिटांत, OMR सह. सर्व पेपर देणे गरजेचे नाही; प्रत्येक पेपरनंतर चुका व कमजोर घटक पाहा, मगच पुढचा द्या.</p>
   <details class="box"><summary>हे पेपर कसे बनवले?</summary>
@@ -3501,8 +3502,9 @@ function vGuess(){
   <ul class="small">
   <li><b>क्रम व संख्या खऱ्या पेपरप्रमाणे:</b> गट-क 2023, 2024 व 2025 (11 जाने. 2026) च्या पेपरमध्ये विभाग याच क्रमाने होते.</li>
   <li><b>घटकांचे वाटप:</b> ज्या घटकावर मागील पेपरमध्ये जास्त प्रश्न आले (उदा. राष्ट्रीय सभा, वने-वन्यजीव, सार्वजनिक वित्त, पेशी व वर्गीकरण) त्यावर जास्त प्रश्न. गट-क पेपरला 3 पट, गट-ब ला 2 पट वजन.</li>
-  <li><b>प्रश्न तपासलेले:</b> सर्व प्रश्न ॲपच्या प्रश्नसंचातील. साधारण 25% प्रश्न इतर MPSC परीक्षांतील मूळ प्रश्न (PYQ खूण, आयोगाच्या उत्तरतालिकेसह); पेपर 6–25 मध्ये हे प्रमाण साधारण एक-तृतीयांश, त्यांत प्रत्येकी सरासरी 4–5 प्रश्न गट-क पेपरमध्ये आधी आलेले. रद्द, कालबाह्य व "पुन्हा तपासा" खुणेचे प्रश्न वगळले.</li>
-  <li><b>प्रश्नप्रकार (पेपर 6–25):</b> थेट, विधाने, जोड्या व "चुकीचे कोणते" यांचे प्रमाण मागील पेपरच्या जवळ ठेवले. त्यामुळे त्यांत विधानांचे प्रश्न पेपर 1–5 पेक्षा जास्त आहेत (साधारण 20–27).</li>
+  <li><b>प्रश्न तपासलेले:</b> सर्व प्रश्न ॲपच्या प्रश्नसंचातील. साधारण 25% प्रश्न इतर MPSC परीक्षांतील मूळ प्रश्न (PYQ खूण, आयोगाच्या उत्तरतालिकेसह); पेपर 6–25 मध्ये असे 58–70 प्रश्न आहेत, त्यांत गट-क पेपरमध्ये आधी आलेले 11–24. रद्द, कालबाह्य व "पुन्हा तपासा" खुणेचे प्रश्न वगळले.</li>
+  <li><b>प्रश्नप्रकार (पेपर 6–25):</b> थेट, विधाने, जोड्या व "चुकीचे कोणते" यांचे प्रमाण मागील पेपरच्या जवळ. विधानांचे प्रश्न साधारण 30 (पेपर 1–5 मध्ये 6–11).</li>
+  <li><b>राखीव पेपर:</b> 2024 व जानेवारी 2026 च्या गट-क पेपरमधील एकही प्रश्न यांत नाही. ते दोन पेपर शेवटी वेळ लावून स्वतःची खरी चाचणी घेण्यासाठी ठेवा.</li>
   <li><b>चालू घडामोडी फक्त 2026 च्या.</b> 25 पेपरमध्ये एकही प्रश्न पुन्हा नाही; प्रत्येक पेपरमध्ये उत्तरे 1–4 मध्ये समान वाटलेली.</li></ul>
   <div class="scroll"><table class="t"><thead><tr><th>प्रश्न क्र.</th><th>विभाग</th><th>प्रश्न</th></tr></thead><tbody>${GPRNG.map(([s,r])=>`<tr><td>${r}</td><td>${SN[s].name}${s==="geo"?" (+ महाराष्ट्र विशेष)":""}</td><td class="n">${(GP.order.find(x=>x[0]===s)||[0,0])[1]}</td></tr>`).join("")}</tbody></table></div>
   </details>
