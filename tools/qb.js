@@ -113,7 +113,7 @@ function balance(QB) {
   for (const [lid, arr] of Object.entries(QB)) {
     if (SKIP.test(lid)) continue;
     for (const q of arr) {
-      const m = meta(q); if (!m || !m.i || m.y || m.x) continue;
+      const m = meta(q); if (!m || !m.i || m.y || m.x || m.im) continue; // im: पर्याय आकृतीतील क्रमांकांशी जोडलेले
       if (!Array.isArray(q[1]) || q[1].length !== 4 || q[1].some(o => ANCHOR.test(String(o)))) continue;
       const t = slot(m.i); if (t === q[2]) continue;
       [q[1][t], q[1][q[2]]] = [q[1][q[2]], q[1][t]]; q[2] = t; moved++;
