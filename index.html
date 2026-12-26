@@ -201,6 +201,7 @@ body.pm .tile[data-set] b::before,body.pm .tile[data-s] b::before,body.pm #full 
  details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
  .scroll{overflow:visible!important}
 }
+@media screen and (max-width:400px){table.t th,table.t td{padding-left:5px;padding-right:5px}}
 </style>
 <script>
 /* लॉगिन स्थिती: "gc2auth" ही key "gc2_" ने सुरू होत नाही, त्यामुळे बॅकअप/"सर्व प्रगती पुसा" यांना ती लागत नाही आणि लॉगआउटने प्रगती पुसली जात नाही. */
@@ -225,7 +226,7 @@ if(!ME)document.documentElement.classList.add("locked");
  <label class="small" style="display:flex;gap:8px;align-items:center"><input id="lgs" type="checkbox" style="width:auto;margin:0">पासवर्ड दाखवा</label>
  <div id="lgm" role="alert"></div>
  <button class="btn pri" type="submit">लॉगिन</button>
- <p class="small">आवृत्ती 53</p>
+ <p class="small">आवृत्ती 54</p>
 </form></div>
 <header><b>गट-क सराव</b><span class="hr"><span>परीक्षेला <b id="dl" style="font-size:16px"></b> दिवस</span><button id="lgout" type="button">लॉगआउट</button></span></header>
 <a id="gpbar" class="noprint" href="#guess"><span>🔮 <b>Guess Papers</b> · अंदाज प्रश्नपत्रिका</span><i id="gpn"></i></a>
@@ -263,8 +264,10 @@ if(!ME)document.documentElement.classList.add("locked");
 <script src="guess.js?v=4"></script>
 <script src="academy.js?v=1"></script>
 <script src="ref.js?v=1"></script>
+<script src="schemes.js?v=1"></script>
 <script src="sheets.js?v=1"></script>
 <script src="notes.js?v=4"></script>
+<script src="detail.js?v=1"></script>
 <script>
 const L=[];
 L.push(
@@ -3358,6 +3361,7 @@ function vLearn(){
   <p class="lead">पूर्व परीक्षा म्हणजे <b>सामान्य क्षमता चाचणी</b>: 100 प्रश्न, 100 गुण, 60 मिनिटे; चुकीच्या उत्तराला −0.25. यात मराठी व इंग्रजी व्याकरण नाही.</p>
   <div class="scroll"><table class="t"><thead><tr><th>विषय</th><th>प्रश्न (2025 पेपर)</th><th>धडे</th></tr></thead><tbody>${SUB.map(s=>{const ls=bySub(s.id);const r=ls.filter(l=>isRead(l.id)).length;return `<tr><td><span class="dot" style="background:${s.c}"></span>${s.name}</td><td class="n">${s.w}</td><td class="n">${r}/${ls.length}</td></tr>`}).join("")}</tbody></table></div>
   <a class="btn pri" href="#strategy" style="width:100%;margin:4px 0 8px">📋 परीक्षा पद्धत, निगेटिव्ह मार्किंग व वेळेची रणनीती ›</a>
+  ${typeof SCH==="object"?`<div class="box"><b>🏛 सरकारी योजना</b><p class="small">मंत्रालय, विभाग व राज्यनिहाय यादी आणि सराव प्रश्न</p><div class="btns"><a class="btn" href="#rf-yc">केंद्र</a><a class="btn" href="#rf-ym">महाराष्ट्र</a><a class="btn" href="#rf-ys">इतर राज्ये</a></div></div>`:""}
   <a class="btn" href="#ref" style="width:100%;margin:0 0 8px">📚 संदर्भ: जिल्हे, नकाशा, कालरेषा, आकृत्या, सूत्रे ›</a>
   <a class="btn" href="#sh" style="width:100%;margin:0 0 12px">📄 एक-पानी उजळणी पत्रके (शेवटचे 5 दिवस) ›</a>
   ${PB("अभ्यासक्रम यादी प्रिंट / PDF",`<a class="btn" href="#plan">📅 अभ्यास आराखडा प्रिंट ›</a>`)}
@@ -3389,8 +3393,9 @@ function vLesson(id){
   lesList(id);
 }
 /* धड्यातच त्याचे सर्व प्रश्न: पर्याय दाबला की उत्तर व स्पष्टीकरण. फक्त वाचनासाठी; गुण किंवा प्रगती नोंदवत नाही. */
-function lesList(id){const box=$("#sec-l"),all=lesQs(id),py=all.filter(q=>/^20/.test(q.y||""));if(!box||!all.length)return;let cur=py.length?[...py,...all.filter(q=>!py.includes(q))]:all,n=0;const full=cur;
-  box.innerHTML=`<h2>📝 या धड्याचे सर्व प्रश्न (${all.length})</h2><p class="small">पर्याय दाबा: उत्तर व स्पष्टीकरण लगेच दिसेल. हे फक्त अभ्यासासाठी आहे; गुण नोंदवायचे असतील तर खालचा क्विझ द्या.</p>
+function lesList(id){qList($("#sec-l"),lesQs(id),"या धड्याचे सर्व प्रश्न","पर्याय दाबा: उत्तर व स्पष्टीकरण लगेच दिसेल. हे फक्त अभ्यासासाठी आहे; गुण नोंदवायचे असतील तर खालचा क्विझ द्या.")}
+function qList(box,all,t,d){const py=all.filter(q=>/^20/.test(q.y||""));if(!box||!all.length)return;let cur=py.length?[...py,...all.filter(q=>!py.includes(q))]:all,n=0;const full=cur;
+  box.innerHTML=`<h2>📝 ${t} (${all.length})</h2><p class="small">${d}</p>
   <div class="btns"><button class="btn pri" type="button" data-f="0">सर्व (${all.length})</button>${py.length?`<button class="btn" type="button" data-f="1">जुन्या पेपरमधील (${py.length})</button>`:""}<label class="btn"><input type="checkbox" id="lans" style="width:auto;margin:0 8px 0 0">उत्तरे दाखवा</label></div><ol class="ll"></ol><div class="btns"><button class="btn" type="button" id="lmore"></button></div>`;
   const ol=box.querySelector(".ll"),mb=box.querySelector("#lmore"),an=box.querySelector("#lans");
   const more=()=>{const a=cur.slice(n,n+10);ol.insertAdjacentHTML("beforeend",a.map((q,k)=>`<li data-k="${n+k}"${an.checked?' class="on"':""}><p class="small">${qtag(q)}</p>${qtx(q.q,"lq")}${qim(q)}<div class="lo">${q.o.map((o,j)=>`<button type="button" data-j="${j}"${j===q.a?' data-r="1"':""}>(${LT[j]}) ${esc(o)}</button>`).join("")}</div><div class="exp g le"><b>उत्तर: (${LT[q.a]}) ${esc(q.o[q.a])}</b><br>${esc(q.e||"")}${qwarn(q)}</div></li>`).join(""));
@@ -3789,7 +3794,8 @@ function vRef(){
   main.innerHTML=`<a class="back" href="#learn">‹ अभ्यास</a><h1>संदर्भ पाने</h1><p class="lead">परीक्षेआधी पटकन उजळणीसाठी: तक्ते, कालरेषा, आकृत्या व सूत्रे. धड्यांची जागा घेत नाहीत; धडे वाचल्यानंतर वापरा.</p>
   ${REFS.length?REFS.map(r=>`<a class="box" href="#rf-${r.id}" style="display:block;text-decoration:none;color:inherit"><b>${r.t}</b><div class="small">${r.d}</div></a>`).join(""):`<div class="exp r">संदर्भ पाने (ref.js) लोड झाली नाहीत. इंटरनेट चालू करून पान पुन्हा उघडा.</div>`}`}
 function vRefSec(id){const r=REFS.find(x=>x.id===id);if(!r){location.hash="ref";return}
-  main.innerHTML=`<a class="back" href="#ref">‹ संदर्भ</a><h1>${r.t}</h1><p class="lead">${r.d}</p>${PB()}${r.h}`}
+  main.innerHTML=`<a class="back" href="#ref">‹ संदर्भ</a><h1>${r.t}</h1><p class="lead">${r.d}</p>${PB()}${r.sch?`<div class="btns noprint"><button class="btn pri" type="button" id="goq">📝 सराव प्रश्न ›</button></div>`:""}${r.h}${r.sch?`<section id="sec-l" class="noprint"></section>`:""}`;
+  if(r.sch){qList($("#sec-l"),schQs(r.sch),"सराव प्रश्न","पर्याय दाबा: उत्तर लगेच दिसेल. गुण नोंदवले जात नाहीत.");$("#goq").onclick=()=>$("#sec-l").scrollIntoView({behavior:"smooth"})}}
 function vStrategy(){
   main.innerHTML=`<a class="back" href="#learn">‹ अभ्यास</a><h1>परीक्षा पद्धत व रणनीती</h1>${PB("रणनीती प्रिंट / PDF")}
   <p class="lead">पेपर किती येतो यासोबत तो कसा सोडवता यावरही गुण ठरतात. हे पान परीक्षेपूर्वी दोनदा वाचा: मॉक सुरू करताना (दिवस 43) आणि परीक्षेच्या आदल्या दिवशी.</p>
