@@ -11,7 +11,8 @@
  * 6. गणित व बुद्धिमत्ता: खऱ्या पेपरसारखे मोठे शाब्दिक प्रश्न व आकृत्यांचे प्रश्न (खालील PAT) शेवटच्या टप्प्यात घालते. प्रत्येक
  *    पेपरमध्ये गणिताची 1 व बुद्धिमत्तेच्या 2 आकृत्या; त्यांच्या बदल्यात वजनापेक्षा जास्त झालेल्या धड्यातील सर्वात लहान प्रश्न काढते.
  * 5. कोणत्याही दोन पेपरमध्ये एकही प्रश्न पुन्हा नाही. निकाल ठरलेला (hash). ॲपमध्ये या पेपरच्या निकालाची कळ 'gn1'..'gn25' आहे
- *    ('gp..' = 26 डिसेंबर 2026 पूर्वीचे 5 पेपर, ते बदलले). पेपर प्रकाशित झाल्यावर पुन्हा तयार करू नका; वापरकर्ते ते सोडवतात. */
+ *    ('gp..' = 26 डिसेंबर 2026 पूर्वीचे 5 पेपर, ते बदलले). पेपर प्रकाशित झाल्यावर पुन्हा तयार करू नका; वापरकर्ते ते सोडवतात.
+ *    प्रमाण सुधारायचे असल्यास "node tools/guess.js tune" (मोजक्या प्रश्नांची अदलाबदल). */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
 const ld = (f, n) => { const c = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, f), "utf8").replace(new RegExp("^const " + n + "\\s*=", "m"), n + "="), c); return c[n] };
@@ -69,6 +70,40 @@ const sameAsPY = q => SKIP.has(q.m.i) || (PYL[q.s] || []).some(b => { if (b.t ==
   const k = ov(q.sw, b.sw), c = k / Math.max(1, Math.min(q.sw.size, b.sw.size)), j = k / Math.max(1, q.sw.size + b.sw.size - k);
   const ans = q.at === b.at || (q.aw.size && ov(q.aw, b.aw) / Math.min(q.aw.size, b.aw.size || 1) >= 0.99);
   return j >= 0.75 && q.sw.size > 2 && !["mat", "rea"].includes(q.s) || ans && (j >= 0.5 || c >= 0.75 && k >= 2) });
+// ---- node tools/guess.js tune: प्रकाशित पेपर नव्याने न बनवता फक्त अदलाबदल ----
+// 2021–2026 च्या 7 पेपरमधील (गट-क/ब) धड्यांचे वजन व प्रश्नप्रकार यांच्या जवळ नेते. आधी सोडवलेल्या पेपरची कळ व बहुतेक प्रश्न तसेच राहतात.
+if (process.argv[2] === "tune") {
+  const OLD = ld("guess.js", "GP"), PP = OLD.P.map(p => p.slice()), REC = new Set(["2021", "2022", "2022-gb", "2023-bc", "2024", "2024-gb", "2026"]);
+  const usedId = new Set(PP.flat()), n7 = {}, dup = new Set(), fr = {}; let sw = 0;
+  all.filter(q => isPY(q.m) && REC.has(pk(q.m)) && !dup.has(pk(q.m) + q.m.n) && dup.add(pk(q.m) + q.m.n)).forEach(q => { n7[q.l] = (n7[q.l] || 0) + 1; const s = secOf(q); (fr[s] = fr[s] || { n: 0, dir: 0, vid: 0, neg: 0, jod: 0 }).n++; fr[s][q.f]++ });
+  for (const [s, c] of ORDER) {
+    if (s === "ca" || s === "rea") continue; // चालू घडामोडी: नवे धडे; बुद्धिमत्ता: धडे एकमेकांत मिसळलेले
+    const at = ORDER.slice(0, ORDER.findIndex(o => o[0] === s)).reduce((t, o) => t + o[1], 0), ls = lessonsOf(s), have = {}, tgt = {};
+    const st = new Set(PP.flat().map(i => byId[i].t));
+    const free = {}; ls.forEach(l => { have[l] = 0; free[l] = all.filter(q => q.l === l && q.m.i && !usedId.has(q.m.i) && !PATS.has(q.m.i) && !q.m.y && !q.m.c && !q.m.o && !q.m.u && !st.has(q.t) && !sameAsPY(q)) });
+    PP.forEach(p => p.slice(at, at + c).forEach(i => have[byId[i].l]++));
+    const tn = ls.reduce((t, l) => t + (n7[l] || 0), 0);
+    ls.forEach(l => { const w = 0.8 * c * NP * (n7[l] || 0) / tn + 0.2 * have[l]; tgt[l] = Math.min(Math.max(Math.round(w), Math.min(have[l], Math.round(0.3 * NP))), have[l] + free[l].length) });
+    const excess = () => ls.reduce((t, l) => t + Math.max(0, have[l] - tgt[l]), 0);
+    const cnt = { dir: 0, vid: 0, neg: 0, jod: 0 }; PP.forEach(p => p.slice(at, at + c).forEach(i => cnt[byId[i].f]++));
+    const want = f => fr[s][f] / fr[s].n * c * NP, ps = PP.map(() => 0);
+    while (excess() > 0) {
+      const l = ls.filter(l => have[l] < tgt[l]).sort((a, b) => (tgt[b] - have[b]) / tgt[b] - (tgt[a] - have[a]) / tgt[a])[0]; if (!l) break;
+      const q = free[l].sort((a, b) => (cnt[a.f] - want(a.f)) - (cnt[b.f] - want(b.f)) || hsh(a.m.i) - hsh(b.m.i)).shift(); let best = null;
+      PP.forEach((p, k) => { const sec = p.slice(at, at + c), inl = sec.filter(i => byId[i].l === l).length; const nr = near(q, p);
+        sec.forEach(i => { const x = byId[i]; if (PATS.has(i) || have[x.l] <= tgt[x.l]) return; const ff = f => sec.filter(j => byId[j].f === f).length;
+          const sc = inl * 12 + ps[k] * 6 + (nr ? 100 : 0) - (cnt[x.f] - want(x.f)) * 0.3 - ff(x.f) + ff(q.f) - (have[x.l] - tgt[x.l]) * 0.8 - sec.filter(j => byId[j].l === x.l).length * 5 + (x.a === q.a ? 0 : 1) + (hsh(i) % 100) / 100;
+          if (!best || sc < best.sc) best = { sc, k, i, x } }) });
+      if (!best) break; const { k, i, x } = best; PP[k][PP[k].indexOf(i)] = q.m.i; have[x.l]--; have[l]++; cnt[x.f]--; cnt[q.f]++; ps[k]++; sw++;
+    }
+    PP.forEach(p => p.splice(at, c, ...p.slice(at, at + c).sort((a, b) => ls.indexOf(byId[a].l) - ls.indexOf(byId[b].l) || hsh(a) - hsh(b))));
+    console.log(s, JSON.stringify(cnt), "पेपरमागे बदल", Math.min(...ps) + "–" + Math.max(...ps), ls.map(l => l + ":" + have[l] + "/" + tgt[l]).join(" "));
+  }
+  if (new Set(PP.flat()).size !== NP * 100 || PP.some(p => p.length !== 100 || p.some(i => byId[i].m.y))) throw new Error("तपासणी");
+  const f = path.join(ROOT, "guess.js"); let t = fs.readFileSync(f, "utf8");
+  t = t.replace(/made:"[^"]*"/, `made:"${new Date().toISOString().slice(0, 10)}"`).replace(/\npf:.*\n/, "\npf:" + JSON.stringify(PP.map(p => ["dir", "vid", "neg", "jod"].map(f => p.filter(x => byId[x].f === f).length))) + ",\n").replace(/\nP:\[\n[\s\S]*$/, "\nP:[\n" + PP.map(p => JSON.stringify(p)).join(",\n") + "\n]};\n");
+  fs.writeFileSync(f, t); console.log("बदललेले प्रश्न", sw, "| सारखे", PP.reduce((n, p) => n + p.filter((x, k) => near(byId[x], p.slice(0, k))).length, 0)); process.exit(0);
+}
 const seen = new Set(), AC = P.map(() => [0, 0, 0, 0]), dropped = {};
 for (const [s, c] of ORDER) {
   const ls = lessonsOf(s), pool = {};
