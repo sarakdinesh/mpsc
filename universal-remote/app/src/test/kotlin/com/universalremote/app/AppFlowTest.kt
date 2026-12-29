@@ -102,6 +102,15 @@ class AppFlowTest {
         shot("settings_dark")
     }
 
+    @Test
+    fun `the licence texts are included`() {
+        val assets = compose.activity.assets
+        listOf("MIT" to "Permission is hereby granted", "Apache-2.0" to "END OF TERMS AND CONDITIONS").forEach { (name, expected) ->
+            val text = assets.open("licenses/$name.txt").bufferedReader().use { it.readText() }
+            assertTrue("$name is incomplete", expected in text)
+        }
+    }
+
     private fun sentCount() = synchronized(FakeIrBlaster.sent) { FakeIrBlaster.sent.size }
 
     private fun waitFor(matcher: SemanticsMatcher) = compose.waitUntil(10_000) {
