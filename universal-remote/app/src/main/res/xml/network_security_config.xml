@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- IR bridges only speak plain HTTP and Android can't scope this to a subnet. LanAddress in :core:hardware is what
+     keeps connections inside the home network. No certificate authorities are trusted, so HTTPS to the internet fails. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors />
+    </base-config>
+</network-security-config>
