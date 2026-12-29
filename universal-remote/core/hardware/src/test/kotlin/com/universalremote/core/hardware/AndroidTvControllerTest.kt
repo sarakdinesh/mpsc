@@ -38,8 +38,8 @@ class AndroidTvControllerTest {
         return AndroidTvConnection.open("127.0.0.1", identity, fingerprint, tv.remotePort)
     }
 
-    private fun controller(host: String, fingerprint: String, name: String = "Living room", foundAt: String? = "new") =
-        AndroidTvController(NetworkTv(host, name, fingerprint), { phone }, { foundAt }, { moves += it }, ::openAt)
+    private fun controller(host: String, fingerprint: String, foundAt: List<String> = listOf("other", "new")) =
+        AndroidTvController(NetworkTv(host, "", fingerprint), { phone }, { foundAt }, { moves += it }, ::openAt)
 
     private suspend fun pair(): String {
         AndroidTvPairing.start("127.0.0.1", phone, "Phone", tv.pairingPort).finish(tv.readCode())
@@ -71,7 +71,7 @@ class AndroidTvControllerTest {
 
     @Test
     fun `reports a TV that can't be found`() = runBlocking {
-        val controller = controller("old", "00", foundAt = null)
+        val controller = controller("old", "00", foundAt = emptyList())
         val error = controller.connect() as CommandError.Tv
         assertEquals(false, error.needsPairing)
         assertEquals(ControllerState.UNAVAILABLE, controller.state.value)
@@ -79,7 +79,7 @@ class AndroidTvControllerTest {
 
     @Test
     fun `asks for pairing when the TV doesn't know this phone`() = runBlocking {
-        val error = controller("new", tv.fingerprint, name = "").connect() as CommandError.Tv
+        val error = controller("new", tv.fingerprint, foundAt = emptyList()).connect() as CommandError.Tv
         assertTrue(error.needsPairing)
     }
 
@@ -95,5 +95,14 @@ class AndroidTvControllerTest {
         delay(400)
         assertTrue(tv.received.isEmpty())
         controller.disconnect()
+    }
+
+    @Test
+    fun `a search covers the whole home network except this phone`() {
+        val hosts = AndroidTvDiscovery.neighbours("192.168.29.7")
+        assertEquals(253, hosts.size)
+        assertEquals("192.168.29.1", hosts.first())
+        assertEquals("192.168.29.254", hosts.last())
+        assertTrue("192.168.29.7" !in hosts)
     }
 }

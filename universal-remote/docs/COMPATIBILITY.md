@@ -50,7 +50,7 @@ streaming-stick remotes work this way.
 | Samsung Tizen WebSocket | Samsung smart TVs from about 2016 | Phase 3 | Must be allowed on the TV; varies by year |
 | LG webOS SSAP | LG smart TVs from about 2014 | Phase 3 | Must be allowed on the TV |
 | Roku ECP | Roku players and TVs | Phase 3 | Documented; newer Roku software can restrict it in settings |
-| mDNS | Finding Android TVs | Built | Guest Wi-Fi and some routers block it; the IP address can be typed instead |
+| mDNS and a port check | Finding Android TVs | Built | Many routers lose mDNS, so the app also checks each nearby address for port 6466. Guest Wi-Fi can block both |
 | SSDP | Finding other TVs | Phase 3 | Guest Wi-Fi and some routers block it |
 | Fire TV | Fire TV devices | To be assessed | No official local remote protocol |
 | Bluetooth HID, BLE | Boxes and lights | Phase 5 | Some phones block HID; BLE lights differ per maker |

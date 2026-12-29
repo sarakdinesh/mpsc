@@ -29,6 +29,7 @@ class FakeAndroidTv(private val identity: TvIdentity = TvIdentity.create()) : Cl
         }
         init(managers.keyManagers, arrayOf(trustAll), SecureRandom())
     }
+    private val acceptors = mutableListOf<Thread>()
     private val pairing = listen(::pair)
     private val remote = listen(::control)
     val pairingPort get() = pairing.localPort
@@ -45,7 +46,7 @@ class FakeAndroidTv(private val identity: TvIdentity = TvIdentity.create()) : Cl
     private fun listen(serve: (SSLSocket) -> Unit): SSLServerSocket {
         val server = context.serverSocketFactory.createServerSocket(0, 5, InetAddress.getLoopbackAddress()) as SSLServerSocket
         server.needClientAuth = true
-        thread(isDaemon = true) {
+        acceptors += thread(isDaemon = true) {
             while (!server.isClosed) {
                 val socket = try { server.accept() as SSLSocket } catch (_: IOException) { return@thread }
                 thread(isDaemon = true) { socket.use { runCatching { serve(it) } } }
@@ -110,5 +111,7 @@ class FakeAndroidTv(private val identity: TvIdentity = TvIdentity.create()) : Cl
     override fun close() {
         pairing.close()
         remote.close()
+        // The system keeps accepting connections until the blocked accept() calls have returned.
+        acceptors.forEach { it.join(5_000) }
     }
 }

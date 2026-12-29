@@ -21,7 +21,9 @@ import com.universalremote.core.hardware.AndroidTvDiscovery
 import com.universalremote.core.hardware.BuiltInIrTransmitter
 import com.universalremote.core.hardware.ControllerFactory
 import com.universalremote.core.hardware.FoundTv
+import com.universalremote.core.hardware.HomeNetwork
 import com.universalremote.core.hardware.TvIdentityStore
+import com.universalremote.core.hardware.TvSearch
 import com.universalremote.core.model.CommandResult
 import com.universalremote.core.model.ConnectionType
 import com.universalremote.core.model.DeviceCategory
@@ -60,7 +62,8 @@ data class Transmitter(val connection: ConnectionType, val bridge: IrBridge?) {
 
 /** Progress of pairing an Android TV. */
 data class TvSetup(
-    val found: List<FoundTv> = emptyList(),
+    val search: TvSearch = TvSearch(),
+    val searching: Boolean = false,
     val busy: Boolean = false,
     /** The TV is showing a code. */
     val codeNeeded: Boolean = false,
@@ -113,6 +116,7 @@ class SetupViewModel @Inject constructor(
     private val controllers: ControllerFactory,
     private val discovery: AndroidTvDiscovery,
     private val identities: TvIdentityStore,
+    private val network: HomeNetwork,
 ) : ViewModel() {
     private val existingDeviceId: Long? = savedState.get<Long>(DEVICE_ID)?.takeIf { it > 0 }
     private var firstStep: SetupStep
@@ -256,7 +260,7 @@ class SetupViewModel @Inject constructor(
         _state.update { it.copy(step = SetupStep.TV, transmitter = SetupState.ANDROID_TV, tv = TvSetup(), error = null) }
         tvSearch?.cancel()
         tvSearch = viewModelScope.launch {
-            discovery.search().collect { found -> updateTv { it.copy(found = found) } }
+            discovery.search().collect { search -> updateTv { it.copy(search = search, searching = true) } }
         }
     }
 
@@ -269,7 +273,7 @@ class SetupViewModel @Inject constructor(
     fun pairWith(tv: FoundTv) = tvWork {
         pairing?.close()
         chosenTv = tv
-        pairing = AndroidTvPairing.start(tv.host, identities.get(), PHONE_NAME)
+        pairing = AndroidTvPairing.start(tv.host, identities.get(), PHONE_NAME, sockets = network.socketFactory())
         updateTv { it.copy(codeNeeded = true) }
     }
 
@@ -289,11 +293,15 @@ class SetupViewModel @Inject constructor(
     }
 
     private suspend fun connectAfterPairing(tv: FoundTv): AndroidTvConnection = try {
-        AndroidTvConnection.open(tv.host, identities.get(), expectedFingerprint = null)
+        connect(tv)
     } catch (_: TvException) {
         delay(TV_SETTLE_MS) // Some TVs need a moment to store the pairing.
-        AndroidTvConnection.open(tv.host, identities.get(), expectedFingerprint = null)
+        connect(tv)
     }
+
+    private suspend fun connect(tv: FoundTv) = AndroidTvConnection.open(
+        tv.host, identities.get(), expectedFingerprint = null, sockets = network.socketFactory(),
+    )
 
     private suspend fun finishTv(tv: NetworkTv, info: TvInfo) {
         tvSearch?.cancel()

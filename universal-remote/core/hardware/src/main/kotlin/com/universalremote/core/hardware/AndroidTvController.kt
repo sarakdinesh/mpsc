@@ -23,12 +23,10 @@ import kotlinx.coroutines.sync.withLock
 class AndroidTvController internal constructor(
     private val tv: NetworkTv,
     private val identity: suspend () -> TvIdentity,
-    /** Looks up the current address of a TV by the name it announces. */
-    private val findHost: suspend (String) -> String?,
+    /** Finds the addresses of all Android TVs at home. */
+    private val findHosts: suspend () -> List<String>,
     private val onMoved: suspend (String) -> Unit,
-    private val open: suspend (String, TvIdentity, String?) -> AndroidTvConnection = { host, identity, fingerprint ->
-        AndroidTvConnection.open(host, identity, fingerprint)
-    },
+    private val open: suspend (String, TvIdentity, String?) -> AndroidTvConnection,
 ) : DeviceController {
     private val _state = MutableStateFlow(ControllerState.CONNECTING)
     override val state: StateFlow<ControllerState> = _state.asStateFlow()
@@ -79,16 +77,26 @@ class AndroidTvController internal constructor(
         } catch (e: TvException) {
             // Another device may have taken over the TV's old address.
             if (e !is TvException.Unreachable && e !is TvException.IdentityChanged) throw e
-            val newHost = tv.networkName.takeIf { it.isNotEmpty() }?.let { findHost(it) }
-            if (newHost == null || newHost == host) throw e
-            open(newHost, id, tv.fingerprint).also {
-                host = newHost
-                onMoved(newHost)
-            }
+            findAgain(id) ?: throw e
         }
         connection = opened
         _state.value = ControllerState.READY
         opened
+    }
+
+    /** The router may have given the TV a new address. The fingerprint makes sure it's the same TV. */
+    private suspend fun findAgain(id: TvIdentity): AndroidTvConnection? {
+        for (candidate in findHosts() - host) {
+            val found = try {
+                open(candidate, id, tv.fingerprint)
+            } catch (_: TvException) {
+                continue
+            }
+            host = candidate
+            onMoved(candidate)
+            return found
+        }
+        return null
     }
 
     private suspend fun attempt(block: suspend () -> Unit): CommandError? = try {

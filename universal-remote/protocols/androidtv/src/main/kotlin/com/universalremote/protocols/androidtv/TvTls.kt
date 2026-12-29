@@ -2,11 +2,11 @@ package com.universalremote.protocols.androidtv
 
 import java.io.IOException
 import java.net.InetSocketAddress
-import java.net.Socket
 import java.security.KeyStore
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
+import javax.net.SocketFactory
 import javax.net.ssl.KeyManagerFactory
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLException
@@ -17,8 +17,14 @@ import kotlin.concurrent.thread
 internal const val CONNECT_TIMEOUT_MS = 4_000
 
 /** Opens an encrypted connection that identifies this phone with [identity]. */
-internal fun connectTls(host: String, port: Int, identity: TvIdentity, readTimeoutMs: Int): SSLSocket {
-    val plain = Socket()
+internal fun connectTls(
+    host: String,
+    port: Int,
+    identity: TvIdentity,
+    readTimeoutMs: Int,
+    sockets: SocketFactory,
+): SSLSocket {
+    val plain = sockets.createSocket()
     try {
         plain.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
         plain.tcpNoDelay = true

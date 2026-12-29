@@ -6,6 +6,7 @@ import java.math.BigInteger
 import java.security.MessageDigest
 import java.security.cert.X509Certificate
 import java.security.interfaces.RSAPublicKey
+import javax.net.SocketFactory
 import javax.net.ssl.SSLSocket
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -64,10 +65,16 @@ class AndroidTvPairing private constructor(private val socket: SSLSocket, privat
         private const val ROLE_INPUT = 1
 
         /** @param phoneName shown on the TV while pairing */
-        suspend fun start(host: String, identity: TvIdentity, phoneName: String, port: Int = PORT): AndroidTvPairing =
+        suspend fun start(
+            host: String,
+            identity: TvIdentity,
+            phoneName: String,
+            port: Int = PORT,
+            sockets: SocketFactory = SocketFactory.getDefault(),
+        ): AndroidTvPairing =
             withContext(Dispatchers.IO) {
                 val socket = try {
-                    connectTls(host, port, identity, REPLY_TIMEOUT_MS)
+                    connectTls(host, port, identity, REPLY_TIMEOUT_MS, sockets)
                 } catch (e: TvException.NotPaired) {
                     throw TvException.PairingFailed(e)
                 }

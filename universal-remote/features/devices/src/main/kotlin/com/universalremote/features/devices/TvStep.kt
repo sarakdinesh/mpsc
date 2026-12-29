@@ -18,6 +18,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,22 +58,29 @@ private fun ChooseTv(tv: TvSetup, actions: SetupActions) {
 
     Text("Turn the TV on and connect it to the same Wi-Fi as this phone. It will show a code to enter here.")
     if (tv.error != null) ErrorText(tv.error)
-    tv.found.forEach { found ->
+    val phone = tv.search.phoneAddress
+    tv.search.found.forEach { found ->
         InfoRow(
-            title = found.name,
+            title = found.name.ifEmpty { "Android TV" },
             subtitle = found.host,
             icon = Icons.Rounded.Tv,
             onClick = { if (!tv.busy) actions.pairWith(found) },
         )
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-        Text(if (tv.busy) "Contacting the TV…" else "Looking for TVs…", color = quiet)
+    if (tv.searching && phone == null) {
+        ErrorText("This phone isn't on Wi-Fi. Connect it to the same Wi-Fi as the TV.")
+    } else {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            Text(if (tv.busy) "Contacting the TV…" else "Looking for TVs…", color = quiet)
+        }
     }
+    if (tv.search.checkedAll && tv.search.found.isEmpty() && phone != null) NothingFound(phone)
 
     SectionTitle("TV not in the list?", Modifier.padding(top = 16.dp))
     Text(
-        "Enter its IP address. On the TV, look under Settings, Network, and then your Wi-Fi's name.",
+        "Enter its IP address. On the TV, look under Settings, Network, and then your Wi-Fi's name." +
+            phone?.let { " It should start with ${it.substringBeforeLast('.')}." }.orEmpty(),
         style = MaterialTheme.typography.bodyMedium,
         color = quiet,
     )
@@ -91,6 +99,20 @@ private fun ChooseTv(tv: TvSetup, actions: SetupActions) {
         modifier = Modifier.fillMaxWidth(),
         enabled = host != null && !tv.busy,
     ) { Text("Connect") }
+}
+
+/** Everything on the phone's network was checked, so the cause is almost always one of these. */
+@Composable
+private fun NothingFound(phoneAddress: String) {
+    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.tertiaryContainer) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("No Android TV found yet", style = MaterialTheme.typography.titleMedium)
+            Text("This phone's address is $phoneAddress. Check on the TV:")
+            Text("1. It uses the same Wi-Fi name as this phone, not a guest network or mobile data.")
+            Text("2. Its IP address starts with ${phoneAddress.substringBeforeLast('.')}. If not, it's on another network.")
+            Text("3. In the Play Store, \"Android TV Remote Service\" is installed and up to date. Then restart the TV.")
+        }
+    }
 }
 
 @Composable

@@ -2,6 +2,7 @@ package com.universalremote.protocols.androidtv
 
 import java.io.Closeable
 import java.io.IOException
+import javax.net.SocketFactory
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLSocket
 import kotlin.concurrent.thread
@@ -140,9 +141,10 @@ class AndroidTvConnection private constructor(private val socket: SSLSocket) : C
             identity: TvIdentity,
             expectedFingerprint: String?,
             port: Int = PORT,
+            sockets: SocketFactory = SocketFactory.getDefault(),
         ): AndroidTvConnection {
             val connection = withContext(Dispatchers.IO) {
-                AndroidTvConnection(connectTls(host, port, identity, SILENCE_TIMEOUT_MS))
+                AndroidTvConnection(connectTls(host, port, identity, SILENCE_TIMEOUT_MS, sockets))
             }
             try {
                 if (expectedFingerprint != null && connection.fingerprint != expectedFingerprint) throw TvException.IdentityChanged()

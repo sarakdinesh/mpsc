@@ -4,7 +4,7 @@ A native Android remote control that works entirely offline: no server, account,
 Android TVs and Google TVs over **Wi-Fi**, and other appliances by **infrared**, through the phone's own IR blaster or a
 Wi-Fi IR bridge.
 
-**Status: 0.2.0, phases 1 and 2 and the start of phase 3 of the [roadmap](docs/ROADMAP.md).** It passes its automated
+**Status: 0.2.1, phases 1 and 2 and the start of phase 3 of the [roadmap](docs/ROADMAP.md).** It passes its automated
 tests and runs on an Android 14 emulator. No real appliance has been confirmed working yet.
 
 | Works now | Not built yet |

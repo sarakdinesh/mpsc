@@ -97,7 +97,7 @@ class AppFlowTest {
         compose.onNode(hasText("Add remote")).performClick()
         tap("TV")
         tap("Android TV or Google TV")
-        waitFor(hasText("Looking for TVs…"))
+        waitFor(hasText("TV not in the list?"))
         shot("wifi_search")
         compose.onNode(hasContentDescription("Navigate up")).performClick()
         waitFor(hasText("Search brands"))
