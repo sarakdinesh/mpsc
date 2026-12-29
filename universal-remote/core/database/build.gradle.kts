@@ -13,6 +13,7 @@ android {
 dependencies {
     api(project(":core:model"))
     api(project(":protocols:ir"))
+    api(project(":protocols:androidtv"))
     api(libs.room.runtime)
     implementation(libs.room.ktx)
     implementation(libs.androidx.datastore)

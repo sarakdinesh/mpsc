@@ -212,7 +212,7 @@ private fun ConnectionCard(status: ConnectionStatus, onClick: () -> Unit) {
             ConnectionStatus.BRIDGE -> "Using a Wi-Fi IR bridge"
             ConnectionStatus.NONE -> "This phone can't send infrared"
         },
-        subtitle = if (ready) "See everything this phone can connect to" else "Add a Wi-Fi IR bridge to control devices",
+        subtitle = if (ready) "See everything this phone can connect to" else "Android TVs work over Wi-Fi. Other devices need a Wi-Fi IR bridge.",
         icon = when (status) {
             ConnectionStatus.BUILT_IN -> Icons.Rounded.CheckCircle
             ConnectionStatus.BRIDGE -> Icons.Rounded.Sensors

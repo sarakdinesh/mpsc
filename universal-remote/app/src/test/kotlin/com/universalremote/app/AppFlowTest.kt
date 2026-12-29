@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
@@ -92,6 +93,41 @@ class AppFlowTest {
     }
 
     @Test
+    fun `an Android TV can be set up without infrared`() {
+        compose.onNode(hasText("Add remote")).performClick()
+        tap("TV")
+        tap("Android TV or Google TV")
+        waitFor(hasText("Looking for TVs…"))
+        shot("wifi_search")
+        compose.onNode(hasContentDescription("Navigate up")).performClick()
+        waitFor(hasText("Search brands"))
+    }
+
+    @Test
+    @Config(shadows = [FakeIrBlaster::class])
+    fun `when a brand's only code fails, the other brands' codes are offered`() {
+        compose.onNode(hasText("Add remote")).performClick()
+        tap("TV")
+        waitFor(hasText("Search brands"))
+        compose.onNode(hasSetTextAction()).performTextInput("thomson")
+        tap("Thomson")
+        tap("Continue")
+        failTest()
+        shot("codes_failed")
+        tap("Try codes from other brands")
+        failTest()
+        waitFor(TEST_BUTTON)
+    }
+
+    private fun failTest() {
+        val before = sentCount()
+        waitFor(TEST_BUTTON)
+        compose.onNode(TEST_BUTTON).performClick()
+        compose.waitUntil(5_000) { sentCount() > before }
+        tap("No, next")
+    }
+
+    @Test
     fun `settings show the theme and the data sources`() {
         compose.onNode(hasContentDescription("Settings")).performClick()
         waitFor(hasText("Everything stays on this phone"))
@@ -118,7 +154,7 @@ class AppFlowTest {
     }
 
     private fun tap(text: String) {
-        val matcher = hasText(text) and hasClickAction()
+        val matcher = hasText(text) and hasClickAction() and isEnabled()
         waitFor(matcher)
         compose.onNode(matcher).performClick()
     }

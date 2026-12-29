@@ -42,8 +42,11 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.universalremote.core.database.user.RemoteButton
+import com.universalremote.core.model.CommandError
+import com.universalremote.core.model.ControllerState
 import com.universalremote.core.model.RemoteKey
 import com.universalremote.core.ui.AppTopBar
 import com.universalremote.core.ui.SectionTitle
@@ -58,6 +61,10 @@ fun RemoteRoute(
     viewModel: RemoteViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    LifecycleStartEffect(viewModel) {
+        viewModel.onVisible()
+        onStopOrDispose { viewModel.onHidden() }
+    }
     when (val current = state) {
         RemoteUiState.Loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
         RemoteUiState.Gone -> LaunchedEffect(Unit) { onBack() }
@@ -71,10 +78,12 @@ fun RemoteRoute(
             onWorks = { viewModel.answerWorks(true) },
             onDoesNotWork = {
                 viewModel.answerWorks(false)
-                onFindOtherCodes(viewModel.deviceId)
+                if (current.device.tv == null) onFindOtherCodes(viewModel.deviceId)
             },
             onOpenConnections = onOpenConnections,
             onDismissError = viewModel::dismissError,
+            onRetry = viewModel::retry,
+            onPairAgain = { onFindOtherCodes(viewModel.deviceId) },
         )
     }
 }
@@ -89,13 +98,17 @@ fun RemoteScreen(
     onDoesNotWork: () -> Unit,
     onOpenConnections: () -> Unit,
     onDismissError: () -> Unit,
+    onRetry: () -> Unit,
+    onPairAgain: () -> Unit,
 ) {
     val summary = state.device.summary
+    val isTv = state.device.tv != null
+    val connection = if (isTv && state.connection == ControllerState.CONNECTING) "Connecting…" else summary.connection.displayName
     Scaffold(
         topBar = {
             AppTopBar(
                 title = summary.name,
-                subtitle = listOf(summary.room, summary.connection.displayName).filter { it.isNotBlank() }.joinToString(" · "),
+                subtitle = listOf(summary.room, connection).filter { it.isNotBlank() }.joinToString(" · "),
                 onBack = onBack,
                 actions = { IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, contentDescription = "Edit remote") } },
             )
@@ -103,11 +116,19 @@ fun RemoteScreen(
         bottomBar = {
             Column {
                 AnimatedVisibility(state.error != null) {
-                    Notice(state.error.orEmpty(), isError = true) { TextButton(onClick = onDismissError) { Text("Dismiss") } }
+                    val error = state.error
+                    Notice(error?.message.orEmpty(), isError = true) {
+                        TextButton(onClick = onDismissError) { Text("Dismiss") }
+                        when {
+                            error !is CommandError.Tv -> Unit
+                            error.needsPairing -> FilledTonalButton(onClick = onPairAgain) { Text("Pair again") }
+                            else -> FilledTonalButton(onClick = onRetry) { Text("Try again") }
+                        }
+                    }
                 }
                 AnimatedVisibility(state.askIfItWorks) {
                     Notice("Did ${summary.name} respond?") {
-                        TextButton(onClick = onDoesNotWork) { Text("No, try other codes") }
+                        TextButton(onClick = onDoesNotWork) { Text(if (isTv) "No" else "No, try other codes") }
                         FilledTonalButton(onClick = onWorks) { Text("Yes") }
                     }
                 }
@@ -122,7 +143,7 @@ fun RemoteScreen(
                 Modifier.widthIn(max = 480.dp).padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(22.dp),
             ) {
-                if (!state.canSend) {
+                if (!isTv && state.connection == ControllerState.UNAVAILABLE) {
                     Notice("Nothing can send IR yet. Choose a transmitter to use this remote.", isError = true) {
                         TextButton(onClick = onOpenConnections) { Text("Connections") }
                     }

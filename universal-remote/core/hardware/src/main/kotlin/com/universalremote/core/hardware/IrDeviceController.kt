@@ -1,13 +1,11 @@
 package com.universalremote.core.hardware
 
-import com.universalremote.core.database.user.IrBridge
 import com.universalremote.core.model.CommandResult
-import com.universalremote.core.model.ConnectionType
 import com.universalremote.core.model.ControllerState
+import com.universalremote.core.model.DeviceCommand
 import com.universalremote.core.model.DeviceController
 import com.universalremote.protocols.ir.IrEncoder
 import com.universalremote.protocols.ir.IrSignal
-import javax.inject.Inject
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,7 +18,7 @@ import kotlinx.coroutines.sync.withLock
 class IrDeviceController(
     private val transmitter: IrTransmitter,
     private val nanoTime: () -> Long = System::nanoTime,
-) : DeviceController<IrSignal> {
+) : DeviceController {
     override val state: StateFlow<ControllerState> = MutableStateFlow(
         if (transmitter.isAvailable) ControllerState.READY else ControllerState.UNAVAILABLE,
     )
@@ -29,9 +27,10 @@ class IrDeviceController(
     private val mutex = Mutex()
     private var toggle = false
 
-    override suspend fun press(command: IrSignal): CommandResult = mutex.withLock { sendFirst(command) }
+    override suspend fun press(command: DeviceCommand): CommandResult = mutex.withLock { sendFirst(command as IrSignal) }
 
-    override suspend fun hold(command: IrSignal): CommandResult = mutex.withLock {
+    override suspend fun hold(command: DeviceCommand): CommandResult = mutex.withLock {
+        command as IrSignal
         // The same toggle bit is used for the whole hold; that is how a receiver knows the key is still down.
         val result = sendFirst(command)
         if (result is CommandResult.Failed) return@withLock result
@@ -59,15 +58,4 @@ class IrDeviceController(
         }
         return result
     }
-}
-
-/** Creates the controller for a device's chosen connection. */
-class ControllerFactory @Inject constructor(private val builtIn: BuiltInIrTransmitter) {
-    fun create(connection: ConnectionType, bridge: IrBridge?): DeviceController<IrSignal> =
-        IrDeviceController(
-            when (connection) {
-                ConnectionType.BUILT_IN_IR -> builtIn
-                ConnectionType.TASMOTA_IR_BRIDGE -> TasmotaIrTransmitter(bridge?.host?.let(LanAddress::parse))
-            },
-        )
 }

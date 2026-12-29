@@ -16,21 +16,32 @@ import com.universalremote.core.database.user.IrBridge
 import com.universalremote.core.database.user.NewButton
 import com.universalremote.core.database.user.NewDevice
 import com.universalremote.core.database.user.NewProfile
+import com.universalremote.core.database.user.NetworkTv
+import com.universalremote.core.hardware.AndroidTvDiscovery
 import com.universalremote.core.hardware.BuiltInIrTransmitter
 import com.universalremote.core.hardware.ControllerFactory
+import com.universalremote.core.hardware.FoundTv
+import com.universalremote.core.hardware.TvIdentityStore
 import com.universalremote.core.model.CommandResult
 import com.universalremote.core.model.ConnectionType
 import com.universalremote.core.model.DeviceCategory
 import com.universalremote.core.model.KeyNames
 import com.universalremote.core.model.RemoteKey
 import com.universalremote.core.model.VerificationStatus
+import com.universalremote.protocols.androidtv.ANDROID_TV_KEYS
+import com.universalremote.protocols.androidtv.AndroidTvConnection
+import com.universalremote.protocols.androidtv.AndroidTvPairing
+import com.universalremote.protocols.androidtv.TvException
+import com.universalremote.protocols.androidtv.TvInfo
 import com.universalremote.protocols.ir.FlipperIrFile
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,12 +51,21 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-enum class SetupStep { CATEGORY, BRAND, CONNECTION, TEST, NAME }
+enum class SetupStep { CATEGORY, BRAND, CONNECTION, TEST, TV, NAME }
 
-/** A way to send IR that exists right now. */
+/** A way to reach a device that exists right now. */
 data class Transmitter(val connection: ConnectionType, val bridge: IrBridge?) {
     val name: String get() = bridge?.name ?: connection.displayName
 }
+
+/** Progress of pairing an Android TV. */
+data class TvSetup(
+    val found: List<FoundTv> = emptyList(),
+    val busy: Boolean = false,
+    /** The TV is showing a code. */
+    val codeNeeded: Boolean = false,
+    val error: String? = null,
+)
 
 data class SetupState(
     val step: SetupStep = SetupStep.CATEGORY,
@@ -59,14 +79,29 @@ data class SetupState(
     val transmitters: List<Transmitter> = emptyList(),
     val transmitter: Transmitter? = null,
     val finder: CodeFinder? = null,
+    /** Only one brand's codes are being tried, so the others are still worth a try. */
+    val otherBrandsLeft: Boolean = false,
     val sending: Boolean = false,
     /** The current test button has been sent at least once, so the user can judge it. */
     val sent: Boolean = false,
     val error: String? = null,
-    val chosen: CatalogProfile? = null,
+    val tv: TvSetup = TvSetup(),
+    val chosen: NewProfile? = null,
     val confirmedByUser: Boolean = false,
     val rooms: List<String> = emptyList(),
-)
+) {
+    /** Android TVs, boxes and projectors all speak the same Wi-Fi protocol. */
+    val canUseWifi: Boolean get() = existingDeviceName == null && category in ANDROID_TV_CATEGORIES
+
+    /** Every way to reach the device, including the ones that don't need infrared. */
+    val connections: List<Transmitter> get() = if (canUseWifi) listOf(ANDROID_TV) + transmitters else transmitters
+
+    companion object {
+        val ANDROID_TV = Transmitter(ConnectionType.ANDROID_TV, null)
+        private val ANDROID_TV_CATEGORIES =
+            setOf(DeviceCategory.TV, DeviceCategory.STREAMING_BOX, DeviceCategory.SET_TOP_BOX, DeviceCategory.PROJECTOR)
+    }
+}
 
 @HiltViewModel
 class SetupViewModel @Inject constructor(
@@ -76,9 +111,11 @@ class SetupViewModel @Inject constructor(
     private val devices: DeviceRepository,
     private val builtIn: BuiltInIrTransmitter,
     private val controllers: ControllerFactory,
+    private val discovery: AndroidTvDiscovery,
+    private val identities: TvIdentityStore,
 ) : ViewModel() {
     private val existingDeviceId: Long? = savedState.get<Long>(DEVICE_ID)?.takeIf { it > 0 }
-    private val firstStep: SetupStep
+    private var firstStep: SetupStep
 
     private val _state: MutableStateFlow<SetupState>
     val state: StateFlow<SetupState> get() = _state.asStateFlow()
@@ -90,6 +127,16 @@ class SetupViewModel @Inject constructor(
 
     /** Profiles offered for testing: a brand's, or the whole category's, or an imported file. */
     private var profiles: List<CatalogProfile> = emptyList()
+
+    /** The chosen remote's model, kept only when it says something about the user's own device. */
+    private var model = ""
+
+    private var stepBeforeTv = SetupStep.CONNECTION
+    private var tvWork: Job? = null
+    private var tvSearch: Job? = null
+    private var chosenTv: FoundTv? = null
+    private var pairing: AndroidTvPairing? = null
+    private var pairedTv: NetworkTv? = null
 
     init {
         val category = savedState.get<String>(CATEGORY)?.let { name -> DeviceCategory.entries.firstOrNull { it.name == name } }
@@ -110,6 +157,11 @@ class SetupViewModel @Inject constructor(
                     categories = catalog.categories(),
                 )
             }
+            if (device?.summary?.connection == ConnectionType.ANDROID_TV) {
+                firstStep = SetupStep.TV
+                openTvStep()
+                return@launch
+            }
             val resolved = _state.value.category ?: return@launch
             loadBrands(resolved)
             if (brandId != null) _state.value.brands.firstOrNull { it.id == brandId }?.let { selectBrand(it) }
@@ -121,7 +173,7 @@ class SetupViewModel @Inject constructor(
                     addAll(bridges.map { Transmitter(ConnectionType.TASMOTA_IR_BRIDGE, it) })
                 }
                 _state.update { s ->
-                    s.copy(transmitters = available, transmitter = s.transmitter?.takeIf { it in available } ?: available.firstOrNull())
+                    s.copy(transmitters = available, transmitter = s.transmitter?.takeIf { it in available || it == SetupState.ANDROID_TV } ?: available.firstOrNull())
                 }
             }
         }
@@ -137,7 +189,7 @@ class SetupViewModel @Inject constructor(
     }
 
     fun selectCategory(category: DeviceCategory) {
-        _state.update { it.copy(category = category, brands = emptyList(), step = SetupStep.BRAND) }
+        _state.update { it.copy(category = category, brands = emptyList(), step = SetupStep.BRAND, transmitter = it.transmitters.firstOrNull()) }
         viewModelScope.launch { loadBrands(category) }
     }
 
@@ -150,7 +202,7 @@ class SetupViewModel @Inject constructor(
         val category = _state.value.category ?: return
         viewModelScope.launch {
             profiles = catalog.profiles(category, brandId)
-            _state.update { it.copy(brandName = brandName, step = SetupStep.CONNECTION, error = null) }
+            _state.update { it.copy(brandName = brandName, otherBrandsLeft = brandId != null, step = SetupStep.CONNECTION, error = null) }
         }
     }
 
@@ -161,7 +213,7 @@ class SetupViewModel @Inject constructor(
             val outcome = withContext(Dispatchers.IO) { runCatching { readIrFile(uri, category) } }
             outcome.onSuccess { profile ->
                 profiles = listOf(profile)
-                _state.update { it.copy(brandName = "", step = SetupStep.CONNECTION, error = null) }
+                _state.update { it.copy(brandName = "", otherBrandsLeft = true, step = SetupStep.CONNECTION, error = null) }
             }.onFailure { e ->
                 _state.update { it.copy(error = e.message ?: "The file couldn't be read") }
             }
@@ -190,8 +242,104 @@ class SetupViewModel @Inject constructor(
 
     fun selectTransmitter(transmitter: Transmitter) = _state.update { it.copy(transmitter = transmitter) }
 
-    fun startTesting() = _state.update {
-        it.copy(step = SetupStep.TEST, finder = CodeFinder.of(profiles), sent = false, error = null)
+    fun startTesting() {
+        if (_state.value.transmitter == SetupState.ANDROID_TV) {
+            openTvStep()
+        } else {
+            _state.update { it.copy(step = SetupStep.TEST, finder = CodeFinder.of(profiles), sent = false, error = null) }
+        }
+    }
+
+    /** Goes to Wi-Fi pairing, whatever the brand. */
+    fun openTvStep() {
+        _state.value.step.takeIf { it != SetupStep.TV }?.let { stepBeforeTv = it }
+        _state.update { it.copy(step = SetupStep.TV, transmitter = SetupState.ANDROID_TV, tv = TvSetup(), error = null) }
+        tvSearch?.cancel()
+        tvSearch = viewModelScope.launch {
+            discovery.search().collect { found -> updateTv { it.copy(found = found) } }
+        }
+    }
+
+    private fun leaveTvStep() {
+        tvSearch?.cancel()
+        cancelPairing()
+    }
+
+    /** Asks the TV to show its code. */
+    fun pairWith(tv: FoundTv) = tvWork {
+        pairing?.close()
+        chosenTv = tv
+        pairing = AndroidTvPairing.start(tv.host, identities.get(), PHONE_NAME)
+        updateTv { it.copy(codeNeeded = true) }
+    }
+
+    fun submitCode(code: String) = tvWork {
+        val tv = chosenTv ?: return@tvWork
+        val session = pairing ?: return@tvWork
+        try {
+            session.finish(code)
+        } catch (e: TvException.PairingFailed) {
+            updateTv { it.copy(codeNeeded = false) }
+            throw e
+        }
+        // Connecting right away proves that the pairing works before anything is saved.
+        val connection = connectAfterPairing(tv)
+        connection.close()
+        finishTv(NetworkTv(tv.host, tv.name, connection.fingerprint), connection.info)
+    }
+
+    private suspend fun connectAfterPairing(tv: FoundTv): AndroidTvConnection = try {
+        AndroidTvConnection.open(tv.host, identities.get(), expectedFingerprint = null)
+    } catch (_: TvException) {
+        delay(TV_SETTLE_MS) // Some TVs need a moment to store the pairing.
+        AndroidTvConnection.open(tv.host, identities.get(), expectedFingerprint = null)
+    }
+
+    private suspend fun finishTv(tv: NetworkTv, info: TvInfo) {
+        tvSearch?.cancel()
+        if (existingDeviceId != null) {
+            devices.updateTv(existingDeviceId, tv)
+            _done.send(existingDeviceId)
+            return
+        }
+        pairedTv = tv
+        model = info.model
+        val profile = NewProfile(
+            name = "Android TV",
+            origin = "Android TV protocol",
+            status = VerificationStatus.UNTESTED,
+            buttons = ANDROID_TV_KEYS.map { (key, command) -> NewButton(key, key.label, command) },
+        )
+        _state.update {
+            it.copy(step = SetupStep.NAME, brandName = it.brandName.ifEmpty { info.vendor }, chosen = profile, tv = TvSetup())
+        }
+    }
+
+    /** Returns from entering the code to the list of TVs. */
+    fun cancelPairing() {
+        tvWork?.cancel()
+        pairing?.close()
+        pairing = null
+        updateTv { it.copy(codeNeeded = false, busy = false, error = null) }
+    }
+
+    private fun tvWork(block: suspend () -> Unit) {
+        if (tvWork?.isActive == true) return
+        updateTv { it.copy(busy = true, error = null) }
+        tvWork = viewModelScope.launch {
+            try {
+                block()
+                updateTv { it.copy(busy = false) }
+            } catch (e: TvException) {
+                updateTv { it.copy(busy = false, error = e.message) }
+            }
+        }
+    }
+
+    private fun updateTv(change: (TvSetup) -> TvSetup) = _state.update { it.copy(tv = change(it.tv)) }
+
+    override fun onCleared() {
+        pairing?.close()
     }
 
     fun chooseModel(profileId: Int) = _state.update {
@@ -205,7 +353,7 @@ class SetupViewModel @Inject constructor(
         if (current.sending) return
         _state.update { it.copy(sending = true, error = null) }
         viewModelScope.launch {
-            val result = controllers.create(transmitter.connection, transmitter.bridge).press(command.signal)
+            val result = controllers.create(transmitter.connection, transmitter.bridge, tv = null).press(command.signal)
             _state.update {
                 it.copy(
                     sending = false,
@@ -222,6 +370,16 @@ class SetupViewModel @Inject constructor(
         if (finder.isFound) accept(finder.candidate!!, confirmed = true)
     }
 
+    /** Continues with the codes of every other brand when the chosen brand's didn't work. */
+    fun tryOtherBrands() {
+        val category = _state.value.category ?: return
+        val tried = profiles.map { it.id }.toSet()
+        viewModelScope.launch {
+            profiles = catalog.profiles(category, null).filter { it.id !in tried }
+            _state.update { it.copy(finder = CodeFinder.of(profiles), otherBrandsLeft = false, sent = false, error = null) }
+        }
+    }
+
     fun restartSearch() = _state.update { it.copy(finder = it.finder?.restart(), sent = false) }
 
     /** Keeps the best remote found even though not every test passed. It stays marked as untested. */
@@ -235,13 +393,16 @@ class SetupViewModel @Inject constructor(
     }
 
     private fun accept(profile: CatalogProfile, confirmed: Boolean) {
-        _state.update { it.copy(chosen = profile, confirmedByUser = confirmed) }
+        // When searching every brand, the matching remote's model says nothing about the user's device.
+        model = if (profile.brand == _state.value.brandName) profile.model else ""
+        val chosen = newProfile(profile, confirmed)
+        _state.update { it.copy(chosen = chosen, confirmedByUser = confirmed) }
         val deviceId = existingDeviceId
         if (deviceId == null) {
             _state.update { it.copy(step = SetupStep.NAME) }
         } else {
             viewModelScope.launch {
-                devices.addProfile(deviceId, newProfile(profile, confirmed))
+                devices.addProfile(deviceId, chosen)
                 _state.value.transmitter?.let { devices.updateConnection(deviceId, it.connection, it.bridge?.id) }
                 _done.send(deviceId)
             }
@@ -258,12 +419,12 @@ class SetupViewModel @Inject constructor(
                     name = name,
                     category = checkNotNull(current.category),
                     brand = current.brandName,
-                    // When searching every brand, the matching remote's model says nothing about the user's device.
-                    model = if (profile.brand == current.brandName) profile.model else "",
+                    model = model,
                     room = room,
                     connection = transmitter.connection,
                     bridgeId = transmitter.bridge?.id,
-                    profile = newProfile(profile, current.confirmedByUser),
+                    tv = pairedTv.takeIf { transmitter.connection == ConnectionType.ANDROID_TV },
+                    profile = profile,
                 ),
             )
             _done.send(id)
@@ -280,8 +441,22 @@ class SetupViewModel @Inject constructor(
     /** Returns false when there is no earlier step and the screen should close. */
     fun back(): Boolean {
         val step = _state.value.step
+        if (step == SetupStep.TV && _state.value.tv.codeNeeded) {
+            cancelPairing()
+            return true
+        }
         if (step == firstStep) return false
-        _state.update { it.copy(step = SetupStep.entries[step.ordinal - 1], error = null) }
+        val previous = when (step) {
+            SetupStep.TV -> stepBeforeTv.also { leaveTvStep() }
+            SetupStep.NAME -> if (_state.value.transmitter == SetupState.ANDROID_TV) {
+                openTvStep()
+                return true
+            } else {
+                SetupStep.TEST
+            }
+            else -> SetupStep.entries[step.ordinal - 1]
+        }
+        _state.update { it.copy(step = previous, error = null) }
         return true
     }
 
@@ -289,6 +464,8 @@ class SetupViewModel @Inject constructor(
         const val CATEGORY = "category"
         const val BRAND_ID = "brandId"
         const val DEVICE_ID = "deviceId"
+        private const val PHONE_NAME = "Universal Remote"
+        private const val TV_SETTLE_MS = 1_500L
         const val IMPORT_ORIGIN = "Imported file"
         private const val MAX_FILE_BYTES = 1024 * 1024
         private val DEFAULT_ROOMS = listOf("Living room", "Bedroom", "Kitchen", "Office")

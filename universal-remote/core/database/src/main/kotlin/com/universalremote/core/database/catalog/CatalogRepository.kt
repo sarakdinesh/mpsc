@@ -34,7 +34,7 @@ class CatalogRepository @Inject constructor(private val dao: CatalogDao) {
         val commands = dao.commands(category, brandId).groupBy { it.profileId }
         return dao.profiles(category, brandId).mapNotNull { row ->
             val buttons = commands[row.id].orEmpty().map {
-                CatalogCommand(RemoteKey.fromName(it.key), it.label, it.signalId, it.signal.toSignal())
+                CatalogCommand(RemoteKey.fromName(it.key), it.label, it.signalId, it.signal.toIrSignal())
             }
             if (buttons.isEmpty()) return@mapNotNull null
             CatalogProfile(row.id, row.brand, row.model, row.status, row.source, buttons)

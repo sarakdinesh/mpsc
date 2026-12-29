@@ -32,8 +32,20 @@ data class DeviceEntity(
     val room: String,
     val connection: ConnectionType,
     val bridgeId: Long?,
+    /** Set only for a TV controlled over the network. */
+    @Embedded(prefix = "tv_") val tv: NetworkTv?,
     val createdAt: Long,
     val lastUsedAt: Long?,
+)
+
+/** A paired TV. All columns are set together. */
+data class NetworkTv(
+    /** Last known address. Routers hand out new ones, so [networkName] is used to find the TV again. */
+    val host: String,
+    /** The name the TV announces on the network; empty when the address was typed in. */
+    val networkName: String,
+    /** Identifies the TV's certificate, so that no other device can take its place. */
+    val fingerprint: String,
 )
 
 /** One set of codes for a device. Codes are copied from the catalog so a catalog update never changes a working remote. */

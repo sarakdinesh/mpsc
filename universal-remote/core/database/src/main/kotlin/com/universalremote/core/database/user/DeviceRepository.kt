@@ -6,7 +6,7 @@ import com.universalremote.core.model.ConnectionType
 import com.universalremote.core.model.DeviceCategory
 import com.universalremote.core.model.RemoteKey
 import com.universalremote.core.model.VerificationStatus
-import com.universalremote.protocols.ir.IrSignal
+import com.universalremote.core.model.DeviceCommand
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -27,7 +27,7 @@ data class RemoteButton(
     val key: RemoteKey?,
     val label: String,
     val favorite: Boolean,
-    val signal: IrSignal,
+    val command: DeviceCommand,
 )
 
 data class RemoteProfile(
@@ -45,6 +45,7 @@ data class Device(
     val summary: DeviceSummary,
     val model: String,
     val bridge: IrBridge?,
+    val tv: NetworkTv?,
     val profiles: List<RemoteProfile>,
 ) {
     val activeProfile: RemoteProfile? get() = profiles.firstOrNull { it.active }
@@ -57,7 +58,7 @@ data class NewProfile(
     val buttons: List<NewButton>,
 )
 
-data class NewButton(val key: RemoteKey?, val label: String, val signal: IrSignal)
+data class NewButton(val key: RemoteKey?, val label: String, val command: DeviceCommand)
 
 data class NewDevice(
     val name: String,
@@ -66,7 +67,8 @@ data class NewDevice(
     val model: String,
     val room: String,
     val connection: ConnectionType,
-    val bridgeId: Long?,
+    val bridgeId: Long? = null,
+    val tv: NetworkTv? = null,
     val profile: NewProfile,
 )
 
@@ -88,6 +90,7 @@ class DeviceRepository @Inject constructor(private val database: UserDatabase) {
                 room = new.room.trim(),
                 connection = new.connection,
                 bridgeId = new.bridgeId,
+                tv = new.tv,
                 createdAt = System.currentTimeMillis(),
                 lastUsedAt = null,
             ),
@@ -109,7 +112,7 @@ class DeviceRepository @Inject constructor(private val database: UserDatabase) {
             new.buttons.mapIndexed { i, b ->
                 RemoteButtonEntity(
                     profileId = profileId, position = i, key = b.key?.name, label = b.label, favorite = false,
-                    signal = SignalColumns.of(b.signal),
+                    signal = SignalColumns.of(b.command),
                 )
             },
         )
@@ -132,6 +135,12 @@ class DeviceRepository @Inject constructor(private val database: UserDatabase) {
 
     suspend fun updateConnection(id: Long, connection: ConnectionType, bridgeId: Long?) =
         dao.updateConnection(id, connection, bridgeId)
+
+    /** Stores the result of pairing a TV again. */
+    suspend fun updateTv(id: Long, tv: NetworkTv) = dao.updateTv(id, tv.host, tv.networkName, tv.fingerprint)
+
+    /** The router gave a TV a new address. */
+    suspend fun updateTvHost(fingerprint: String, host: String) = dao.updateTvHost(fingerprint, host)
 
     suspend fun markUsed(id: Long) = dao.updateLastUsed(id, System.currentTimeMillis())
 
@@ -160,6 +169,7 @@ class DeviceRepository @Inject constructor(private val database: UserDatabase) {
         summary = device.toSummary(),
         model = device.model,
         bridge = bridge?.let { IrBridge(it.id, it.name, it.host) },
+        tv = device.tv,
         profiles = profiles.map { (profile, buttons) ->
             RemoteProfile(
                 id = profile.id,
@@ -168,7 +178,7 @@ class DeviceRepository @Inject constructor(private val database: UserDatabase) {
                 status = profile.status,
                 active = profile.active,
                 buttons = buttons.sortedBy { it.position }.map {
-                    RemoteButton(it.id, RemoteKey.fromName(it.key), it.label, it.favorite, it.signal.toSignal())
+                    RemoteButton(it.id, RemoteKey.fromName(it.key), it.label, it.favorite, it.signal.toCommand())
                 },
             )
         },

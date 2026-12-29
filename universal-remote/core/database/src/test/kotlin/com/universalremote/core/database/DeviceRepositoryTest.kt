@@ -8,11 +8,13 @@ import com.universalremote.core.database.user.DeviceRepository
 import com.universalremote.core.database.user.NewButton
 import com.universalremote.core.database.user.NewDevice
 import com.universalremote.core.database.user.NewProfile
+import com.universalremote.core.database.user.NetworkTv
 import com.universalremote.core.database.user.UserDatabase
 import com.universalremote.core.model.ConnectionType
 import com.universalremote.core.model.DeviceCategory
 import com.universalremote.core.model.RemoteKey
 import com.universalremote.core.model.VerificationStatus
+import com.universalremote.protocols.androidtv.ANDROID_TV_KEYS
 import com.universalremote.protocols.ir.IrCode
 import com.universalremote.protocols.ir.IrProtocol
 import com.universalremote.protocols.ir.RawIr
@@ -54,7 +56,7 @@ class DeviceRepositoryTest {
     fun `a saved device keeps its buttons, order and signals`() = runTest {
         val saved = repository.device(repository.create(device())).first()!!
         assertEquals("Bedroom", saved.summary.room)
-        assertEquals(profile.buttons, saved.activeProfile!!.buttons.map { NewButton(it.key, it.label, it.signal) })
+        assertEquals(profile.buttons, saved.activeProfile!!.buttons.map { NewButton(it.key, it.label, it.command) })
     }
 
     @Test
@@ -102,5 +104,22 @@ class DeviceRepositoryTest {
         repository.deleteBridge(bridge)
         assertNull(repository.device(id).first()!!.bridge)
         assertTrue(repository.bridges.first().isEmpty())
+    }
+
+    @Test
+    fun `a Wi-Fi TV keeps its pairing and commands, and follows address changes`() = runTest {
+        val tv = NetworkTv("192.168.1.20", "Living room", "ab12")
+        val buttons = ANDROID_TV_KEYS.map { (key, command) -> NewButton(key, key.label, command) }
+        val id = repository.create(
+            device().copy(connection = ConnectionType.ANDROID_TV, tv = tv, profile = profile.copy(buttons = buttons)),
+        )
+        val saved = repository.device(id).first()!!
+        assertEquals(tv, saved.tv)
+        assertEquals(buttons, saved.activeProfile!!.buttons.map { NewButton(it.key, it.label, it.command) })
+
+        repository.updateTvHost("other", "192.168.1.99")
+        repository.updateTvHost("ab12", "192.168.1.21")
+        assertEquals("192.168.1.21", repository.device(id).first()!!.tv?.host)
+        assertNull(repository.device(repository.create(device())).first()!!.tv)
     }
 }

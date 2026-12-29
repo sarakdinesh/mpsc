@@ -14,6 +14,7 @@ core/database           Room databases and settings
 core/hardware           IR transmitters, IrDeviceController, hardware detection
 core/ui                 theme, icons, shared components
 protocols/ir            IR encoders, decoders and file formats, with no Android code
+protocols/androidtv     Android TV pairing and remote control, with no Android code
 tools/catalog           builds the IR catalog; not part of the app
 build-logic             shared Gradle configuration
 ```
@@ -25,17 +26,17 @@ a Compose screen renders an immutable state from a ViewModel, which calls reposi
 
 Every way of controlling a device implements `DeviceController`. Its result separates `Sent` (transmitted, outcome
 unknown), `Confirmed` (the device answered) and `Failed`. Infrared can only return `Sent`, so the app never claims that
-an IR command worked. A Wi-Fi TV protocol becomes a new `protocols/*` module, a `ConnectionType` and a branch in
-`ControllerFactory`; the remote screen stays the same.
+an IR command worked. A new protocol becomes a `protocols/*` module with its own `DeviceCommand`, a `ConnectionType` and a
+branch in `ControllerFactory`; the layout of the remote stays the same. Android TV was added this way.
 
 ## Offline by design
 
 - There is no server, account, analytics, advertising or crash-reporting library in the app.
 - The IR catalog is a database file inside the APK. Nothing is downloaded.
-- The only network code is the Wi-Fi IR bridge. `LanAddress` accepts private IPv4 addresses only and never resolves
+- The only network code is for Wi-Fi IR bridges and Android TVs. `LanAddress` accepts private IPv4 addresses only and never resolves
   names, so the app can't contact an internet address.
 - The network security configuration allows plain HTTP, because bridges support nothing else, and trusts no certificate
-  authority, so HTTPS connections fail.
+  authority, so HTTPS connections to websites fail. Android TV connections are encrypted and check the TV itself instead.
 - In airplane mode the phone's IR blaster works fully. A bridge needs Wi-Fi, but not internet.
 - Backups to Google's cloud are off. Copying directly to a new phone includes the user's remotes, on Android 12 and later.
 
@@ -55,7 +56,7 @@ an IR command worked. A Wi-Fi TV protocol becomes a new `protocols/*` module, a 
 
 | Table | Holds |
 |---|---|
-| `device` | name, category, brand, model, room, connection, last use |
+| `device` | name, category, brand, model, room, connection, last use; for a Wi-Fi TV its address, network name and certificate fingerprint |
 | `remote_profile` | the code sets of a device, one of them active, with origin and status |
 | `remote_button` | buttons with a **copy** of the signal, so a catalog update never changes a working remote |
 | `ir_bridge` | name and address of each Wi-Fi IR bridge |
@@ -63,8 +64,13 @@ an IR command worked. A Wi-Fi TV protocol becomes a new `protocols/*` module, a 
 Room exports both schemas to `core/database/schemas`. Changing `user.db` requires a migration and a migration test.
 Theme and vibration are stored with DataStore.
 
-This version stores no passwords or keys. When Wi-Fi TV pairing arrives, its keys must be encrypted with a key held in the
-Android Keystore.
+## Android TV security
+
+- The phone creates its own RSA key and certificate. The private key is stored encrypted with a key held in the Android
+  Keystore, and is excluded from backups and phone-to-phone copies.
+- Pairing requires the code on the TV's screen, which is derived from both certificates.
+- After pairing, the app remembers the TV's certificate fingerprint and refuses any other device at that address.
+- The TV is found by the name it announces on the network. If the router gives it a new address, the app looks it up again.
 
 ## Permissions
 
@@ -79,10 +85,9 @@ Later phases, each asked for only when the user opens the feature:
 | Feature | Permission |
 |---|---|
 | Bluetooth remotes | `BLUETOOTH_CONNECT`; `BLUETOOTH_SCAN` with `neverForLocation` (Android 12+) |
-| Finding TVs on Wi-Fi | `NEARBY_WIFI_DEVICES` or the local network permission, depending on Android version and API |
 | NFC shortcuts | `NFC` (never prompts) |
 
-Android is introducing a permission for local network access that will also cover IR bridges once the app targets the
+Android is introducing a permission for local network access that will also cover TVs and IR bridges once the app targets the
 release that enforces it. Check this before raising `targetSdk` above 36.
 
 The app will not ask for location, contacts, SMS, call logs or storage. `.ir` files are opened with the system file

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.Router
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SettingsRemote
 import androidx.compose.material.icons.rounded.TravelExplore
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -61,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.universalremote.core.database.catalog.BrandRow
+import com.universalremote.core.hardware.FoundTv
 import com.universalremote.core.model.ConnectionType
 import com.universalremote.core.model.DeviceCategory
 import com.universalremote.core.model.KeyGroup
@@ -77,10 +79,14 @@ class SetupActions(
     val selectTransmitter: (Transmitter) -> Unit = {},
     val openConnections: () -> Unit = {},
     val startTesting: () -> Unit = {},
+    val openTvStep: () -> Unit = {},
+    val pairWith: (FoundTv) -> Unit = {},
+    val submitCode: (String) -> Unit = {},
     val chooseModel: (Int) -> Unit = {},
     val sendTest: () -> Unit = {},
     val answer: (Boolean) -> Unit = {},
     val restartSearch: () -> Unit = {},
+    val tryOtherBrands: () -> Unit = {},
     val acceptPartialMatch: () -> Unit = {},
     val skipTests: () -> Unit = {},
     val save: (String, String) -> Unit = { _, _ -> },
@@ -112,10 +118,14 @@ fun SetupRoute(
                 selectTransmitter = viewModel::selectTransmitter,
                 openConnections = onOpenConnections,
                 startTesting = viewModel::startTesting,
+                openTvStep = viewModel::openTvStep,
+                pairWith = viewModel::pairWith,
+                submitCode = viewModel::submitCode,
                 chooseModel = viewModel::chooseModel,
                 sendTest = viewModel::sendTest,
                 answer = viewModel::answer,
                 restartSearch = viewModel::restartSearch,
+                tryOtherBrands = viewModel::tryOtherBrands,
                 acceptPartialMatch = viewModel::acceptPartialMatch,
                 skipTests = viewModel::skipTests,
                 save = viewModel::save,
@@ -131,6 +141,7 @@ fun SetupScreen(state: SetupState, actions: SetupActions, onBack: () -> Unit) {
         SetupStep.BRAND -> state.existingDeviceName?.let { "New codes for $it" } ?: "Choose the brand"
         SetupStep.CONNECTION -> "How should it connect?"
         SetupStep.TEST -> "Find the right codes"
+        SetupStep.TV -> if (state.tv.codeNeeded) "Enter the code on the TV" else "Find your TV"
         SetupStep.NAME -> "Name this remote"
     }
     Scaffold(topBar = { AppTopBar(title = title, onBack = onBack) }) { padding ->
@@ -148,6 +159,7 @@ fun SetupScreen(state: SetupState, actions: SetupActions, onBack: () -> Unit) {
                         SetupStep.BRAND -> BrandStep(state, actions, width)
                         SetupStep.CONNECTION -> ConnectionStep(state, actions, width)
                         SetupStep.TEST -> TestStep(state, actions, width)
+                        SetupStep.TV -> TvStep(state.tv, actions, width)
                         SetupStep.NAME -> NameStep(state, actions, width)
                     }
                 }
@@ -156,7 +168,7 @@ fun SetupScreen(state: SetupState, actions: SetupActions, onBack: () -> Unit) {
     }
 }
 
-private val stepPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp)
+internal val stepPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp)
 
 @Composable
 private fun CategoryStep(state: SetupState, actions: SetupActions, modifier: Modifier) {
@@ -189,6 +201,16 @@ private fun BrandStep(state: SetupState, actions: SetupActions, modifier: Modifi
             )
         }
         if (state.error != null) item(key = "error") { ErrorText(state.error) }
+        if (state.canUseWifi) {
+            item(key = "wifi") {
+                InfoRow(
+                    title = "Android TV or Google TV",
+                    subtitle = "Any brand, over Wi-Fi. No infrared needed.",
+                    icon = Icons.Rounded.Wifi,
+                    onClick = actions.openTvStep,
+                )
+            }
+        }
         items(matches, key = { it.id }) { brand ->
             InfoRow(title = brand.name, subtitle = count(brand.profiles, "remote"), onClick = { actions.selectBrand(brand) })
         }
@@ -221,14 +243,19 @@ private fun ConnectionStep(state: SetupState, actions: SetupActions, modifier: M
         modifier.verticalScroll(rememberScrollState()).padding(stepPadding),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        state.transmitters.forEach { transmitter ->
+        state.connections.forEach { transmitter ->
             InfoRow(
-                title = transmitter.name,
+                title = if (transmitter == SetupState.ANDROID_TV) "Wi-Fi, for Android TV or Google TV" else transmitter.name,
                 subtitle = when (transmitter.connection) {
                     ConnectionType.BUILT_IN_IR -> "Built into this phone. Point the top edge at the appliance."
                     ConnectionType.TASMOTA_IR_BRIDGE -> "Wi-Fi IR bridge at ${transmitter.bridge?.host}"
+                    ConnectionType.ANDROID_TV -> "No infrared needed. Choose this if your TV has the Google Play Store."
                 },
-                icon = if (transmitter.bridge == null) Icons.Rounded.SettingsRemote else Icons.Rounded.Router,
+                icon = when (transmitter.connection) {
+                    ConnectionType.BUILT_IN_IR -> Icons.Rounded.SettingsRemote
+                    ConnectionType.TASMOTA_IR_BRIDGE -> Icons.Rounded.Router
+                    ConnectionType.ANDROID_TV -> Icons.Rounded.Wifi
+                },
                 onClick = { actions.selectTransmitter(transmitter) },
                 trailing = { RadioButton(selected = transmitter == state.transmitter, onClick = null) },
             )
@@ -258,7 +285,7 @@ private fun TestStep(state: SetupState, actions: SetupActions, modifier: Modifie
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         if (test == null) {
-            if (finder.candidate == null) NothingLeft(finder, actions)
+            if (finder.candidate == null) NothingLeft(state, finder, actions)
             return@Column
         }
 
@@ -335,7 +362,7 @@ private fun TestStep(state: SetupState, actions: SetupActions, modifier: Modifie
 }
 
 @Composable
-private fun NothingLeft(finder: CodeFinder, actions: SetupActions) {
+private fun NothingLeft(state: SetupState, finder: CodeFinder, actions: SetupActions) {
     if (finder.partialMatch != null) {
         Text("Only some buttons matched", style = MaterialTheme.typography.titleLarge)
         Text("At least one button worked, but no remote passed every test. You can save the closest one.", textAlign = TextAlign.Center)
@@ -347,6 +374,12 @@ private fun NothingLeft(finder: CodeFinder, actions: SetupActions) {
                 "closer, point directly at it and make sure nothing blocks its sensor.",
             textAlign = TextAlign.Center,
         )
+    }
+    if (state.otherBrandsLeft) {
+        Button(onClick = actions.tryOtherBrands, Modifier.fillMaxWidth()) { Text("Try codes from other brands") }
+    }
+    if (state.canUseWifi) {
+        OutlinedButton(onClick = actions.openTvStep, Modifier.fillMaxWidth()) { Text("Connect over Wi-Fi (Android TV)") }
     }
     OutlinedButton(onClick = actions.restartSearch, Modifier.fillMaxWidth()) { Text("Start over") }
 }
@@ -366,7 +399,7 @@ private fun NameStep(state: SetupState, actions: SetupActions, modifier: Modifie
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             state.rooms.forEach { FilterChip(selected = it == room, onClick = { room = it }, label = { Text(it) }) }
         }
-        if (!state.confirmedByUser) {
+        if (!state.confirmedByUser && state.transmitter != SetupState.ANDROID_TV) {
             Text(
                 "These codes are saved as untested. You can switch to others at any time.",
                 style = MaterialTheme.typography.bodyMedium,
@@ -380,6 +413,6 @@ private fun NameStep(state: SetupState, actions: SetupActions, modifier: Modifie
 }
 
 @Composable
-private fun ErrorText(text: String) = Text(text, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+internal fun ErrorText(text: String) = Text(text, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
 
 internal fun count(n: Int, noun: String) = if (n == 1) "1 $noun" else "$n ${noun}s"

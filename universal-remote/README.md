@@ -1,16 +1,18 @@
 # Universal Remote
 
-A native Android remote control that works entirely offline: no server, account, ads or analytics. This first version
-controls appliances by **infrared**, through the phone's own IR blaster or a Wi-Fi IR bridge at home.
+A native Android remote control that works entirely offline: no server, account, ads or analytics. It controls
+Android TVs and Google TVs over **Wi-Fi**, and other appliances by **infrared**, through the phone's own IR blaster or a
+Wi-Fi IR bridge.
 
-**Status: 0.1.0, phases 1 and 2 of the [roadmap](docs/ROADMAP.md).** It passes its automated tests and runs on an Android 14 emulator, but it has not been
-tried with a physical IR blaster, bridge or appliance yet.
+**Status: 0.2.0, phases 1 and 2 and the start of phase 3 of the [roadmap](docs/ROADMAP.md).** It passes its automated
+tests and runs on an Android 14 emulator. No real appliance has been confirmed working yet.
 
 | Works now | Not built yet |
 |---|---|
 | TVs, set-top and streaming boxes, projectors, audio, disc players, fans, lights | ACs, fridges, washers |
-| Setup that sends a test code, asks whether it worked, and moves on to the next | TV control over Wi-Fi (Android TV, Samsung, LG, Roku...) |
-| 233 remotes from 110 brands, plus import of `.ir` files | Bluetooth, NFC, scenes, custom layouts |
+| Android TV and Google TV of any brand over Wi-Fi, paired with a code on the TV | |
+| Setup that sends a test code, asks whether it worked, and moves on to the next | Samsung, LG and Roku TVs over Wi-Fi |
+| 233 infrared remotes from 110 brands, plus import of `.ir` files | Bluetooth, NFC, scenes, custom layouts |
 | Several code sets per device, rooms, favourites, light and dark themes | Translations: the text is English only |
 
 ## Documentation

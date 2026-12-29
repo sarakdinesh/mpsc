@@ -7,4 +7,7 @@ enum class ConnectionType(val displayName: String) {
 
     /** An IR transmitter on the local network running Tasmota firmware. */
     TASMOTA_IR_BRIDGE("Wi-Fi IR bridge"),
+
+    /** An Android TV or Google TV, controlled directly over the local network. */
+    ANDROID_TV("Wi-Fi"),
 }

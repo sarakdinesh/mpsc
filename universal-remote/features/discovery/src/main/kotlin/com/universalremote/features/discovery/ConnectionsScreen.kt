@@ -96,13 +96,13 @@ fun ConnectionsScreen(
 
                 SectionTitle("Other hardware on this phone", Modifier.padding(top = 16.dp))
                 Text(
-                    "This version controls appliances by infrared only. It doesn't use Bluetooth or NFC yet.",
+                    "Android TVs are controlled over Wi-Fi and everything else by infrared. Bluetooth and NFC aren't used yet.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 StatusRow(
                     Icons.Rounded.Wifi, "Wi-Fi",
-                    if (report.onLocalNetwork) "Connected. Used for Wi-Fi IR bridges." else "Not connected. Only needed for Wi-Fi IR bridges.",
+                    if (report.onLocalNetwork) "Connected. Used for Android TVs and Wi-Fi IR bridges." else "Not connected. Needed for Android TVs and Wi-Fi IR bridges.",
                     if (report.onLocalNetwork) Status.READY else Status.OFF,
                 )
                 StatusRow(

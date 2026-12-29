@@ -1,7 +1,9 @@
 package com.universalremote.protocols.ir
 
+import com.universalremote.core.model.DeviceCommand
+
 /** A button's infrared code, either as protocol fields or as raw timings when no known protocol describes it. */
-sealed interface IrSignal {
+sealed interface IrSignal : DeviceCommand {
     val carrierHz: Int
 }
 

@@ -3,6 +3,7 @@ package com.universalremote.features.devices
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +19,7 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Router
 import androidx.compose.material.icons.rounded.SettingsRemote
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -176,44 +178,13 @@ fun EditDeviceScreen(
                 OutlinedTextField(room, { room = it }, Modifier.fillMaxWidth(), label = { Text("Room") }, singleLine = true)
 
                 SectionTitle("Sends through", Modifier.padding(top = 12.dp))
-                state.transmitters.forEach { t ->
-                    InfoRow(
-                        title = t.name,
-                        icon = if (t.bridge == null) Icons.Rounded.SettingsRemote else Icons.Rounded.Router,
-                        onClick = { onTransmitter(t) },
-                        trailing = {
-                            RadioButton(
-                                selected = t.connection == device.summary.connection && t.bridge?.id == device.bridge?.id,
-                                onClick = null,
-                            )
-                        },
-                    )
+                val tv = device.tv
+                if (tv != null) {
+                    InfoRow(title = "Wi-Fi", subtitle = "Android TV at ${tv.host}", icon = Icons.Rounded.Wifi)
+                    OutlinedButton(onClick = onFindCodes, Modifier.fillMaxWidth()) { Text("Pair again") }
+                } else {
+                    CodesAndTransmitters(state, onTransmitter, onActivate, onDeleteProfile, onVerified, onFindCodes)
                 }
-                if (state.transmitters.isEmpty()) Text("No transmitter is available. Add one under Connections.")
-
-                SectionTitle("Code sets", Modifier.padding(top = 12.dp))
-                device.profiles.forEach { profile ->
-                    InfoRow(
-                        title = profile.name,
-                        subtitle = "${count(profile.buttons.size, "button")} · ${profile.status.displayName} · ${profile.origin}",
-                        onClick = { onActivate(profile) },
-                        trailing = {
-                            if (!profile.active) {
-                                IconButton(onClick = { onDeleteProfile(profile) }) {
-                                    Icon(Icons.Rounded.Delete, contentDescription = "Delete ${profile.name}")
-                                }
-                            }
-                            RadioButton(selected = profile.active, onClick = null)
-                        },
-                    )
-                }
-                device.activeProfile?.let { profile ->
-                    val verified = profile.status == VerificationStatus.USER_VERIFIED
-                    TextButton(onClick = { onVerified(profile, !verified) }) {
-                        Text(if (verified) "Mark as untested" else "I checked these codes and they work")
-                    }
-                }
-                OutlinedButton(onClick = onFindCodes, Modifier.fillMaxWidth()) { Text("Find other codes") }
 
                 val buttons = device.activeProfile?.buttons.orEmpty()
                 if (buttons.isNotEmpty()) {
@@ -258,4 +229,55 @@ fun EditDeviceScreen(
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
         )
     }
+}
+
+/** The choices that only infrared remotes have. */
+@Composable
+private fun ColumnScope.CodesAndTransmitters(
+    state: EditDeviceState,
+    onTransmitter: (Transmitter) -> Unit,
+    onActivate: (RemoteProfile) -> Unit,
+    onDeleteProfile: (RemoteProfile) -> Unit,
+    onVerified: (RemoteProfile, Boolean) -> Unit,
+    onFindCodes: () -> Unit,
+) {
+    val device = state.device
+    state.transmitters.forEach { t ->
+        InfoRow(
+            title = t.name,
+            icon = if (t.bridge == null) Icons.Rounded.SettingsRemote else Icons.Rounded.Router,
+            onClick = { onTransmitter(t) },
+            trailing = {
+                RadioButton(
+                    selected = t.connection == device.summary.connection && t.bridge?.id == device.bridge?.id,
+                    onClick = null,
+                )
+            },
+        )
+    }
+    if (state.transmitters.isEmpty()) Text("No transmitter is available. Add one under Connections.")
+
+    SectionTitle("Code sets", Modifier.padding(top = 12.dp))
+    device.profiles.forEach { profile ->
+        InfoRow(
+            title = profile.name,
+            subtitle = "${count(profile.buttons.size, "button")} · ${profile.status.displayName} · ${profile.origin}",
+            onClick = { onActivate(profile) },
+            trailing = {
+                if (!profile.active) {
+                    IconButton(onClick = { onDeleteProfile(profile) }) {
+                        Icon(Icons.Rounded.Delete, contentDescription = "Delete ${profile.name}")
+                    }
+                }
+                RadioButton(selected = profile.active, onClick = null)
+            },
+        )
+    }
+    device.activeProfile?.let { profile ->
+        val verified = profile.status == VerificationStatus.USER_VERIFIED
+        TextButton(onClick = { onVerified(profile, !verified) }) {
+            Text(if (verified) "Mark as untested" else "I checked these codes and they work")
+        }
+    }
+    OutlinedButton(onClick = onFindCodes, Modifier.fillMaxWidth()) { Text("Find other codes") }
 }
