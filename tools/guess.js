@@ -70,10 +70,20 @@ const sameAsPY = q => SKIP.has(q.m.i) || (PYL[q.s] || []).some(b => { if (b.t ==
   const k = ov(q.sw, b.sw), c = k / Math.max(1, Math.min(q.sw.size, b.sw.size)), j = k / Math.max(1, q.sw.size + b.sw.size - k);
   const ans = q.at === b.at || (q.aw.size && ov(q.aw, b.aw) / Math.min(q.aw.size, b.aw.size || 1) >= 0.99);
   return j >= 0.75 && q.sw.size > 2 && !["mat", "rea"].includes(q.s) || ans && (j >= 0.5 || c >= 0.75 && k >= 2) });
+// trend: [धडा, एकूण प्रश्न, किती पेपरमध्ये, अलीकडच्या 7 पेपरमधील प्रश्न, 7 पैकी किती पेपरमध्ये]; क्रम अलीकडच्या 7 नुसार
+const REC7 = new Set(["2021", "2022", "2022-gb", "2023-bc", "2024", "2024-gb", "2026"]), N7 = {}, P7 = {};
+all.filter(q => isPY(q.m) && !q.m.c && REC7.has(pk(q.m))).forEach(q => { N7[q.l] = (N7[q.l] || 0) + 1; (P7[q.l] = P7[q.l] || new Set()).add(pk(q.m)) });
+const trend = {}; for (const [s] of ORDER) trend[s] = lessonsOf(s).filter(l => NQ[l]).map(l => [l, NQ[l], PAP[l].size, N7[l] || 0, P7[l] ? P7[l].size : 0]).sort((a, b) => b[3] - a[3] || b[1] - a[1]);
+// ---- node tools/guess.js trend: फक्त कल-तक्ता नव्याने (पेपर बदलत नाहीत) ----
+if (process.argv[2] === "trend") {
+  const f = path.join(ROOT, "guess.js"), t = fs.readFileSync(f, "utf8");
+  fs.writeFileSync(f, t.replace(/\ntrend:.*\n/, "\ntrend:" + JSON.stringify(trend) + ",\n").replace("किती पेपरमध्ये आला]. fmt", "किती पेपरमध्ये आला, 2021–2026 च्या 7 पेपरमधील प्रश्न, 7 पैकी किती पेपरमध्ये]. fmt"));
+  console.log("trend", Object.values(trend).flat().length); process.exit(0);
+}
 // ---- node tools/guess.js tune: प्रकाशित पेपर नव्याने न बनवता फक्त अदलाबदल ----
 // 2021–2026 च्या 7 पेपरमधील (गट-क/ब) धड्यांचे वजन व प्रश्नप्रकार यांच्या जवळ नेते. आधी सोडवलेल्या पेपरची कळ व बहुतेक प्रश्न तसेच राहतात.
 if (process.argv[2] === "tune") {
-  const OLD = ld("guess.js", "GP"), PP = OLD.P.map(p => p.slice()), REC = new Set(["2021", "2022", "2022-gb", "2023-bc", "2024", "2024-gb", "2026"]);
+  const OLD = ld("guess.js", "GP"), PP = OLD.P.map(p => p.slice()), REC = REC7;
   const usedId = new Set(PP.flat()), n7 = {}, dup = new Set(), fr = {}; let sw = 0;
   all.filter(q => isPY(q.m) && REC.has(pk(q.m)) && !dup.has(pk(q.m) + q.m.n) && dup.add(pk(q.m) + q.m.n)).forEach(q => { n7[q.l] = (n7[q.l] || 0) + 1; const s = secOf(q); (fr[s] = fr[s] || { n: 0, dir: 0, vid: 0, neg: 0, jod: 0 }).n++; fr[s][q.f]++ });
   for (const [s, c] of ORDER) {
@@ -142,13 +152,12 @@ for (const [s, c] of ORDER) {
       sec.push(...nw); sec.sort((a, b) => ls.indexOf(byId[a].l) - ls.indexOf(byId[b].l) || hsh(a) - hsh(b)); p.splice(at, c, ...sec);
     }) } at += c } }
 if (process.exitCode) { console.error("प्रश्न कमी; guess.js बदलले नाही"); process.exit(1) }
-const trend = {}; for (const [s] of ORDER) trend[s] = lessonsOf(s).filter(l => NQ[l]).map(l => [l, NQ[l], PAP[l].size]).sort((a, b) => b[1] - a[1]);
 const today = new Date().toISOString().slice(0, 10);
 const FP = Object.fromEntries(ORDER.map(([s]) => [s, ["dir", "vid", "neg", "jod"].map(f => Math.round(FR[s][f] * 100))]));
 const out = `/* गट-क सराव: जानेवारी 2027 पूर्वपरीक्षेसाठी ${NP} अंदाज प्रश्नपत्रिका (आयोगाची नव्हे, फक्त सरावासाठी)
  * tools/guess.js ने ॲपमधील ${papers.size} मूळ पूर्वपरीक्षा प्रश्नपत्रिकांच्या विश्लेषणावरून बनवल्या (शेवटची भर ${today}).
  * P = प्रत्येक पेपरचे 100 प्रश्न-ID (questions.js / current-affairs.js मधील स्थिर ID), मूळ पेपरच्या विभाग-क्रमाने.
- * trend = विषयनिहाय [धडा, मागील पेपरमधील एकूण प्रश्न, किती पेपरमध्ये आला]. fmt = विषयनिहाय मागील पेपरमधील
+ * trend = विषयनिहाय [धडा, मागील पेपरमधील एकूण प्रश्न, किती पेपरमध्ये आला, 2021–2026 च्या 7 पेपरमधील प्रश्न, 7 पैकी किती पेपरमध्ये]. fmt = विषयनिहाय मागील पेपरमधील
  * [थेट, विधाने, 'चुकीचे कोणते', जोड्या] यांचे %. pf = पेपरनुसार तेच चार प्रकार. एकही प्रश्न आयोगाच्या जुन्या पेपरमधील नाही. */
 const GP={made:"${today}",np:${papers.size},order:${JSON.stringify(ORDER)},
 fmt:${JSON.stringify(FP)},

@@ -226,7 +226,7 @@ if(!ME)document.documentElement.classList.add("locked");
  <label class="small" style="display:flex;gap:8px;align-items:center"><input id="lgs" type="checkbox" style="width:auto;margin:0">पासवर्ड दाखवा</label>
  <div id="lgm" role="alert"></div>
  <button class="btn pri" type="submit">लॉगिन</button>
- <p class="small">आवृत्ती 56</p>
+ <p class="small">आवृत्ती 57</p>
 </form></div>
 <header><b>गट-क सराव</b><span class="hr"><span>परीक्षेला <b id="dl" style="font-size:16px"></b> दिवस</span><button id="lgout" type="button">लॉगआउट</button></span></header>
 <a id="gpbar" class="noprint" href="#guess"><span>🔮 <b>Guess Papers</b> · अंदाज प्रश्नपत्रिका</span><i id="gpn"></i></a>
@@ -261,7 +261,7 @@ if(!ME)document.documentElement.classList.add("locked");
 </script>
 <script src="questions.js?v=29"></script>
 <script src="current-affairs.js?v=14"></script>
-<script src="guess.js?v=6"></script>
+<script src="guess.js?v=7"></script>
 <script src="academy.js?v=1"></script>
 <script src="ref.js?v=1"></script>
 <script src="schemes.js?v=1"></script>
@@ -3532,7 +3532,7 @@ const acTiles=()=>{const ss=store.get("sets",{});return `<div class="grid">${Arr
 const gpList=()=>{const ss=store.get("sets",{}),K=Array.from({length:NGP},(_,k)=>k+1),nx=K.find(k=>!ss["gn"+k]);return `<ul class="gpl">${K.map(k=>{const r=ss["gn"+k];return `<li><div><b>अंदाज पेपर ${k}</b><small>${r?`✓ मागील: ${fmt(r.sc)}/${r.n}${r.d?" · "+esc(String(r.d)):""}`:(k===nx?"पुढचा पेपर":"100 प्रश्न · 60 मिनिटे")}</small></div><button class="btn sm ${k===nx?"pri":""}" data-gp="gn${k}" aria-label="अंदाज पेपर ${k} ${r?"पुन्हा द्या":"सोडवा"}">${r?"पुन्हा":"सोडवा"}</button><a class="btn sm" href="#pq-gn${k}" aria-label="अंदाज पेपर ${k} प्रिंट किंवा PDF">🖨 PDF</a></li>`}).join("")}</ul>`};
 function vGuess(){
   if(!GPOK){main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>अंदाज प्रश्नपत्रिका</h1><p class="lead">guess.js लोड झाले नाही. इंटरनेट चालू करून पान पुन्हा उघडा.</p>`;return}
-  const tr=GP.trend||{},rows=s=>(tr[s]||[]).map(([l,n,pp])=>{const t=LX[l]?LX[l].t:l,mx=(tr[s][0]||[0,1])[1];return `<tr><td><a href="#l-${l}">${esc(t)}</a><div style="height:6px;background:var(--line);border-radius:3px;margin-top:3px"><div style="height:6px;width:${Math.round(100*n/mx)}%;background:${SN[s==="geo"&&LX[l]&&LX[l].s==="gk"?"gk":s].c};border-radius:3px"></div></div></td><td class="n">${n}</td><td class="n">${pp}/${GP.np}</td></tr>`}).join("");
+  const tr=GP.trend||{},rows=s=>(tr[s]||[]).map(([l,n,pp,n7=0,p7=0])=>{const t=LX[l]?LX[l].t:l,mx=(tr[s][0]||[])[3]||1;return `<tr><td><a href="#l-${l}">${esc(t)}</a><div style="height:6px;background:var(--line);border-radius:3px;margin-top:3px"><div style="height:6px;width:${Math.round(100*n7/mx)}%;background:${SN[s==="geo"&&LX[l]&&LX[l].s==="gk"?"gk":s].c};border-radius:3px"></div></div></td><td class="n"><b>${n7}</b><br><span class="small">${p7}/7</span></td><td class="n">${n}<br><span class="small">${pp}/${GP.np}</span></td></tr>`}).join("");
   main.innerHTML=`<a class="back" href="#mock">‹ मॉक</a><h1>🔮 Guess Papers: ${NGP} अंदाज प्रश्नपत्रिका</h1>
   <p class="lead">जानेवारी 2027 साठी. प्रत्येकी 100 प्रश्न · 60 मिनिटे · −0.25. ${(()=>{const v=Object.entries(store.get("sets",{})).filter(([k])=>/^gn\d+$/.test(k)).map(x=>x[1]);return v.length?`दिलेले: <b>${v.length}/${NGP}</b> · सरासरी ${fmt(Math.round(v.reduce((a,r)=>a+r.sc,0)/v.length*4)/4)} · सर्वोत्तम ${fmt(Math.max(...v.map(r=>r.sc)))}`:"अजून एकही दिलेला नाही."})()}</p>
   <div class="exp r">⚠ या आयोगाच्या प्रश्नपत्रिका नाहीत आणि परीक्षेत हेच प्रश्न येतील असा दावा नाही. मागील पेपरमध्ये कोणते घटक किती वेळा विचारले गेले यावरून बनवलेले हे सराव पेपर आहेत.</div>
@@ -3551,8 +3551,8 @@ function vGuess(){
   <li><b>चालू घडामोडी फक्त 2026 च्या.</b> 25 पेपरमध्ये एकही प्रश्न पुन्हा नाही; प्रत्येक पेपरमध्ये उत्तरे 1–4 मध्ये समान वाटलेली.</li></ul>
   <div class="scroll"><table class="t"><thead><tr><th>प्रश्न क्र.</th><th>विभाग</th><th>प्रश्न</th></tr></thead><tbody>${GPRNG.map(([s,r])=>`<tr><td>${r}</td><td>${SN[s].name}${s==="geo"?" (+ महाराष्ट्र विशेष)":""}</td><td class="n">${(GP.order.find(x=>x[0]===s)||[0,0])[1]}</td></tr>`).join("")}</tbody></table></div>
   </details>
-  <h2>मागील पेपरमधील घटकनिहाय कल</h2><p class="small">प्रत्येक विषयात घटक, त्यावर मागील पेपरमध्ये आलेले एकूण मूळ प्रश्न (ॲपमध्ये असलेले) आणि ${GP.np} पैकी किती पेपरमध्ये तो घटक आला. वरचे घटक आधी पक्के करा.</p>
-  ${GPRNG.map(([s])=>tr[s]&&tr[s].length?`<details class="box"><summary>${SN[s].name}</summary><div class="scroll"><table class="t"><thead><tr><th>घटक</th><th>प्रश्न</th><th>पेपर</th></tr></thead><tbody>${rows(s)}</tbody></table></div></details>`:"").join("")}`;
+  <h2>मागील पेपरमधील घटकनिहाय कल</h2><p class="small"><b>अलीकडचे 7 पेपर</b> म्हणजे 2021 ते जानेवारी 2026 (गट-क व गट-ब). यादी त्यानुसार लावली आहे; <b>वरचे घटक आधी पक्के करा.</b> मोठा आकडा = आलेले मूळ प्रश्न (ॲपमध्ये असलेले), खालचा = किती पेपरमध्ये तो घटक आला. "सर्व ${GP.np}" मध्ये 2011 पासूनचे जुने पेपरही आहेत.</p>
+  ${GPRNG.map(([s])=>tr[s]&&tr[s].length?`<details class="box"><summary>${SN[s].name}</summary>${s==="ca"?`<p class="small">धड्यांची नावे 2026 ची आहेत; आकडे जुन्या पेपरमधील त्याच प्रकारच्या प्रश्नांचे आहेत.</p>`:""}<div class="scroll"><table class="t"><thead><tr><th>घटक</th><th class="n">अलीकडचे 7</th><th class="n">सर्व ${GP.np}</th></tr></thead><tbody>${rows(s)}</tbody></table></div></details>`:"").join("")}`;
   main.querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>runSet(b.dataset.gp))}
 const setBtns=(pre,N)=>{const ss=store.get("sets",{});return `<div class="og">${Array.from({length:N},(_,k)=>{const r=ss[pre+(k+1)];return `<button class="ob ${r?"f":""}" data-set="${pre+(k+1)}" title="${r?fmt(r.sc)+"/"+r.n+" · "+r.d:"अजून दिली नाही"}">${k+1}</button>`}).join("")}</div>`};
 function runSet(key){const ss=store.get("sets",{});let m;
