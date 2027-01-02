@@ -1,5 +1,7 @@
 package com.universalremote.features.devices
 
+import android.content.Intent
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,12 +23,14 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
@@ -37,14 +41,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.universalremote.core.hardware.FoundTv
 import com.universalremote.core.hardware.LanAddress
+import com.universalremote.core.hardware.LocalAddress
+import com.universalremote.core.hardware.NetworkReport
 import com.universalremote.core.ui.InfoRow
 import com.universalremote.core.ui.SectionTitle
 import com.universalremote.protocols.androidtv.AndroidTvPairing
 
 @Composable
 internal fun TvStep(tv: TvSetup, actions: SetupActions, modifier: Modifier) {
+    val scroll = rememberScrollState()
+    // The report is shown first, but the button that asks for it is at the end.
+    LaunchedEffect(tv.report) { if (tv.report != null) scroll.animateScrollTo(0) }
     Column(
-        modifier.verticalScroll(rememberScrollState()).padding(stepPadding),
+        modifier.verticalScroll(scroll).padding(stepPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (tv.codeNeeded) EnterCode(tv, actions) else ChooseTv(tv, actions)
@@ -56,6 +65,7 @@ private fun ChooseTv(tv: TvSetup, actions: SetupActions) {
     var address by rememberSaveable { mutableStateOf("") }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
 
+    if (tv.report != null) ReportCard(tv.report)
     Text("Turn the TV on and connect it to the same Wi-Fi as this phone. It will show a code to enter here.")
     if (tv.error != null) ErrorText(tv.error)
     val phone = tv.search.phoneAddress
@@ -80,7 +90,7 @@ private fun ChooseTv(tv: TvSetup, actions: SetupActions) {
     SectionTitle("TV not in the list?", Modifier.padding(top = 16.dp))
     Text(
         "Enter its IP address. On the TV, look under Settings, Network, and then your Wi-Fi's name." +
-            phone?.let { " It should start with ${it.substringBeforeLast('.')}." }.orEmpty(),
+            phone?.commonStart?.let { " It should start with $it." }.orEmpty(),
         style = MaterialTheme.typography.bodyMedium,
         color = quiet,
     )
@@ -99,18 +109,45 @@ private fun ChooseTv(tv: TvSetup, actions: SetupActions) {
         modifier = Modifier.fillMaxWidth(),
         enabled = host != null && !tv.busy,
     ) { Text("Connect") }
+
+    SectionTitle("Still not working?", Modifier.padding(top = 16.dp))
+    Text(
+        "The check shows which devices answer and what kind of remote control they offer. Enter the TV's IP address above " +
+            "first to have it checked thoroughly. Nothing leaves your phone unless you share the report.",
+        style = MaterialTheme.typography.bodyMedium,
+        color = quiet,
+    )
+    OutlinedButton({ actions.checkNetwork(host?.ip) }, Modifier.fillMaxWidth(), enabled = !tv.checking && !tv.busy) {
+        Text(if (tv.checking) "Checking… this can take two minutes" else "Check my network")
+    }
 }
 
 /** Everything on the phone's network was checked, so the cause is almost always one of these. */
 @Composable
-private fun NothingFound(phoneAddress: String) {
+private fun NothingFound(phone: LocalAddress) {
     Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.tertiaryContainer) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("No Android TV found yet", style = MaterialTheme.typography.titleMedium)
-            Text("This phone's address is $phoneAddress. Check on the TV:")
+            Text("This phone's address is ${phone.ip}. Check on the TV:")
             Text("1. It uses the same Wi-Fi name as this phone, not a guest network or mobile data.")
-            Text("2. Its IP address starts with ${phoneAddress.substringBeforeLast('.')}. If not, it's on another network.")
-            Text("3. In the Play Store, \"Android TV Remote Service\" is installed and up to date. Then restart the TV.")
+            Text("2. In the Play Store, \"Android TV Remote Service\" is installed and up to date. Then restart the TV.")
+        }
+    }
+}
+
+@Composable
+private fun ReportCard(report: NetworkReport) {
+    val context = LocalContext.current
+    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(report.verdict, style = MaterialTheme.typography.titleMedium)
+            Button(onClick = {
+                val text = "Universal Remote network check\n${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}\n" +
+                    "${report.verdict}\n${report.details}"
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                context.startActivity(Intent.createChooser(send, null))
+            }) { Text("Share this report") }
+            Text(report.details, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

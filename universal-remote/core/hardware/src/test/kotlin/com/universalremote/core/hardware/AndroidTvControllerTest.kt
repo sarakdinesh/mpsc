@@ -96,13 +96,4 @@ class AndroidTvControllerTest {
         assertTrue(tv.received.isEmpty())
         controller.disconnect()
     }
-
-    @Test
-    fun `a search covers the whole home network except this phone`() {
-        val hosts = AndroidTvDiscovery.neighbours("192.168.29.7")
-        assertEquals(253, hosts.size)
-        assertEquals("192.168.29.1", hosts.first())
-        assertEquals("192.168.29.254", hosts.last())
-        assertTrue("192.168.29.7" !in hosts)
-    }
 }

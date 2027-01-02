@@ -22,7 +22,7 @@
 
 **Limits of this version**
 - No real appliance has been confirmed working yet. The Android TV part was tested against two simulated TVs.
-- With 0.2.0, one user's Thomson Android TV was never found over Wi-Fi. 0.2.1 adds a second way to search; not confirmed yet.
+- With 0.2.0, one user's Thomson Android TV was never found over Wi-Fi. 0.2.1 didn't find it either, and the TV may not run Android TV at all. 0.2.2 adds a network check to find out.
 - One user reported that the only Thomson code doesn't control their Thomson Android TV, although it does obey infrared.
 - Several popular Indian TV brands and all Indian DTH boxes have no codes. See [Compatibility](COMPATIBILITY.md).
 - Text is English only and written in the code, so translation needs it moved to resources first.

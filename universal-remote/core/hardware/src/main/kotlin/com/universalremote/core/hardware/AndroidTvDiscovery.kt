@@ -32,7 +32,7 @@ data class FoundTv(val name: String, val host: String)
 data class TvSearch(
     val found: List<FoundTv> = emptyList(),
     /** Null when the phone isn't on a home network, in which case no TV can be found. */
-    val phoneAddress: String? = null,
+    val phoneAddress: LocalAddress? = null,
     /** Every address was checked at least once. */
     val checkedAll: Boolean = false,
 )
@@ -65,7 +65,7 @@ class AndroidTvDiscovery @Inject constructor(
         while (true) {
             phoneAddress = network.phoneAddress()
             // TVs already found are left alone, so that a search never disturbs pairing.
-            phoneAddress?.let { own -> scan(neighbours(own) - hosts).collect { host -> if (hosts.add(host)) publish() } }
+            phoneAddress?.let { own -> scan(own.neighbours() - hosts).collect { host -> if (hosts.add(host)) publish() } }
             checkedAll = phoneAddress != null
             publish()
             delay(RESCAN_DELAY_MS) // The TV may be switched on or join the Wi-Fi while the user watches.
@@ -88,7 +88,7 @@ class AndroidTvDiscovery @Inject constructor(
         for (host in candidates) {
             launch(dispatcher) {
                 val open = try {
-                    sockets.createSocket().use { it.connect(InetSocketAddress(host, AndroidTvConnection.PORT), SCAN_TIMEOUT_MS) }
+                    sockets.createSocket().use { it.connect(InetSocketAddress(host, AndroidTvConnection.PORT), PROBE_TIMEOUT_MS) }
                     true
                 } catch (_: IOException) {
                     false
@@ -149,18 +149,11 @@ class AndroidTvDiscovery @Inject constructor(
         )
     }
 
-    companion object {
-        private const val SERVICE_TYPE = "_androidtvremote2._tcp"
-        private const val RESOLVE_TIMEOUT_MS = 5_000L
-        private const val FIND_TIMEOUT_MS = 8_000L
-        private const val RESCAN_DELAY_MS = 5_000L
-        private const val SCAN_TIMEOUT_MS = 700
-        private const val SCAN_PARALLELISM = 64
-
-        /** The other addresses of a home network. Larger networks are checked only around the phone's own address. */
-        internal fun neighbours(ownAddress: String): List<String> {
-            val prefix = ownAddress.substringBeforeLast('.')
-            return (1..254).map { "$prefix.$it" } - ownAddress
-        }
+    private companion object {
+        const val SERVICE_TYPE = "_androidtvremote2._tcp"
+        const val RESOLVE_TIMEOUT_MS = 5_000L
+        const val FIND_TIMEOUT_MS = 14_000L
+        const val RESCAN_DELAY_MS = 5_000L
+        const val SCAN_PARALLELISM = 128
     }
 }

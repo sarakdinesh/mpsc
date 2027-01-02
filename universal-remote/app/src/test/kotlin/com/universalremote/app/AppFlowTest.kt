@@ -6,6 +6,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -99,6 +101,11 @@ class AppFlowTest {
         tap("Android TV or Google TV")
         waitFor(hasText("TV not in the list?"))
         shot("wifi_search")
+        compose.onNode(hasText("Check my network") and hasClickAction()).performScrollTo().performClick()
+        waitFor(hasText("Share this report"))
+        compose.waitForIdle()
+        compose.onNode(hasText("Share this report")).assertIsDisplayed()
+        shot("network_report")
         compose.onNode(hasContentDescription("Navigate up")).performClick()
         waitFor(hasText("Search brands"))
     }

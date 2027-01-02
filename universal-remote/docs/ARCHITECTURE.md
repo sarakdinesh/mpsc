@@ -70,9 +70,12 @@ Theme and vibration are stored with DataStore.
   Keystore, and is excluded from backups and phone-to-phone copies.
 - Pairing requires the code on the TV's screen, which is derived from both certificates.
 - After pairing, the app remembers the TV's certificate fingerprint and refuses any other device at that address.
-- TVs are found by the name they announce and by checking the 253 addresses next to the phone's own for port 6466. The
+- TVs are found by the name they announce and by checking the other addresses on the phone's network (at most 1022) for port 6466. The
   check runs only while the search screen is open or when a saved TV has stopped answering at its address.
 - If the router gives a TV a new address, the app searches again and accepts only the TV with the saved fingerprint.
+- `NetworkCheck` runs only when the user asks. It lists which devices answer on known TV ports and what they say about
+  themselves over Cast and UPnP, and tries every port of an address the user typed. The report stays on the phone unless
+  the user shares it.
 - `HomeNetwork` sends TV traffic through Wi-Fi even when Android prefers mobile data or a VPN. IR bridges don't use it yet.
 
 ## Permissions

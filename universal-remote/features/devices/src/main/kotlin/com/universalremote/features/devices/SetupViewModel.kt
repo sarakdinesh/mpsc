@@ -22,6 +22,8 @@ import com.universalremote.core.hardware.BuiltInIrTransmitter
 import com.universalremote.core.hardware.ControllerFactory
 import com.universalremote.core.hardware.FoundTv
 import com.universalremote.core.hardware.HomeNetwork
+import com.universalremote.core.hardware.NetworkCheck
+import com.universalremote.core.hardware.NetworkReport
 import com.universalremote.core.hardware.TvIdentityStore
 import com.universalremote.core.hardware.TvSearch
 import com.universalremote.core.model.CommandResult
@@ -64,6 +66,8 @@ data class Transmitter(val connection: ConnectionType, val bridge: IrBridge?) {
 data class TvSetup(
     val search: TvSearch = TvSearch(),
     val searching: Boolean = false,
+    val checking: Boolean = false,
+    val report: NetworkReport? = null,
     val busy: Boolean = false,
     /** The TV is showing a code. */
     val codeNeeded: Boolean = false,
@@ -117,6 +121,7 @@ class SetupViewModel @Inject constructor(
     private val discovery: AndroidTvDiscovery,
     private val identities: TvIdentityStore,
     private val network: HomeNetwork,
+    private val networkCheck: NetworkCheck,
 ) : ViewModel() {
     private val existingDeviceId: Long? = savedState.get<Long>(DEVICE_ID)?.takeIf { it > 0 }
     private var firstStep: SetupStep
@@ -258,9 +263,25 @@ class SetupViewModel @Inject constructor(
     fun openTvStep() {
         _state.value.step.takeIf { it != SetupStep.TV }?.let { stepBeforeTv = it }
         _state.update { it.copy(step = SetupStep.TV, transmitter = SetupState.ANDROID_TV, tv = TvSetup(), error = null) }
+        searchForTvs()
+    }
+
+    private fun searchForTvs() {
         tvSearch?.cancel()
         tvSearch = viewModelScope.launch {
             discovery.search().collect { search -> updateTv { it.copy(search = search, searching = true) } }
+        }
+    }
+
+    /** Finds out what is on the network, to explain why the TV isn't in the list. */
+    fun checkNetwork(typedHost: String?) {
+        if (_state.value.tv.checking) return
+        tvSearch?.cancel()
+        updateTv { it.copy(checking = true, report = null, error = null) }
+        tvSearch = viewModelScope.launch {
+            val report = networkCheck.run(typedHost)
+            updateTv { it.copy(checking = false, report = report) }
+            searchForTvs()
         }
     }
 
